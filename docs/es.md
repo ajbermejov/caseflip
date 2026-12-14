@@ -2,7 +2,7 @@
 
 Una respuesta puede citar un informe real y sacar de él una conclusión equivocada. Caseflip permite guardar el error y comprobar si vuelve a aparecer en otra respuesta.
 
-[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Compara **Solo tabla** y **Con instrucciones**. Selecciona un campo y alterna entre **Fuentes citadas** y **Fuentes exigidas** para ver qué documentos respaldan cada respuesta. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
+[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) ([demo en inglés](https://ajbermejov.github.io/caseflip/?lang=en)) desde el navegador. En el campo 36 (`ssri`, versión instalada, ronda 1), alterna entre **Fuentes citadas** y **Fuentes exigidas**. **Solo tabla** cita B y D, que hablan de `read`, mientras que **Con instrucciones** no aporta citas para ese campo. Para distinguir el rango admitido de la versión instalada, C enlaza `ssri` con `minipass` y A confirma `7.1.2` en este ejemplo guardado. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
 
 | Los mismos 60 campos de dependencias de npm con Qwen2.5 1.5B | Solo tabla | Con instrucciones |
 |---|---:|---:|

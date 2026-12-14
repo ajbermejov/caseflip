@@ -8,7 +8,7 @@
 
 An assistant gets the installed version right and cites two records about the wrong package. Would your test catch it? Caseflip compares saved AI answers before and after a prompt or skill change. It checks values, evidence and task boundaries separately.
 
-**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Pick a field and switch between **Sources cited** and **Required sources**. No signup or API key is required.
+**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)** ([demo en español](https://ajbermejov.github.io/caseflip/?lang=es)). In field 36 (`ssri`, installed version, round 1), switch between **Sources cited** and **Required sources**. **Table only** cites B and D, both about `read`, while **With instructions** gives no citations for that field. To distinguish the requested range from the installed version, C links `ssri` to `minipass` and A confirms `7.1.2` in this recorded example. No signup or API key is required.
 
 | Same 60 fields, Qwen2.5 1.5B on npm dependencies | Table only | With instructions |
 |---|---:|---:|
