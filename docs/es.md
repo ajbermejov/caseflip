@@ -26,7 +26,9 @@ Para abrir la interfaz sin conexión desde el código fuente, ejecuta `node scri
 
 ## Examina un ensayo grabado
 
-[Abre la comparación de npm](https://ajbermejov.github.io/caseflip/study.html?lang=es). Selecciona un campo y alterna entre **Fuentes citadas** y **Fuentes exigidas**. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
+[Abre la comparación de npm](https://ajbermejov.github.io/caseflip/study.html?lang=es) · [Trial in English](https://ajbermejov.github.io/caseflip/study.html?lang=en) · [Laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) · [Cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es)
+
+En el **campo 36** (`ssri`, versión instalada, ronda 1), alterna entre **Fuentes citadas** y **Fuentes exigidas**. Ambas respuestas dan `7.1.2`, pero **Solo tabla** cita B y D (ambas sobre `read`) y **Con instrucciones** no aporta citas. En este ensayo, C indica que `ssri` solicita `minipass` en el rango `^7.0.3` y A confirma la versión instalada `7.1.2`.
 
 | Los mismos 60 campos de dependencias de npm con Qwen2.5 1.5B | Solo tabla | Con instrucciones |
 |---|---:|---:|

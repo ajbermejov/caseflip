@@ -28,7 +28,9 @@ To run the new interface entirely offline from this checkout, use `node scripts/
 
 ## Inspect a recorded comparison
 
-[Inspect the npm trial](https://ajbermejov.github.io/caseflip/study.html?lang=en) or [open the full lab](https://ajbermejov.github.io/caseflip/lab/?lang=en). Try **Sources cited** and **Required sources** on the same field.
+[Inspect the npm trial](https://ajbermejov.github.io/caseflip/study.html?lang=en) · [Ensayo en español](https://ajbermejov.github.io/caseflip/study.html?lang=es) · [Full lab](https://ajbermejov.github.io/caseflip/lab/?lang=en)
+
+In **field 36** (`ssri`, installed version, round 1), switch between **Sources cited** and **Required sources**. Both answers give `7.1.2`, but **Table only** cites B and D (both about `read`) and **With instructions** gives no citations. In this trial, C shows that `ssri` requests `minipass` in the range `^7.0.3`, and A confirms the installed version `7.1.2`.
 
 | Same 60 fields, Qwen2.5 1.5B on npm dependencies | Table only | With instructions |
 |---|---:|---:|
