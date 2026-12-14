@@ -2,11 +2,11 @@
 
 Una respuesta puede citar un informe real y sacar de él una conclusión equivocada. Caseflip permite guardar el error y comprobar si vuelve a aparecer en otra respuesta.
 
-[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Alterna entre **Solo tabla** y **Tabla + instrucciones**. La selección se mantiene para que puedas comparar las fuentes del mismo campo. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
+[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Compara **Solo tabla** y **Con instrucciones**. Selecciona un campo y alterna entre **Fuentes citadas** y **Fuentes exigidas** para ver qué documentos respaldan cada respuesta. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
 
 Para reproducir el ensayo en tu equipo necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
 
-La interfaz usa IBM Plex Sans para el texto, IBM Plex Mono para los datos y Bitstream Charter para la marca. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
+En la portada, el color menta identifica la referencia y el coral identifica la variante con instrucciones. La forma de las marcas distingue los aciertos con respaldo, los aciertos sin respaldo y los errores. Caseflip usa IBM Plex Sans para los textos y la marca, IBM Plex Mono para los datos y Barlow Condensed para los titulares. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
 
 ## Abre el laboratorio
 

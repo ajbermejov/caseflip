@@ -17,27 +17,60 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'Bitstream Charter';
-  src: url(charter.woff2) format('woff2');
-  font-weight: 700;
-  font-style: italic;
+  font-family: 'Barlow Condensed';
+  src: url(barlow-condensed-800.woff2) format('woff2');
+  font-weight: 800;
   font-display: swap;
 }
 :root {
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --wordmark: 'Bitstream Charter', Charter, Georgia, serif;
+  --display: 'Barlow Condensed', 'Arial Narrow', var(--sans);
+  color-scheme: dark;
+  --canvas: #0c1116;
+  --panel: #131b23;
+  --raised: #1b2631;
+  --text: #f3f6f7;
+  --secondary: #aab8bf;
+  --rule: #303e49;
+  --mint: #64f0c4;
+  --coral: #ff9b72;
+  --gold: #ffcf5a;
+  --baseline: var(--mint);
+  --variant: var(--coral);
+  --tint-a: #14332f;
+  --tint-b: #3b2622;
   --title: 550 clamp(30px, 3.35vw, 48px)/1.12 var(--sans);
   --heading: 600 clamp(21px, 1.8vw, 26px)/1.22 var(--sans);
   --caption: 500 14px/1.4 var(--sans);
   --label: 550 13px/1.4 var(--sans);
-  --display-number: 400 clamp(38px, 4vw, 56px)/1.08 var(--mono);
-  --brand: italic 700 36px/1 var(--wordmark);
+  --display-number: 600 clamp(25px, 3.1vw, 42px)/1 var(--mono);
+  --brand: 700 28px/1 var(--sans);
   font-family: var(--sans);
   font-variant-numeric: lining-nums tabular-nums;
   font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #f3f6f9;
+  --panel: #ffffff;
+  --raised: #edf2f7;
+  --text: #102531;
+  --secondary: #455664;
+  --rule: #c7d1dc;
+  --gold: #855407;
+  --baseline: #066350;
+  --variant: #ad381b;
+  --tint-a: #e0f6ee;
+  --tint-b: #ffece3;
+}
+:root[data-theme='light'] .brand img {
+  background: #0c1116;
+  padding: 3px;
+  border-radius: 4px;
 }
 h1,
 h2,
@@ -62,4 +95,24 @@ samp {
 td,
 time {
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --canvas: white;
+    --panel: white;
+    --raised: #edf2f7;
+    --text: #102531;
+    --secondary: #455664;
+    --rule: #c7d1dc;
+    --gold: #855407;
+    --mint: #066350;
+    --coral: #ad381b;
+    --baseline: var(--mint);
+    --variant: var(--coral);
+    --tint-a: #e0f6ee;
+    --tint-b: #ffece3;
+  }
 }

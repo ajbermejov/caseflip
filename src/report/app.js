@@ -6,7 +6,7 @@
   const trial = runs[0].study;
   const state = {
     lang: caseflipLanguage.initial(),
-    theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    theme: 'dark',
     caseIndex: 0,
     index: 0,
     side: 'after',

@@ -1,15 +1,6 @@
 /* The diagram stays centered on the same axis through all six levels. */
 :root {
-  --accent: #0b6155;
-  --wire: #8e9f95;
-  --dot: #c5d3c9;
-  --ink: #102531;
-}
-:root[data-theme='dark'] {
-  --accent: #ace4c5;
-  --wire: #648f84;
-  --dot: #416258;
-  --ink: #1e5348;
+  --accent: var(--baseline);
 }
 .wrap {
   width: min(1240px, 94%);
@@ -168,8 +159,8 @@ h1:has(select:focus-visible) {
 }
 .agent[data-id='Orchestrator'] {
   color: white;
-  background: #103b34;
-  border: 1px solid #133c33;
+  background: #163b36;
+  border: 1px solid #397867;
   box-shadow: none;
 }
 .agent[data-id='Orchestrator'] .agentIcon {
@@ -180,7 +171,7 @@ h1:has(select:focus-visible) {
   color: #c1d5ca;
 }
 .agent[data-id='Orchestrator'] > svg {
-  color: #8bf1c9;
+  color: var(--mint);
 }
 .agent[aria-pressed='true'] {
   border-color: var(--accent);

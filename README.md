@@ -8,7 +8,7 @@
 
 An assistant gets the installed version right and cites two records about the wrong package. Would your test catch it? Caseflip compares saved AI answers before and after a prompt or skill change. It checks values, evidence and task boundaries separately.
 
-**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Switch from **Table only** to **Table + instructions** and inspect the same field. In this example, the number of correct values rises from 58 to 60 out of 60. The number with the required sources drops from 51 to 13. Only the baseline had an independent repeat, so this contrast is descriptive. No signup or API key is required.
+**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Compare **Table only** with **With instructions**. Pick a field, then switch between **Sources cited** and **Required sources**. In this example, the number of correct values rises from 58 to 60 out of 60. The number with the required sources drops from 51 to 13. Only the baseline had an independent repeat, so this contrast is descriptive. No signup or API key is required.
 
 ## Replay the full experiment locally
 
@@ -111,4 +111,4 @@ node benchmark/agents.mjs
 
 [GitHub Actions](.github/workflows/checks.yml) is configured for Node 22 and 24. It saves the demo and the corrected example. The optional manual `regression` gate deliberately exits 1. See [profiling](benchmark/agents.md), [prior work](docs/design.md) and [next studies](ROADMAP.md).
 
-The smallest contribution is a shareable mistake, one decisive fragment and a correction. Read [CONTRIBUTING.md](CONTRIBUTING.md). Code is [MIT](LICENSE). The [bundled fonts](assets/fonts) include IBM Plex Sans and Mono for the interface and Bitstream Charter for the wordmark. Each font ships with its license.
+The smallest contribution is a shareable mistake, one decisive fragment and a correction. Read [CONTRIBUTING.md](CONTRIBUTING.md). Code is [MIT](LICENSE). The [bundled fonts](assets/fonts) include IBM Plex Sans for the interface and wordmark, IBM Plex Mono for evidence and figures, and Barlow Condensed for comparison headings. Each font ships with its license.

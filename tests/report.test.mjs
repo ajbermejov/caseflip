@@ -15,7 +15,20 @@ const getData = (s) =>
   JSON.parse(s.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const documentHtml = standalone(demoCases(), 'es');
 
-test('offline document embeds the four local typefaces, matching CSP, one program and all demo variants', () => {
+test('standalone reports use the same mint and coral logo as the demo', () => {
+  const logo = readFileSync(new URL('../assets/brand/mark.svg', import.meta.url));
+  const css = readFileSync(new URL('../assets/fonts/type.css', import.meta.url), 'utf8');
+  for (const [color, hex] of [
+    ['mint', '#64f0c4'],
+    ['coral', '#ff9b72']
+  ]) {
+    assert.ok(logo.toString().includes(`fill="${hex}"`));
+    assert.ok(css.includes(`--${color}: ${hex};`));
+  }
+  assert.ok(documentHtml.includes('data:image/svg+xml;base64,' + logo.toString('base64')));
+});
+
+test('offline document embeds the four local font files, matching CSP, one program and all demo variants', () => {
   const data = getData(documentHtml);
   assert.deepEqual(
     data.map((x) => x.report.after.length),
@@ -25,8 +38,8 @@ test('offline document embeds the four local typefaces, matching CSP, one progra
   assert.equal((documentHtml.match(/data:font\/woff2/g) || []).length, 4);
   assert.match(documentHtml, /IBM Plex Sans/);
   assert.match(documentHtml, /IBM Plex Mono/);
-  assert.match(documentHtml, /Bitstream Charter/);
-  assert.match(documentHtml, /BITSTREAM CHARTER is a registered trademark/);
+  assert.match(documentHtml, /Barlow Condensed/);
+  assert.match(documentHtml, /The Barlow Project Authors/);
   assert.match(documentHtml, /SIL OPEN FONT LICENSE/);
   assert.doesNotMatch(documentHtml, /<(?:script|link|img)[^>]+(?:src|href)="https?:/);
   assert.match(documentHtml, /connect-src 'none'/);

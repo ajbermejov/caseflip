@@ -3,25 +3,28 @@
 <link rel="stylesheet" href="../assets/fonts/type.css">
 <link rel="stylesheet" href="demo.css">
 <style>
-body{width:1280px;max-width:none;height:640px;margin:0;padding:44px 68px}
-header{height:auto;padding-bottom:29px}.brand{font-size:50px;gap:14px}
-address{font:400 19px var(--mono);color:var(--dim)}
-main{display:grid;grid-template-columns:55% 41%;gap:4%;padding-top:44px;align-items:center}
-h1{font-size:68px;line-height:1.04;margin:20px 0 24px;text-wrap:initial}
-p{font-size:25px;color:var(--dim);line-height:1.4;max-width:550px}
-article{clip-path:polygon(0 0,calc(100% - 35px) 0,100% 35px,100% 100%,0 100%);background:#103b34;color:var(--paper);padding:33px 34px 32px;position:relative}
-article:after{content:'';position:absolute;top:0;right:0;width:35px;height:35px;background:#769e91}
-.overline,.eyebrow{font-size:20px}.line{margin:17px 0 14px;padding-top:16px}.line b{font:600 36px var(--mono);letter-spacing:-.03em}
-.line small{font:400 20px var(--mono);color:#c3dfd4}
-.line span{font-size:19px;color:white;font-weight:450}
-#results{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}#results i{height:20px}
-#results .ok{background:#b6edcc}
+body{width:1280px;max-width:none;height:640px;--pad:56px}
+header{height:110px;border:0;justify-content:space-between}
+.brand{font-size:45px;gap:12px}
+address{font:400 21px var(--mono);color:var(--secondary)}
+.side strong{font-size:70px}
+.over{font-size:18px}
+.tag{width:27px;height:26px;font-size:17px}
+#metrics{padding-top:16px}
+.metric{min-height:91px}
+.caption{font-size:23px}
+.number{font-size:46px}
+footer{padding-top:19px;font-size:20px;letter-spacing:0;border-color:var(--rule)}
+footer strong{font-size:27px;letter-spacing:-.025em;font-weight:600}
+footer span{font:400 17px var(--mono)}
 </style></head>
-<body><header><div class="brand"><img width="53" alt="" src="../assets/brand/mark.svg">Caseflip</div><address>github.com/ajbermejov/caseflip</address></header>
-<main><section><div class="overline">Recorded experiment</div><h1>Do the sources<br>support the answer?</h1>
-<p>Compare prompts and agent skills offline.<br>Trace each answer back to its sources.</p></section>
-<article><div class="eyebrow">npm dependencies</div>
-<div class="line"><span>Correct values</span><b>60 <small>of 60</small></b></div>
-<div id="results"></div>
-<div class="line"><span>Backed by sources</span><b>13 <small>of 60</small></b></div>
-</article></main></body></html>
+<body><header><div class="brand"><img width="46" alt="" src="../assets/brand/mark.svg">Caseflip</div><address>github.com/ajbermejov/caseflip</address></header>
+<main>
+<h1 class="mast">
+<span class="side a"><span class="over"><b class="tag">A</b> Baseline</span><strong>Table only</strong></span>
+<i class="slash" aria-hidden="true"></i>
+<span class="side b"><span class="over">Variant <b class="tag">B</b></span><strong>With instructions</strong></span>
+</h1>
+<div id="metrics"></div>
+</main><footer><strong>Do the sources support the answer?</strong><span>npm dependencies · 60 fields</span></footer>
+</body></html>

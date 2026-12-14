@@ -1,41 +1,24 @@
 :root {
-  color-scheme: light;
-  --bg: #f3f6f9;
-  --paper: #fff;
-  --fg: #102531;
-  --muted: #455664;
-  --edge: #c7d1dc;
-  --soft: #eff3f7;
-  --dot: #d7deec;
-  --wire: #b7c1d6;
-  --primary: #064e44;
-  --tint: #e4f2f1;
-  --focus: #ef522d;
-  --good: #066350;
-  --green: #137360;
-  --red: #b6391c;
-  --warn: #975918;
-  --shadow: 0 2px 4px #22395707, 0 1px 2px #22395705;
+  --bg: var(--canvas);
+  --paper: var(--panel);
+  --fg: var(--text);
+  --muted: var(--secondary);
+  --edge: var(--rule);
+  --soft: var(--raised);
+  --dot: var(--rule);
+  --wire: #708494;
+  --primary: var(--baseline);
+  --tint: var(--tint-a);
+  --focus: var(--gold);
+  --good: var(--baseline);
+  --green: var(--baseline);
+  --red: var(--variant);
+  --warn: var(--gold);
+  --shadow: none;
   --code: var(--mono);
 }
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0e2421;
-  --paper: #15312b;
-  --fg: #f5f9ff;
-  --muted: #b6c8c0;
-  --edge: #34524b;
-  --soft: #1f3a34;
-  --dot: #34554d;
-  --wire: #60867c;
-  --primary: #afe5cd;
-  --tint: #275143;
-  --focus: #f68964;
-  --good: #59dcad;
-  --green: #51d4a9;
-  --red: #ff808e;
-  --warn: #f6bd5b;
-  --shadow: 0 1px 4px #0001;
+:root[data-theme='light'] {
+  --wire: #9aabba;
 }
 * {
   box-sizing: border-box;
@@ -224,14 +207,14 @@ nav [aria-pressed='true']:after {
   color: var(--primary);
 }
 button.primary {
-  color: white;
-  background: #064e44;
+  color: var(--canvas);
+  background: var(--primary);
   padding: 9px 15px;
   box-shadow: none;
 }
 button.primary:hover {
-  background: #103b34;
-  color: white;
+  background: color-mix(in srgb, var(--primary) 75%, var(--text));
+  color: var(--canvas);
 }
 .intro {
   justify-content: space-between;
@@ -289,7 +272,7 @@ button.primary:hover {
   background: var(--paper);
   border: 1px solid var(--edge);
   color: var(--muted);
-  border-radius: 20px;
+  border-radius: 4px;
   padding: 6px 14px;
   font-size: 13px;
   overflow-wrap: anywhere;
@@ -1080,13 +1063,13 @@ dialog p.note {
   :root,
   :root[data-theme='dark'] {
     --paper: white;
-    --fg: #101221;
+    --fg: #102531;
     --bg: white;
-    --muted: #485263;
-    --edge: #ced2df;
-    --tint: #eeeefc;
-    --soft: #f7f7ff;
-    --primary: #413bb1;
+    --muted: #455664;
+    --edge: #c7d1dc;
+    --tint: var(--tint-a);
+    --soft: #edf2f7;
+    --primary: var(--baseline);
     color-scheme: light;
   }
   * {

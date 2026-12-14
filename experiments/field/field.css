@@ -1,14 +1,13 @@
 :root {
-  --paper: #ffffff;
-  --ink: #102531;
-  --light: #edf1f5;
-  --dim: #455664;
-  --line: #c7d1dc;
-  --hot: #ef522d;
-  --rust: #ad381b;
-  --pine: #064e44;
-  --mint: #b6edcc;
-  --soft: #e4f2f1;
+  --paper: var(--canvas);
+  --ink: var(--text);
+  --light: var(--raised);
+  --dim: var(--secondary);
+  --line: var(--rule);
+  --hot: var(--gold);
+  --rust: var(--coral);
+  --pine: var(--mint);
+  --soft: var(--tint-a);
   font-family: var(--sans);
   color: var(--ink);
   background: var(--paper);
@@ -77,7 +76,7 @@ footer,
 }
 header {
   height: 78px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
   gap: clamp(38px, 6.1vw, 110px);
 }
 .brand {
@@ -128,7 +127,7 @@ nav button[aria-pressed='true']:after {
   height: 18px;
 }
 #save {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
   height: 36px;
   padding: 0 14px;
   gap: 10px;
@@ -158,7 +157,7 @@ footer small,
 }
 .hair {
   height: 1px;
-  background: #a0a9a0;
+  background: #52606d;
   width: 38px;
 }
 #order {
@@ -215,7 +214,7 @@ h1 .down {
   font: 500 19px/1.32 var(--sans);
   letter-spacing: -0.02em;
   justify-content: space-between;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
   padding: 0 0 7px;
   min-width: 200px;
 }
@@ -227,7 +226,7 @@ h1 .down {
 }
 .left {
   min-width: 0;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--line);
 }
 .section-top {
   justify-content: space-between;
@@ -262,7 +261,7 @@ h2 {
 }
 .matrix {
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .line {
   display: grid;
@@ -325,8 +324,8 @@ footer button:hover {
   font-weight: 600;
 }
 .line.sel {
-  background: var(--soft);
-  box-shadow: inset 3px 0 var(--pine);
+  background: color-mix(in srgb, var(--condition) 10%, var(--canvas));
+  box-shadow: inset 3px 0 var(--condition);
 }
 .sel .rowname {
   font-weight: 600;
@@ -343,30 +342,18 @@ footer button:hover {
 }
 .legend i.ok,
 .square.ok {
-  background: var(--pine);
+  background: var(--condition, var(--text));
 }
-.legend i.part,
-.square.part {
-  background-color: #ffdfcd;
-  background-image: repeating-linear-gradient(
-    -50deg,
-    transparent 0px,
-    transparent 2px,
-    #e85227 2px,
-    #e85227 3.65px
-  );
-}
+
 .legend i.miss,
 .square.miss {
-  background: #d2dbe4;
+  background: #687685;
 }
-.line.sel .miss {
-  background: #b9c9bf;
-}
+
 .square:hover,
 .square:focus-visible,
 .square.picked {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--gold);
   outline-offset: 1px;
   z-index: 2;
 }
@@ -378,11 +365,9 @@ footer button:hover {
   transform: translateX(-50%);
   border: 4px solid transparent;
   border-top: 0;
-  border-bottom: 5px solid var(--ink);
+  border-bottom: 5px solid var(--gold);
 }
-.picked.ok {
-  outline-color: var(--hot);
-}
+
 .note {
   padding: 17px 0 21px;
   gap: 15px;
@@ -392,7 +377,7 @@ footer button:hover {
 }
 .note svg {
   flex: none;
-  color: #b1bbb2;
+  color: #647381;
 }
 .verdict {
   padding: 16px 0 2px;
@@ -405,7 +390,7 @@ footer button:hover {
   flex: none;
   text-align: center;
   border-radius: 100%;
-  background: #ffe0cc;
+  background: var(--tint-b);
   color: var(--rust);
   font: 600 18px/30px var(--sans);
 }
@@ -438,8 +423,8 @@ h3 {
   height: 16px;
 }
 aside {
-  background: #103b34;
-  color: #ffffff;
+  background: var(--panel);
+  color: var(--text);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -455,11 +440,11 @@ aside:after {
   position: absolute;
   right: 0;
   top: 0;
-  background: #659385;
+  background: var(--coral);
   clip-path: polygon(0 0, 0 100%, 100% 100%);
 }
 aside .eyebrow {
-  color: #c1d5ca;
+  color: var(--secondary);
   font-size: 14px;
 }
 .inspecttop,
@@ -492,7 +477,7 @@ aside .eyebrow {
 .context {
   font-size: 15px;
   gap: 12px;
-  color: #d0dfd6;
+  color: #ced8e2;
 }
 .context > span + span {
   border-left: 1px solid #ffffff4f;
@@ -514,7 +499,7 @@ aside .eyebrow {
   border-bottom: 1px solid #ffffff35;
 }
 .fieldtabs button {
-  color: #b4c9c1;
+  color: var(--secondary);
   font-size: 15px;
   padding: 0 0 11px;
   margin-bottom: -1px;
@@ -523,7 +508,7 @@ aside .eyebrow {
 }
 .fieldtabs button[aria-pressed='true'] {
   color: white;
-  border-color: #ffffff;
+  border-color: var(--text);
 }
 .fieldtabs button:hover {
   color: white;
@@ -543,7 +528,7 @@ aside .eyebrow {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ffb194;
+  color: var(--coral);
 }
 .flag.ok {
   color: var(--mint);
@@ -566,7 +551,7 @@ aside .eyebrow {
 .expect {
   font-size: 17px;
   line-height: 1.35;
-  color: #f1f5f9;
+  color: #e5e9ef;
 }
 .proof {
   margin: 22px 0;
@@ -588,7 +573,7 @@ aside .eyebrow {
   overflow-wrap: anywhere;
 }
 .source em {
-  color: #a7bdb3;
+  color: var(--secondary);
   font-style: normal;
 }
 .source b {
@@ -596,11 +581,11 @@ aside .eyebrow {
   flex: none;
   width: 19px;
   text-align: center;
-  background: #ffb194;
-  color: #192f27;
+  background: var(--coral);
+  color: var(--canvas);
 }
 .source.good b {
-  background: #ace4c5;
+  background: var(--mint);
 }
 .none {
   opacity: 0.8;
@@ -616,7 +601,7 @@ aside .eyebrow {
   flex-wrap: wrap;
 }
 .bottom button:first-child {
-  color: #c6ddd1;
+  color: #c4cfd9;
   font-weight: 400;
 }
 footer {
@@ -655,11 +640,7 @@ aside {
 .proof .expected {
   margin-top: 22px;
 }
-.legend i.part,
-.square.part {
-  background: #ffdfca
-    repeating-linear-gradient(-50deg, transparent 0px, transparent 2.8px, #dc5429 2.95px, #dc5429 4.3px);
-}
+
 .verdict {
   padding-bottom: 0;
 }
@@ -679,8 +660,8 @@ aside {
   position: relative;
   padding: 14px 0 16px;
   background-image:
-    linear-gradient(to right, #4562540b 1px, transparent 1px),
-    linear-gradient(to bottom, #4562540b 1px, transparent 1px);
+    linear-gradient(to right, #9fafc011 1px, transparent 1px),
+    linear-gradient(to bottom, #9fafc011 1px, transparent 1px);
   background-size: 18px 18px;
   border-block: 1px solid var(--line);
 }
@@ -690,7 +671,7 @@ aside {
   height: 100%;
   top: 0;
   left: 0;
-  color: #82948a;
+  color: #748493;
   pointer-events: none;
 }
 .lit {
@@ -718,8 +699,8 @@ aside {
   text-align: left;
   width: 26%;
   padding: 8px 11px;
-  background: var(--paper);
-  border: 1px solid #87978b;
+  background: var(--panel);
+  border: 1px solid #495967;
   border-left: 3px solid var(--pine);
   min-width: 0;
 }
@@ -739,37 +720,37 @@ aside {
   color: var(--pine);
 }
 .stage.fail {
-  border-left-color: var(--hot);
+  border-left-color: var(--coral);
 }
 .stage.fail i,
 .stage.unknown i {
   color: var(--rust);
 }
 .stage.skip {
-  border: 1px dashed #82948c;
+  border: 1px dashed #697886;
   color: var(--dim);
 }
 .stage.skip i {
   color: var(--dim);
 }
 .stage:hover {
-  background: #eff3f7;
+  background: var(--raised);
 }
 .stage[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--tint-a);
+  color: var(--text);
+  border-color: var(--mint);
   border-left-color: var(--hot);
 }
 .stage[aria-pressed='true'] span {
-  color: #d3e2d9;
+  color: #c2d0db;
 }
 .stage[aria-pressed='true'] i {
   color: var(--mint);
 }
 .stage.fail[aria-pressed='true'] i,
 .stage.unknown[aria-pressed='true'] i {
-  color: #ffb194;
+  color: var(--coral);
 }
 .route {
   margin: 18px 0 0;
@@ -783,7 +764,7 @@ aside {
 .agentStatus.unknown,
 .detail .failed,
 .detail .unverifiable {
-  color: #ffb198;
+  color: var(--coral);
 }
 .agentStatus.pass,
 .detail .verified {
@@ -791,7 +772,7 @@ aside {
 }
 .about {
   margin: 14px 0 24px;
-  color: #d9e8e0;
+  color: #dce4ef;
 }
 .detail {
   gap: 16px;
@@ -815,7 +796,7 @@ dialog {
   max-height: 88dvh;
 }
 dialog::backdrop {
-  background: #081914a6;
+  background: #06090ccc;
 }
 .dialogbar {
   justify-content: space-between;
@@ -849,12 +830,12 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 18px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--panel);
+  color: var(--text);
   font: 13px/1.7 var(--mono);
 }
 .docs b {
-  background: #d9ece6;
+  background: var(--mint);
 }
 .docs em {
   color: var(--dim);
@@ -1002,7 +983,7 @@ pre {
     font-size: 30px;
     gap: 7px;
   }
-  .brand svg {
+  .brand img {
     width: 30px;
   }
   #save {
@@ -1121,7 +1102,7 @@ pre {
     min-height: 59px;
   }
   .line.sel {
-    box-shadow: inset 2px 0 var(--pine);
+    box-shadow: inset 2px 0 var(--condition);
   }
   .line .block:not(.here) {
     display: none;
@@ -1397,5 +1378,85 @@ footer {
   }
   .cols b {
     letter-spacing: 0;
+  }
+}
+
+/* Hue identifies the condition. Fill, hatching and grey identify the score. */
+.line[data-condition='reference'] {
+  --condition: var(--baseline);
+}
+.line[data-condition='variant'] {
+  --condition: var(--variant);
+}
+.line[data-condition='control'] {
+  --condition: #c7d3dd;
+}
+.line .rowname,
+.line .cited {
+  color: var(--condition);
+}
+.legend i.part,
+.square.part {
+  --stripe: var(--condition, var(--text));
+  background:
+    repeating-linear-gradient(130deg, transparent 0 2.5px, var(--stripe) 2.5px 4px),
+    color-mix(in srgb, var(--stripe) 13%, var(--canvas));
+}
+nav button[aria-pressed='true'],
+.inspecttop .eyebrow {
+  color: var(--gold);
+}
+header #save {
+  background: var(--mint);
+  color: var(--canvas);
+  font-weight: 600;
+  border-color: transparent;
+}
+header #save:hover {
+  background: #96f6da;
+}
+.section-top h2 {
+  font: 800 clamp(24px, 2.1vw, 32px)/1.08 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+option {
+  background: var(--panel);
+  color: var(--text);
+}
+.stage {
+  background: var(--panel);
+}
+.stage[aria-pressed='true'] {
+  border-left-color: var(--gold);
+}
+.stage.fail[aria-pressed='true'] {
+  background: var(--tint-b);
+  border-color: var(--coral);
+  border-left-color: var(--gold);
+}
+dialog {
+  border: 1px solid var(--rule);
+}
+
+@media print {
+  #inspector,
+  #inspector * {
+    color: var(--text);
+    border-color: var(--rule);
+  }
+  #inspector .source b {
+    color: white;
+  }
+  .line.sel .rowname,
+  .line .cited {
+    color: var(--text);
+  }
+  .line[data-condition='control'] {
+    --condition: #405065;
+  }
+  .legend i.part,
+  .square.part {
+    background-color: white;
   }
 }

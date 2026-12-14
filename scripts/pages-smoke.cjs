@@ -38,7 +38,7 @@ const assert = require('node:assert/strict');
     await p.evaluate(() => document.fonts.ready);
     assert.deepEqual(errors, []);
     const text = (sel) => p.locator(sel).innerText();
-    const version = () => text('#record .line strong');
+    const version = () => text('#record .a .line strong');
     const snapshot = async (name) => {
       if (!shots) return;
       await p.mouse.move(0, 0);
@@ -51,14 +51,52 @@ const assert = require('node:assert/strict');
     assert.equal(await version(), '7.1.2');
     assert.equal(await p.locator('#grid button').count(), 60);
     assert.equal(await p.locator('#grid .ok').count(), 51);
-    assert.equal(await text('#correct'), '58');
-    assert.equal(await text('h1'), 'Do the sources support the answer?');
+    assert.deepEqual(await p.locator('#metrics .number').allTextContents(), [
+      '58',
+      '60',
+      '51',
+      '13',
+      '7',
+      '47'
+    ]);
+    assert.deepEqual(
+      await p.locator('.meter').evaluateAll((ms) => ms.map((m) => m.querySelectorAll('.on').length)),
+      [58, 60, 51, 13, 7, 47]
+    );
+    assert.equal(await p.locator('.meter i').count(), 360);
+    assert.deepEqual(await p.locator('h1 strong').allTextContents(), [
+      'Table only',
+      'With instructions'
+    ]);
+    assert.ok(await p.evaluate(() => document.fonts.check('800 48px "Barlow Condensed"')));
+    assert.equal(
+      await p
+        .locator('.measure.a')
+        .first()
+        .evaluate((e) => getComputedStyle(e.querySelector('strong')).color),
+      'rgb(100, 240, 196)'
+    );
+    assert.equal(
+      await p
+        .locator('.measure.b')
+        .first()
+        .evaluate((e) => getComputedStyle(e.querySelector('strong')).color),
+      'rgb(255, 155, 114)'
+    );
+    assert.equal(await text('.map h2'), 'Do the sources support the answer?');
     assert.equal(await text('#place'), 'Field 36 of 60');
     await snapshot('en');
     await p.click('#arms button:last-child');
     assert.equal(await version(), '7.1.2');
-    assert.equal(await text('#correct'), '60');
-    assert.equal(await text('#supported'), '13');
+    assert.equal(await text('#record .b .line strong'), '7.1.2');
+    assert.match(await text('#record .b'), /Missing sources/);
+    await p.click('#sourceMode button:last-child');
+    assert.equal(await p.locator('#record .source').count(), 4);
+    assert.match(await text('#record .a'), /minipass/);
+    assert.match(await text('#record .b'), /minipass/);
+    assert.match(await text('#record .b .coverage'), /0 of 2/);
+    await p.click('#sourceMode button:first-child');
+    assert.match(await text('#record .a'), /promzard/);
     assert.equal(await p.locator('#grid .part').count(), 47);
     for (const w of [1440, 1280, 1101, 1024, 840, 768, 575, 430, 390, 360, 320]) {
       await p.setViewportSize({ width: w, height: 900 });
@@ -75,17 +113,34 @@ const assert = require('node:assert/strict');
           'overflow ' + w
         );
         assert.equal(
-          await text('h1'),
+          await text('.map h2'),
           i ? 'Do the sources support the answer?' : '¿Las citas respaldan la respuesta?'
         );
         assert.equal(await text('#place'), i ? 'Field 36 of 60' : 'Campo 36 de 60');
-        if (w === 1440 && !i) await snapshot('es');
+        assert.deepEqual(
+          await p.locator('h1 strong').allTextContents(),
+          i ? ['Table only', 'With instructions'] : ['Solo tabla', 'Con instrucciones']
+        );
+        assert.ok(
+          await p
+            .locator('h1 strong')
+            .evaluateAll((items) => items.every((el) => el.scrollWidth <= el.clientWidth + 1)),
+          'headline ' + w
+        );
+        if (w === 1440 && !i) {
+          await snapshot('es');
+          await p.click('#sourceMode button:last-child');
+          assert.match(await text('#record .a .coverage'), /0 de 2/);
+          await snapshot('fuentes');
+          await p.click('#sourceMode button:first-child');
+        }
+        if (w === 320 && !i) await snapshot('compact');
         if (w === 390) await snapshot(i ? 'mobile' : 'movil');
       }
     }
     await p.click('#arms button:first-child');
     await p.click('#grid button.miss >> nth=0');
-    assert.equal(await text('#record .bad'), 'Incorrect value');
+    assert.equal(await text('#record .a .bad'), 'Incorrect value');
     await p.keyboard.press('ArrowRight');
     const active = () => p.locator('#grid [aria-pressed=true]').getAttribute('aria-label');
     const saved = await active();
@@ -93,8 +148,8 @@ const assert = require('node:assert/strict');
     assert.notEqual(saved, await active());
     await p.click('#prev');
     assert.equal(saved, await active());
-    await p.click('summary');
-    assert.match(await text('#record pre'), /citations/);
+    await p.click('#record .a summary');
+    assert.match(await text('#record .a pre'), /citations/);
     await p.goto(base + '?lang=es');
     assert.equal(await p.locator('html').getAttribute('lang'), 'es');
     assert.match(await text('#record'), /Citas equivocadas/);

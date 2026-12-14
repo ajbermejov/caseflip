@@ -78,7 +78,8 @@ const { pathToFileURL } = require('node:url');
     await cdp.send('CSS.enable');
     const root = (await cdp.send('DOM.getDocument')).root.nodeId;
     for (const [selector, expected] of Object.entries({
-      '.brand': /Charter/,
+      '.brand': /IBM Plex Sans/,
+      '.section-top h2': /Barlow/,
       '#suiteLabel': /IBM Plex Sans/,
       '.rowname': /IBM Plex Sans/,
       '.source b': /IBM Plex Mono/,

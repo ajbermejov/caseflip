@@ -1,11 +1,8 @@
-import { typography, licenses } from '../../src/report/type.mjs';
+import { typography, licenses, mark } from '../../src/report/type.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const read = p=>readFileSync(new URL(p,import.meta.url));
-const asset = p=>read('../../assets/'+p).toString('base64');
-const mark='data:image/svg+xml;base64,'+asset('brand/mark.svg');
 const styles = typography + readFileSync(new URL('summary.css', import.meta.url), 'utf8');
 const digest=createHash('sha256').update(styles).digest('base64');
 const names={luna:'Luna',sol:'Sol',apple:'Apple · sin esquema',guided:'Apple · esquema'};
@@ -40,7 +37,7 @@ export function render(main,extra,follow) {
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-${digest}'; img-src data:; font-src data:; base-uri 'none'">
 <title>Caseflip · Ensayo con tres modelos</title><link rel="icon" href="${mark}"><style>${styles}</style></head>
-<body><header><div class="wrap"><div class="brand"><img width="31" height="31" alt="" src="${mark}">Caseflip <small>v0.2.0</small></div><time datetime="2026-12-14">14 dic 2026</time></div></header>
+<body><header><div class="wrap"><div class="brand"><img width="31" height="31" alt="" src="${mark}">Caseflip <small>v0.2.0</small></div><time datetime="2026-12-14">14 dic. 2026</time></div></header>
 <main class="wrap">
 <div class="hero"><div class="eyebrow">Prueba con tres modelos · 12 casos · evidence-check</div>
 <h1>Una mejora y dos retrocesos</h1>

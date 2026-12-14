@@ -1,6 +1,6 @@
 // Compare adjacent observed sets of components. A bundled change is never
 // assigned to one of its members, and noise belongs to a specific control.
-import { typography, licenses } from './report/type.mjs';
+import { typography, licenses, mark } from './report/type.mjs';
 import { digest, fingerprint } from './repeat.mjs';
 import { check, record, validateCase, validateTrace } from './schema.mjs';
 import { decode } from './format.mjs';
@@ -376,22 +376,23 @@ function report(result, locale, overview) {
   }
   const css =
     typography +
-    `body{margin:0 auto;padding:36px 5%;max-width:1120px;background:#ffffff;color:#102531;font:16px/1.5 var(--sans);overflow-wrap:anywhere}
-header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid;padding-bottom:14px;color:#064e44;font:var(--brand);letter-spacing:-.05em}
+    `body{margin:0 auto;padding:36px 5%;max-width:1120px;background:var(--canvas);color:var(--text);font:16px/1.5 var(--sans);overflow-wrap:anywhere}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:14px;color:var(--mint);font:var(--brand);letter-spacing:-.05em}
+header span{display:flex;align-items:center;gap:9px;color:var(--text)}
 header nav{display:flex;flex-wrap:wrap;gap:12px}header nav{letter-spacing:0;font:var(--label)}header a{font:600 15px var(--sans);letter-spacing:0;text-decoration:none;padding:6px}header a:hover{text-decoration:underline}
 h1{font:var(--title);letter-spacing:-.034em;margin:28px 0 15px}
-small,td{font:14px/1.5 var(--mono)}small{color:#ad381b}
-section{padding:24px 0;border-top:2px solid;margin-top:24px}
-h2{font-size:23px;margin:0}p{margin:8px 0 20px;max-width:85ch}
-div{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid #c7d1dc}
-th:first-child{text-align:left;padding-left:0}thead{background:#edf1f5}thead th:first-child{padding-left:12px}
-td:last-child{font:500 15px var(--sans);letter-spacing:0;color:#064e44}summary{cursor:pointer;color:#064e44;margin-top:15px}details p{margin:4px 0}
-a{color:#064e44;padding-right:24px}footer{margin-top:24px;border-top:1px solid;padding:18px 0}
+small,td{font:14px/1.5 var(--mono)}small{color:var(--coral)}
+section{padding:24px 0;border-top:1px solid var(--rule);margin-top:24px}
+h2{font:800 28px/1.1 var(--display);text-transform:uppercase;margin:0}p{margin:8px 0 20px;max-width:85ch}
+div{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0}thead{background:var(--panel)}thead th:first-child{padding-left:12px}
+td:last-child{font:500 15px var(--sans);letter-spacing:0;color:var(--mint)}summary{cursor:pointer;color:var(--mint);margin-top:15px}details p{margin:4px 0}
+a{color:var(--mint);padding-right:24px}footer{margin-top:24px;border-top:1px solid var(--rule);padding:18px 0}
 @media(max-width:1060px){th,td{padding:9px 5px}}
 @media(max-width:980px){thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
 table,tbody{display:block;white-space:normal}tr{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 16px}
-th,td:last-child{grid-column:1/-1;background:#edf1f5}th:first-child{padding:7px}
-td{text-align:left;padding:6px}td:before{content:attr(data-label);display:block;font:14px var(--sans);color:#455664}td:last-child:before{display:inline;margin-right:10px}}
+th,td:last-child{grid-column:1/-1;background:var(--panel)}th:first-child{padding:7px}
+td{text-align:left;padding:6px}td:before{content:attr(data-label);display:block;font:14px var(--sans);color:var(--secondary)}td:last-child:before{display:inline;margin-right:10px}}
 @media(max-width:445px){tr{grid-template-columns:repeat(2,minmax(0,1fr))}header{font-size:29px}h2{font-size:20px}}`;
   const hash = Buffer.from(digest(css), 'hex').toString('base64');
   const alternate = t('es', 'en');
@@ -399,9 +400,9 @@ td{text-align:left;padding:6px}td:before{content:attr(data-label);display:block;
     ? '<a href="../index.html?lang=' + locale + '">← ' + t('Lab', 'Laboratorio') + '</a>'
     : '';
   const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Caseflip · ${heading}</title><style>${css}</style></head>
-  <body><header>Caseflip<nav>${back} <a lang="${alternate}" href="index.${alternate}.html">${t('Español', 'English')}</a></nav></header><main><h1>${heading}</h1><small>${esc(context)}</small><p>${note}</p>${sections.join('')}</main>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${mark}"><title>Caseflip · ${heading}</title><style>${css}</style></head>
+  <body><header><span><img src="${mark}" width="31" height="30" alt="">Caseflip</span><nav>${back} <a lang="${alternate}" href="index.${alternate}.html">${t('Español', 'English')}</a></nav></header><main><h1>${heading}</h1><small>${esc(context)}</small><p>${note}</p>${sections.join('')}</main>
   <footer><a href="ablation.json">${t('Data', 'Datos')} (.json)</a><a href="ablation.${locale}.md">${t('Report', 'Informe')} (.md)</a></footer><template id="font-licenses">${licenses}</template></body></html>`;
   return { html, markdown: lines.join('\n') };
 }

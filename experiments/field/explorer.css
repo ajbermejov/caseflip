@@ -24,10 +24,10 @@ header {
 }
 .approved {
   color: var(--pine);
-  background: #d6e8d7;
+  background: var(--tint-a);
 }
 .invalid {
-  background: var(--ink);
+  background: var(--tint-b);
   outline: 1px dashed var(--hot);
 }
 .introtext,
@@ -48,7 +48,7 @@ header {
 }
 .ledger,
 .measure {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .row,
 .measure {
@@ -94,7 +94,7 @@ header {
 }
 button.row:hover,
 .measure:hover {
-  background: #e7edf3;
+  background: var(--raised);
 }
 button.row[aria-pressed='true'],
 .measure[aria-pressed='true'] {
@@ -131,23 +131,23 @@ button.row[aria-pressed='true'],
 }
 .breakdown > div:first-child {
   font: 12px var(--sans);
-  color: #c4d9d3;
+  color: var(--secondary);
 }
 .breakdown > div > :first-child {
   text-align: left;
 }
 .breakdown .change {
   font: 500 15px var(--mono);
-  color: var(--paper);
+  color: var(--text);
 }
 .breakdown .gain {
   color: var(--mint);
 }
 .breakdown .loss {
-  color: #ffb194;
+  color: var(--coral);
 }
 .bottom a {
-  color: var(--paper);
+  color: var(--text);
   text-decoration: none;
   font-size: 15px;
 }
@@ -158,7 +158,7 @@ button.row[aria-pressed='true'],
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  border-block: 1px solid var(--ink);
+  border-block: 1px solid var(--rule);
   margin: 18px 0 28px;
   padding-block: 20px;
 }
@@ -176,7 +176,7 @@ button.row[aria-pressed='true'],
 }
 .literal {
   padding: 16px;
-  color: #dcf7ee;
+  color: var(--text);
   background: #ffffff11;
   margin-block: 16px 0;
   font: 14px/1.5 var(--mono);

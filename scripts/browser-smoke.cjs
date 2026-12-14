@@ -39,11 +39,11 @@ async function inspect(browser, path, capture) {
   if (lang !== 'es') await click('lang');
   await snap('caseflip');
   await click('theme');
-  await snap('caseflip-dark');
+  await snap('caseflip-light');
+  await click('theme');
   await resize(390, 1570);
   await snap('mobile');
   await resize(1360, 890);
-  await click('theme');
   await click('input');
   assert.ok(await page.locator('#dialog').isVisible());
   await click('close');

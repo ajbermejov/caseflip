@@ -1,9 +1,6 @@
-import { typography, licenses } from '../../src/report/type.mjs';
+import { typography, licenses, mark } from '../../src/report/type.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const asset = (p) => readFileSync(new URL('../../assets/' + p, import.meta.url));
-const encode = (p) => asset(p).toString('base64');
-const mark = 'data:image/svg+xml;base64,' + encode('brand/mark.svg');
 const styles = typography + readFileSync(new URL('overview.css', import.meta.url), 'utf8');
 const digest = createHash('sha256').update(styles).digest('base64');
 
@@ -40,15 +37,15 @@ function map() {
     [137, 296, 'Reporter']
   ];
   return `<svg class="map" viewBox="0 0 386 345" aria-label="Flujo de ocho agentes en seis niveles" role="img">
-    <g fill="none" stroke="#847bd1" stroke-width="1.5">
+    <g fill="none" stroke="#738491" stroke-width="1.5">
     <path d="M193 46V66 M193 99V128 M193 113H74Q67 113 67 120V128 M193 161V190 M67 161V168Q67 175 74 175H193 M193 223V243 M193 276V296"/>
-    <path stroke="#bdb6ff" stroke-width="2" d="M193 99V107Q193 113 201 113H312Q319 113 319 120V128 M319 161V168Q319 175 312 175H201Q193 175 193 183V190"/>
+    <path stroke="#ff9b72" stroke-width="2" d="M193 99V107Q193 113 201 113H312Q319 113 319 120V128 M319 161V168Q319 175 312 175H201Q193 175 193 183V190"/>
     </g>${nodes
       .map(
         ([x, y, name], i) => `<g transform="translate(${x} ${y})">
-    <rect width="112" height="33" rx="8" fill="${i === 0 ? '#6252f4' : i === 4 ? '#eeeaff' : '#292951'}" stroke="${i === 4 ? '#bdb6ff' : '#575582'}"/>
-    <circle cx="13" cy="16.5" r="3.1" fill="${i === 4 ? '#6445ee' : i === 0 ? '#e1ddff' : '#76e3bf'}"/>
-    <text x="63" y="21" fill="${i === 4 ? '#282044' : '#f9f8ff'}" text-anchor="middle" font-size="12" font-weight="570">${name}</text></g>`
+    <rect width="112" height="33" rx="8" fill="${i === 0 ? '#14332f' : i === 4 ? '#3b2622' : '#131b23'}" stroke="${i === 4 ? '#ff9b72' : '#506371'}"/>
+    <circle cx="13" cy="16.5" r="3.1" fill="${i === 4 ? '#ff9b72' : i === 0 ? '#64f0c4' : '#64f0c4'}"/>
+    <text x="63" y="21" fill="${i === 4 ? '#ffded1' : '#f9f8ff'}" text-anchor="middle" font-size="12" font-weight="570">${name}</text></g>`
       )
       .join('')}</svg>`;
 }

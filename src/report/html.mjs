@@ -1,4 +1,4 @@
-import { typography, licenses } from './type.mjs';
+import { typography, licenses, mark } from './type.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { explainCheck } from './explain.mjs';
@@ -6,14 +6,12 @@ import { documentsFor } from '../schema.mjs';
 
 const bytes = (file) => readFileSync(new URL(file, import.meta.url));
 const text = (file) => bytes(file).toString('utf8');
-const b64 = (file) => bytes(file).toString('base64');
 const digest = (text) => createHash('sha256').update(text).digest('base64');
 const script = [text('language.js'), text('download.js'), explainCheck.toString(), text('app.js')].join(
   '\n'
 );
 const version = JSON.parse(text('../../package.json')).version;
 const styles = typography + text('app.css') + text('flow.css') + text('study.css');
-const mark = 'data:image/svg+xml;base64,' + b64('../../assets/brand/mark.svg');
 
 // The sole executable script is fixed and hash-pinned. Input, including pasted prose,
 // is transported as inert JSON. Never interpolate a case into markup or a script.

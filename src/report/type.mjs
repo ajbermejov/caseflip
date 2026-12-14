@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 
-const read = (file) => readFileSync(new URL('../../assets/fonts/' + file, import.meta.url));
-const notices = ['plex-sans-OFL.txt', 'plex-mono-OFL.txt', 'charter-LICENSE.txt'];
+const asset = (file) => readFileSync(new URL('../../assets/' + file, import.meta.url));
+const read = (file) => asset('fonts/' + file);
+export const mark = 'data:image/svg+xml;base64,' + asset('brand/mark.svg').toString('base64');
+const notices = ['plex-sans-OFL.txt', 'plex-mono-OFL.txt', 'barlow-OFL.txt'];
 const source = read('type.css').toString('utf8');
 const faces = [...source.matchAll(/url\(([\w-]+\.woff2)\)/g)].map((match) => match[1]);
 

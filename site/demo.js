@@ -27,50 +27,94 @@
     parent.append(n);
     return n;
   }
+  const sourceTabs = [...$('sourceMode').children];
+  let required = false;
+  const totals = series.map((rows) => {
+    const verified = rows.filter((r) => r.score === 'ok').length;
+    const unsupported = rows.filter((r) => r.score === 'part').length;
+    return [verified + unsupported, verified, unsupported];
+  });
+  function compare() {
+    const metrics = $('metrics');
+    metrics.replaceChildren();
+    const labels = [
+      t('Correct values', 'Valores correctos'),
+      t('Correct with evidence', 'Aciertos con respaldo'),
+      t('Correct without evidence', 'Aciertos sin respaldo')
+    ];
+    labels.forEach((name, k) => {
+      const row = add(metrics, 'div', '', 'metric');
+      row.setAttribute('role', 'group');
+      const count = (v) => v + t(' of ', ' de ') + size;
+      row.setAttribute('aria-label', name + ', A ' + count(totals[0][k]) + ', B ' + count(totals[1][k]));
+      totals.forEach((values, i) => {
+        if (i) add(row, 'span', name, 'caption');
+        const panel = add(row, 'div', '', 'measure ' + (i ? 'b' : 'a'));
+        add(panel, 'strong', values[k], 'number');
+        const meter = add(panel, 'span', '', 'meter');
+        meter.setAttribute('aria-hidden', 'true');
+        for (let j = 0; j < size; j++) add(meter, 'i', '', j < values[k] ? 'on' : '');
+      });
+    });
+  }
   function inspect() {
-    const row = series[arm][index],
-      test = cases[row.variant],
-      expected = test.expect[row.field];
+    const ref = series[0][index],
+      test = cases[ref.variant],
+      expected = test.expect[ref.field];
     $('place').textContent = t('Field ', 'Campo ') + (index + 1) + t(' of ', ' de ') + size;
+    $('pkg').textContent = test.change.Q;
+    $('field').textContent =
+      names(ref.field) + t(', round ', ', ronda ') + ref.round + t(' of 5', ' de 5');
+    sourceTabs.forEach((tab, k) => tab.setAttribute('aria-pressed', String(k === Number(required))));
     const record = $('record');
     record.replaceChildren();
-    add(record, 'h2', test.change.Q);
-    add(
-      record,
-      'p',
-      names(row.field) + t(', round ', ', ronda ') + row.round + t(' of 5', ' de 5'),
-      'context'
-    );
-    const line = add(record, 'div', '', 'line');
-    add(line, 'strong', row.value ?? '∅');
-    add(line, 'span', state(row), row.score === 'ok' ? 'good' : 'bad');
-    if (row.score === 'miss') add(record, 'p', t('Expected ', 'Valor esperado ') + expected.value);
-    const list = (label, ids, cls) => {
-      add(record, 'h3', label);
-      if (!ids.length) add(record, 'p', t('No citations supplied.', 'Sin citas en la respuesta.'));
+    series.forEach((rows, i) => {
+      const row = rows[index];
+      const section = add(record, 'div', '', 'evidence ' + (i ? 'b' : 'a'));
+      add(section, 'b', i ? 'B' : 'A', 'tag');
+      const content = add(section, 'div', '', 'body');
+      const line = add(content, 'div', '', 'line');
+      add(line, 'strong', row.value ?? '∅');
+      add(line, 'span', state(row), row.score === 'ok' ? 'good' : 'bad');
+      if (row.score === 'miss') add(content, 'p', t('Expected ', 'Valor esperado ') + expected.value);
+      const ids = required ? expected.support : row.citations;
+      if (!ids.length) add(content, 'p', '"citations": []', 'source');
       for (const id of ids) {
-        const src = add(record, 'div', '', 'source ' + cls);
-        add(src, 'b', id);
+        const src = add(content, 'div', '', 'source');
+        add(src, 'b', 'Ref. ' + id);
         add(src, 'span', test.change[id].split(' | ').slice(1).join(' → '));
       }
-    };
-    const exact = [...row.citations].sort().join() === [...expected.support].sort().join();
-    if (exact) list(t('Cited and required', 'Citadas y requeridas'), row.citations, 'good');
-    else {
-      list(t('Sources cited', 'Fuentes citadas'), row.citations, 'bad');
-      list(t('Required sources', 'Fuentes requeridas'), expected.support, 'good');
-    }
-    const details = add(record, 'details', '');
-    add(details, 'summary', t('Recorded field', 'Campo original'));
-    add(details, 'pre', JSON.stringify({ value: row.value, citations: row.citations }, null, 2));
+      if (required) {
+        const supplied = ids.filter((id) => row.citations.includes(id)).length;
+        const count = caseflipLanguage.count(supplied, ids.length, t('en', 'es'));
+        const included = t(
+          'Cited ' + count + ' required ' + (ids.length === 1 ? 'source.' : 'sources.'),
+          (supplied === 1 ? 'Se citó ' : 'Se citaron ') +
+            count +
+            (ids.length === 1 ? ' fuente exigida.' : ' fuentes exigidas.')
+        );
+        add(content, 'p', included, 'coverage');
+      }
+      const details = add(content, 'details', '');
+      add(details, 'summary', t('Recorded field', 'Campo original'));
+      add(details, 'pre', JSON.stringify({ value: row.value, citations: row.citations }, null, 2));
+    });
   }
+  sourceTabs.forEach(
+    (tab, k) =>
+      (tab.onclick = () => {
+        required = !!k;
+        inspect();
+      })
+  );
   const marks = series[0].map((row, i) => {
     const grid = $('grid');
     if (i % 10 === 0) add(grid, 'div', '', 'block');
     const cell = add(grid.lastElementChild, 'button', '');
     cell.addEventListener('click', () => {
       select(i);
-      if (matchMedia('(max-width: 820px)').matches) grid.scrollIntoView({ block: 'start' });
+      if ($('inspector').getBoundingClientRect().top < 0)
+        $('inspector').scrollIntoView({ block: 'start' });
     });
     cell.addEventListener('keydown', (e) => {
       const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -5, ArrowDown: 5 }[e.key];
@@ -113,10 +157,13 @@
       e.textContent = t(en, e.dataset.es);
     });
     $('model').textContent = model.replace(' Instruct', '');
+    $('modelSmall').textContent = $('model').textContent;
+    $('arms').setAttribute('aria-label', t('Show fields for', 'Ver campos de'));
+    $('sourceMode').setAttribute('aria-label', t('Sources', 'Fuentes'));
     tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === arm)));
     const rows = series[arm];
-    $('correct').textContent = rows.filter((x) => ['part', 'ok'].includes(x.score)).length;
-    $('supported').textContent = rows.filter((x) => x.score === 'ok').length;
+    compare();
+    document.querySelector('.map').classList.toggle('variant', arm === 1);
     marks.forEach((m, i) => {
       const r = rows[i];
       m.className = r.score;

@@ -1,4 +1,4 @@
-import { typography, licenses } from '../../src/report/type.mjs';
+import { typography, licenses, mark } from '../../src/report/type.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -16,6 +16,7 @@ export function html(data, locale = 'en', overview = false) {
     .replaceAll('>', '\\u003e')
     .replaceAll('&', '\\u0026');
   return read('template.html')
+    .replaceAll('@MARK@', mark)
     .replace('@HOME@', overview ? 'href="../index.html"' : '')
     .replace('@LANG@', locale === 'es' ? 'es' : 'en')
     .replaceAll('@VERSION@', version)

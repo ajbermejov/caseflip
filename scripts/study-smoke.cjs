@@ -68,7 +68,8 @@ async function main() {
     await go('demo');
     await snap('jerarquia');
     await click('theme');
-    await snap('jerarquia-oscura');
+    await snap('jerarquia-clara');
+    await click('theme');
     await page.locator('.handoff [data-id="Sentinel"]').first().click();
     assert.equal(await page.locator('aside h3').textContent(), 'Sentinel');
     await page.locator('.playback .walk').last().click();

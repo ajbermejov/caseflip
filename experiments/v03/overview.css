@@ -3,14 +3,13 @@
 }
 body {
   margin: 0;
-  color: #171c34;
-  background: #f6f7fb;
-  font:
-    15px/1.53 var(--sans);
+  color: var(--text);
+  background: var(--canvas);
+  font: 15px/1.53 var(--sans);
 }
 header {
-  background: #fff;
-  border-bottom: 1px solid #e0e4ef;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
 }
 main,
 nav {
@@ -39,23 +38,22 @@ nav {
 }
 nav a {
   font-size: 14px;
-  color: #444c69;
+  color: var(--secondary);
 }
 small,
 .cap {
-  font:
-    550 12px/1.5 var(--mono);
+  font: 550 12px/1.5 var(--mono);
   letter-spacing: 0.04em;
 }
 small {
   font-size: 11px;
-  color: #5144e7;
-  background: #efedff;
-  border-radius: 6px;
+  color: var(--mint);
+  background: var(--tint-a);
+  border-radius: 4px;
   padding: 3px 6px;
 }
 a {
-  color: #5043d8;
+  color: var(--mint);
   font-weight: 570;
   text-decoration: none;
 }
@@ -64,14 +62,14 @@ a:hover {
   text-underline-offset: 3px;
 }
 a:focus-visible {
-  outline: 3px solid #8175f9;
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 .hero {
-  background: radial-gradient(ellipse at 86% 30%, #353268 0%, transparent 55%), #191b38;
+  background: linear-gradient(112deg, var(--tint-a), var(--panel) 49%, var(--tint-b));
   color: white;
-  border: 1px solid #27284c;
-  border-radius: 22px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
   display: grid;
   grid-template-columns: 1.28fr 1fr;
   align-items: center;
@@ -80,12 +78,12 @@ a:focus-visible {
   margin: 28px 0;
 }
 .cap {
-  color: #574bc9;
+  color: var(--coral);
   text-transform: uppercase;
   letter-spacing: 0.065em;
 }
 .hero .cap {
-  color: #bfbaff;
+  color: var(--mint);
 }
 h1,
 h2,
@@ -97,8 +95,10 @@ h1 {
   font-size: clamp(44px, 5vw, 67px);
   line-height: 1.01;
   margin: 14px 0 16px;
-  font-weight: 645;
-  letter-spacing: -0.055em;
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 h2 {
   font-size: clamp(21px, 2.1vw, 27px);
@@ -114,12 +114,12 @@ h3 {
   margin: 10px 0 8px;
 }
 p {
-  color: #515b76;
+  color: var(--secondary);
   font-size: 14px;
 }
 .hero p {
   font-size: 16px;
-  color: #d4d7f0;
+  color: var(--text);
   max-width: 48ch;
 }
 .buttons {
@@ -129,23 +129,23 @@ p {
 }
 .buttons a {
   font-size: 14px;
-  color: #e0e1fc;
+  color: var(--text);
 }
 .buttons .cta {
   display: inline-block;
   padding: 12px 19px;
-  background: #fff;
-  color: #30268f;
-  border-radius: 10px;
+  background: var(--mint);
+  color: var(--canvas);
+  border-radius: 4px;
   transition: background 0.16s;
 }
 .cta:hover {
-  background: #e8e5ff;
+  background: #98f8df;
   text-decoration: none;
 }
 .diagram {
   display: block;
-  border-radius: 18px;
+  border-radius: 4px;
   background-image: radial-gradient(#7873bc59 0.7px, transparent 1px);
   background-size: 16px 16px;
 }
@@ -170,7 +170,7 @@ footer,
 .note,
 .controls span {
   font-size: 13px;
-  color: #59637a;
+  color: var(--secondary);
 }
 .cards,
 .controls {
@@ -182,9 +182,9 @@ article,
 .panel,
 .controls a,
 details {
-  border: 1px solid #dee2ed;
-  background: #fff;
-  border-radius: 16px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 4px;
   box-shadow: 0 2px 3px #16204704;
 }
 article,
@@ -227,7 +227,7 @@ td,
 th {
   padding: 14px 20px;
   text-align: right;
-  border-top: 1px solid #e7e9f1;
+  border-top: 1px solid var(--rule);
 }
 th:first-child {
   text-align: left;
@@ -236,20 +236,20 @@ th:first-child {
 thead th {
   font-weight: 550;
   font-size: 12px;
-  color: #53617c;
-  background: #f6f7fc;
+  color: var(--secondary);
+  background: var(--raised);
 }
 td:last-child {
   font-size: 13px;
-  color: #88510d;
+  color: var(--gold);
 }
 .loss {
-  color: #be3348;
+  color: var(--coral);
   font-weight: 640;
 }
 .note {
-  border-top: 1px solid #e7e9f1;
-  background: #fafbff;
+  border-top: 1px solid var(--rule);
+  background: var(--raised);
   padding-block: 16px;
 }
 .controls {
@@ -266,7 +266,7 @@ td:last-child {
   margin-top: 4px;
 }
 .controls a:hover {
-  border-color: #827bdf;
+  border-color: var(--mint);
   text-decoration: none;
 }
 details {
@@ -358,11 +358,11 @@ footer {
   .scroll th:first-child {
     position: sticky;
     left: 0;
-    background: #fff;
+    background: var(--panel);
     white-space: normal;
     min-width: 118px;
     padding: 12px 10px 12px 15px;
-    box-shadow: 1px 0 #e7e9f1;
+    box-shadow: 1px 0 var(--rule);
   }
   .scroll td,
   .scroll th {

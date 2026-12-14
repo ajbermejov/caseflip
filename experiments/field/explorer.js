@@ -223,7 +223,9 @@
             return `<div class="block ${v === variant ? 'here' : ''}">${squares}</div>`;
           })
           .join('');
-        return `<div class="line ${a === arm ? 'sel' : ''}">
+        const condition =
+          a === 'repeat' ? 'control' : ['base', 'index-only'].includes(a) ? 'reference' : 'variant';
+        return `<div data-condition="${condition}" class="line ${a === arm ? 'sel' : ''}">
 <button class="rowname" data-arm="${a}" aria-pressed="${a === arm}">${lab[a]}</button>${groups}<span class="num">${right}</span><span class="num cited">${both}</span></div>`;
       })
       .join('');
