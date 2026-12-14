@@ -1,6 +1,13 @@
 # Release notes
 
-## Unreleased
+## 0.2.0 · 2026-12-14
+
+[Try an example](https://ajbermejov.github.io/caseflip/?lang=en) · [Test your own case](https://ajbermejov.github.io/caseflip/?lang=en#case) · [Español](docs/es.md)
+
+- Edit a CSV, retrieval or agent example in the browser. Inspect the value, citation and proposed action against the same rules used by the CLI.
+- Make a single-field test without writing JSON. Set the expected value and source, then check one answer or compare two.
+- Download a ZIP containing the test, engine and an optional GitHub Actions example. Replay it with Node.js 22 or later. No API key, installation or model download is required.
+- Open the [recorded npm trial](https://ajbermejov.github.io/caseflip/study.html?lang=en) from the home page. Each answer now has a distinct accessible name for its disclosure control.
 
 - Use IBM Plex Sans for the interface and wordmark, IBM Plex Mono for data and Barlow Condensed for comparison headings. All three are available offline.
 - Use locale-specific counters, dates, percentages and export labels throughout the English and Spanish views.

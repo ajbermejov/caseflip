@@ -1,14 +1,34 @@
 <p align="center"><img src="assets/brand/mark.svg" width="56" alt=""></p>
 
 <h1 align="center">Caseflip</h1>
-<p align="center"><strong>Turn an AI mistake into a regression test.</strong></p>
-<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the interactive demo</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/lab/?lang=en">Full lab</a></p>
-<p align="center"><a href="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml"><img src="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml/badge.svg?branch=main" alt="Caseflip checks on main"></a><br>v0.1.0 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
+<p align="center"><strong>Unit tests for AI answers.</strong></p>
+<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the live example</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=en#case">Test my case</a></p>
+<p align="center"><a href="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml"><img src="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml/badge.svg?branch=main" alt="Caseflip checks on main"></a><br>v0.2.0 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
 <p align="center"><a href="docs/es.md">Español</a> · <a href="docs/cases.md">Your first case</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="experiments/dispatch/README.md">Paired trial</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
-An assistant gets the installed version right and cites two records about the wrong package. Would your test catch it? Caseflip compares saved AI answers before and after a prompt or skill change. It checks values, evidence and task boundaries separately.
+**Did your prompt or agent skill improve?** Compare two saved answers. Check exact values, required citations and action limits separately. Run the same test locally or in a pull request.
 
-**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Pick a field and switch between **Sources cited** and **Required sources**. No signup or API key is required.
+**Try it now.** Both answers in the [editable CSV example](https://ajbermejov.github.io/caseflip/?lang=en) say `UTC`. Only one cites the export specification. Select **Fix B** to see how a single citation changes the verdict. The **RAG** and **Agents** tabs cover a misleading document and a forbidden proposal. These examples are synthetic.
+
+## Test your own answer
+
+1. Open [My case](https://ajbermejov.github.io/caseflip/?lang=en#case). Enter a question, one expected value, the supporting excerpt and the value returned by your assistant. Choose what it cited. Optionally add an earlier answer.
+2. Select **Run test**. Inspect the result, then download the ZIP before leaving the page. The form stays in your tab. The ZIP contains your text.
+3. Extract the ZIP into your project. With Node.js 22 or later, run the following command at the project root.
+
+```sh
+node caseflip-check/run.mjs
+```
+
+Update `after.json` with the next answer using the same structure. You decide which source supports the field. The engine compares exact values and annotated document IDs. An omitted required citation fails. A different, unreviewed document needs review. Free-form prose requires annotation.
+
+[Use it in my project](https://ajbermejov.github.io/caseflip/?lang=en#project) · [Optional GitHub Actions example](starter/caseflip.yml.example) · [Portable test guide](starter/README.md) · [Create a multi-field case](docs/cases.md)
+
+To run the new interface entirely offline from this checkout, use `node scripts/build-pages.mjs local/site` with a fresh destination and open `local/site/index.html`. No dependencies, server or credentials required.
+
+## Inspect a recorded comparison
+
+[Inspect the npm trial](https://ajbermejov.github.io/caseflip/study.html?lang=en) or [open the full lab](https://ajbermejov.github.io/caseflip/lab/?lang=en). Try **Sources cited** and **Required sources** on the same field.
 
 | Same 60 fields, Qwen2.5 1.5B on npm dependencies | Table only | With instructions |
 |---|---:|---:|
@@ -37,7 +57,7 @@ The lab includes 720 recorded responses, three skills, two models and a table-on
 
 In the recorded Qwen and npm comparison, the table alone raised fully supported fields from 1 to 51 out of 60. None of the three skills met the joint recommendation criterion across both models and tasks. [Read the study](experiments/field/README.md), [check the activation pilot](experiments/activation/README.md) or [compare your own components](docs/ablation.md).
 
-The research notes preserve the version numbers and commit IDs of earlier local prototypes. This initial release includes the plans and recordings needed for replay. The development commits are kept separately.
+The research notes preserve the version numbers and commit IDs of earlier local prototypes. The repository includes the plans and recordings needed for replay. The development commits are kept separately.
 
 ## Try a small bilingual example
 

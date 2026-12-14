@@ -1,8 +1,32 @@
-# Caseflip en cinco minutos
+# Caseflip · Pruebas unitarias para respuestas de IA
 
-Una respuesta puede citar un informe real y sacar de él una conclusión equivocada. Caseflip permite guardar el error y comprobar si vuelve a aparecer en otra respuesta.
+[Versión 0.2.0](../CHANGELOG.md) · Node.js 22 o posterior · MIT
 
-[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Compara **Solo tabla** y **Con instrucciones**. Selecciona un campo y alterna entre **Fuentes citadas** y **Fuentes exigidas** para ver qué documentos respaldan cada respuesta. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
+**¿Mejoró tu prompt o tu skill?** Compara dos respuestas guardadas y comprueba por separado el dato, las citas y los límites de la tarea. Repite la misma prueba en local o al revisar una propuesta de cambio.
+
+[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) · [Probar mi caso](https://ajbermejov.github.io/caseflip/?lang=es#case) · [Usarlo en mi proyecto](https://ajbermejov.github.io/caseflip/?lang=es#project) · [English](../README.md)
+
+Las dos respuestas del ejemplo del CSV dicen `UTC`. Solo una cita la especificación de exportación. Pulsa **Corregir B** y observa cómo cambia el resultado al sustituir una cita. Las pestañas **RAG** y **Agentes** muestran una devolución justificada con una garantía y una propuesta de publicación sin permiso. Los tres ejemplos son sintéticos.
+
+## Comprueba una respuesta propia
+
+1. En **Mi caso**, escribe la pregunta, un dato esperado, el fragmento que lo acredita y el dato que devolvió el asistente. Indica qué fuente citó. Si quieres, añade la respuesta anterior.
+2. Pulsa **Comprobar** y lee el motivo. El borrador se queda en la pestaña. Descarga el ZIP antes de salir. El archivo incluye tus textos.
+3. Descomprime el ZIP en tu proyecto. Con Node.js 22 o posterior, ejecuta el comando desde la raíz.
+
+```sh
+node caseflip-check/run.mjs
+```
+
+Para repetir la prueba, actualiza `after.json` con los datos de la siguiente respuesta, respetando su estructura. Tú indicas qué fuente respalda el campo. El motor compara el valor exacto y los identificadores de las fuentes. Omitir una cita obligatoria es un fallo. Una fuente distinta sin clasificar queda pendiente de revisión. La prosa libre requiere anotación.
+
+[Ejemplo opcional de GitHub Actions](../starter/caseflip.yml.example) · [Guía del paquete descargable](../starter/README.md#español)
+
+Para abrir la interfaz sin conexión desde el código fuente, ejecuta `node scripts/build-pages.mjs local/site` con una carpeta de destino nueva y abre `local/site/index.html`. No necesitas instalar paquetes, iniciar un servidor ni introducir claves.
+
+## Examina un ensayo grabado
+
+[Abre la comparación de npm](https://ajbermejov.github.io/caseflip/study.html?lang=es). Selecciona un campo y alterna entre **Fuentes citadas** y **Fuentes exigidas**. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
 
 | Los mismos 60 campos de dependencias de npm con Qwen2.5 1.5B | Solo tabla | Con instrucciones |
 |---|---:|---:|
@@ -13,7 +37,7 @@ Con las instrucciones hubo dos aciertos más en el dato y 38 campos menos con el
 
 **¿Es tu primera contribución?** [Elige una tarea abierta](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [propón un ejemplo](https://github.com/ajbermejov/caseflip/issues/new?template=ejemplo.yml) o consulta la [guía de colaboración](../CONTRIBUTING.md#primera-contribución). Puedes participar en español o en inglés.
 
-En la portada, el color menta identifica la referencia y el coral identifica la variante con instrucciones. La forma de las marcas distingue los aciertos con respaldo, los aciertos sin respaldo y los errores. Caseflip usa IBM Plex Sans para los textos y la marca, IBM Plex Mono para los datos y Barlow Condensed para los titulares. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
+En el ensayo de npm, el color menta identifica la referencia y el coral identifica la variante con instrucciones. La forma de las marcas distingue los aciertos con respaldo, los aciertos sin respaldo y los errores. Caseflip usa IBM Plex Sans para los textos y la marca, IBM Plex Mono para los datos y Barlow Condensed para los titulares. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
 
 ## Abre el laboratorio
 

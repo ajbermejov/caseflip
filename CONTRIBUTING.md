@@ -43,6 +43,10 @@ For bugs, include the Node version, operating system, a minimal synthetic exampl
 
 ## Report interface
 
-To reproduce the public demo, run `node scripts/build-pages.mjs local/site` with a fresh destination. Serve that directory with a static HTTP server. The builder reads the bundled recordings and synthetic examples. Never include your own reports in the Pages directory. To run the optional browser checks, use `node scripts/pages-smoke.cjs local/site`. To regenerate the social card, use `node scripts/preview.cjs local/site/lab`.
+To reproduce the public demo, run `node scripts/build-pages.mjs local/site` with a fresh destination. Open its `index.html` directly or use a static HTTP server. The recorded npm comparison lives in `study.html`. The builder reads the bundled recordings and synthetic examples. Never include your own reports in the Pages directory. To run the optional browser checks, use `node scripts/quick-smoke.cjs local/site` for the editable tests and `node scripts/pages-smoke.cjs local/site` for the recorded study. To regenerate the social card, use `node scripts/preview.cjs local/site/lab`.
 
 With a separate developer environment providing Playwright and a Chromium browser, generate `reports/demo` using the command in the README, then run `node scripts/browser-smoke.cjs reports/demo/index.html`. Set `CHROME_BIN` to an installed Chrome executable when needed. The smoke check runs offline. It exercises both languages, narrow and wide layouts, all 22 saved demo answers, eight stage buttons, the review queue, replay and JSON exports. The optional second argument is an existing screenshot directory. Neither the CLI nor the normal test suite requires Playwright.
+
+## Comprobar la interfaz en local
+
+Ejecuta `node scripts/build-pages.mjs local/site` con una ruta de salida nueva. Abre `local/site/index.html` para la prueba editable o `local/site/study.html` para el ensayo de npm. Las pruebas opcionales de navegador requieren Playwright y Chromium en el entorno de desarrollo. Para comprobar ambos recorridos usa `node scripts/quick-smoke.cjs local/site` y `node scripts/pages-smoke.cjs local/site`. Ninguna de estas herramientas se incluye como dependencia de la aplicación.

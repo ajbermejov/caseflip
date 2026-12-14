@@ -96,7 +96,9 @@
         add(content, 'p', included, 'coverage');
       }
       const details = add(content, 'details', '');
-      add(details, 'summary', t('Recorded field', 'Campo original'));
+      const summary = add(details, 'summary', t('Recorded field', 'Campo original'));
+      const label = i ? t('With instructions','Con instrucciones') : t('Table only','Solo tabla');
+      summary.setAttribute('aria-label', summary.textContent + ', ' + label);
       add(details, 'pre', JSON.stringify({ value: row.value, citations: row.citations }, null, 2));
     });
   }
@@ -141,8 +143,9 @@
         link.pathname += 'index.html';
       link.search = '?lang=' + lang;
     });
-    document.querySelector('.manual').href =
-      'https://github.com/ajbermejov/caseflip/blob/main/docs/' + t('cases.md', 'es.md');
+    document.querySelector('.manual').href = './index.html?lang=' + lang + '#case';
+    document.querySelector('footer a:last-child').href =
+      'https://github.com/ajbermejov/caseflip/issues/new?template=' + t('example.yml', 'ejemplo.yml');
     document.title = t(
       'Caseflip — Do the sources support the answer?',
       'Caseflip — ¿Las citas respaldan la respuesta?'

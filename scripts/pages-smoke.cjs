@@ -33,7 +33,7 @@ const assert = require('node:assert/strict');
     p.on('request', (r) => {
       if (/^https?:/.test(r.url())) errors.push(r.url());
     });
-    const base = pathToFileURL(resolve(dir, 'index.html')).href;
+    const base = pathToFileURL(resolve(dir, 'study.html')).href;
     await p.goto(base);
     await p.evaluate(() => document.fonts.ready);
     assert.deepEqual(errors, []);

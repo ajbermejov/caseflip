@@ -2,74 +2,163 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caseflip · Test AI answers and their sources</title>
-<meta name="description" content="Inspect real AI answers, compare instructions and check citations. A hands-on Caseflip demo using recorded responses, with no signup or API key.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Caseflip · Unit tests for AI answers</title>
+<meta name="description" content="Test saved AI answers for wrong values, missing citations and forbidden actions. Build a local regression test without API keys.">
+<meta property="og:title" content="Caseflip · Unit tests for AI answers">
+<meta property="og:description" content="Compare prompts and agent skills. Try an editable example or build your own test offline.">
+<meta property="og:image" content="https://ajbermejov.github.io/caseflip/preview.png">
+<meta name="theme-color" content="#0c1116">
 <link rel="canonical" href="https://ajbermejov.github.io/caseflip/">
 <link rel="alternate" hreflang="es" href="https://ajbermejov.github.io/caseflip/?lang=es">
 <link rel="icon" type="image/svg+xml" href="./mark.svg">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ajbermejov.github.io/caseflip/">
-<meta property="og:title" content="Caseflip — Do the sources support the answer?">
-<meta property="og:description" content="60 correct values. Only 13 backed by the required sources. Explore the recorded experiment in your browser.">
-<meta property="og:image" content="https://ajbermejov.github.io/caseflip/preview.png">
-<meta property="og:image:alt" content="Caseflip compares two results from a recorded npm dependency lookup.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c1116">
 <link rel="stylesheet" href="./fonts/type.css">
-<link rel="stylesheet" href="./demo.css">
+<link rel="stylesheet" href="./start.css">
 <script src="./language.js" defer></script>
-<script src="./demo.js" defer></script>
+<script src="./engine.js" defer></script>
+<script src="./archive.js" defer></script>
+<script src="./start.js" defer></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><img src="./mark.svg" width="31" height="30" alt="">Caseflip</a>
-  <div class="crumb"><span data-es="Dependencias de npm">npm dependencies</span><span class="quantity" data-es="60 campos">60 fields</span></div>
-  <nav>
-    <span id="model"></span>
-    <button id="lang" lang="es" aria-label="Español">ES</button>
-    <a class="github" href="https://github.com/ajbermejov/caseflip">GitHub</a>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.8 7"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7M12 19h9"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <a class="brand" href="#home"><img src="./mark.svg" height="29" width="32" alt="">Caseflip</a>
+  <nav aria-label="Caseflip">
+    <a href="#home" data-es="Demo">Demo</a>
+    <a href="#case" data-es="Mi caso">My case</a>
+    <a href="#project" data-es="Integración">Integration</a>
+    <a data-page="lab/index.html" href="./lab/index.html"><span data-es="Laboratorio">Lab</span><svg><use href="#external"/></svg></a>
   </nav>
-</header>
-<main>
-<section class="study">
-  <h1 class="mast">
-    <span class="side a"><span class="over"><b class="tag">A</b><span data-es="Referencia">Baseline</span></span><strong data-es="Solo tabla">Table only</strong></span>
-    <i class="slash" aria-hidden="true"></i>
-    <span class="side b"><span class="over"><span data-es="Variante">Variant</span><b class="tag">B</b></span><strong data-es="Con instrucciones">With instructions</strong></span>
-  </h1>
-  <div id="metrics"></div>
-  <section id="inspector">
-    <div class="context"><div class="pager"><button id="prev" aria-label="Previous field">‹</button><span id="place"></span><button id="next" aria-label="Next field">›</button></div>
-      <span id="pkg"></span><span id="field"></span><span id="modelSmall"></span>
-      <div class="switch" id="sourceMode" role="group"><button data-es="Fuentes citadas" aria-pressed="true">Sources cited</button><button data-es="Fuentes exigidas" aria-pressed="false">Required sources</button></div>
+  <div class="tools"><div class="langs"><button lang="en" aria-label="English" id="en">EN</button><button lang="es" aria-label="Español" id="es">ES</button></div>
+  <a class="github" href="https://github.com/ajbermejov/caseflip">GitHub<svg><use href="#external"/></svg></a></div>
+</div></header>
+<noscript>Enable JavaScript to run Caseflip locally. Activa JavaScript para probar Caseflip en local.</noscript>
+<main class="wrap">
+<div id="home">
+  <section class="hero">
+    <div class="intro">
+      <div class="flag"><i></i><span data-es="Pruebas de regresión">Regression testing</span></div>
+      <h1><span data-es="Pruebas unitarias">Unit tests for</span><br><span class="mint" data-es="para respuestas de IA">AI answers</span><b>.</b></h1>
+      <p data-es="¿Mejoró tu prompt o tu skill? Compara dos respuestas y detecta datos erróneos, citas sin respaldo y acciones sin permiso.">Did your prompt or skill improve? Compare two answers and catch wrong values, unsupported citations and unauthorized actions.</p>
+      <div class="cta"><a class="button primary" href="#case"><span data-es="Probar mi caso">Test my case</span><svg><use href="#arrow"/></svg></a>
+      <a class="button" href="#project"><svg><use href="#terminal"/></svg><span data-es="Usarlo en mi proyecto">Use in my project</span></a></div>
+      <p class="meta" data-es="En local · Sin claves API · Sin dependencias">Local · No API keys · No dependencies</p>
     </div>
-    <div id="record" aria-live="polite" aria-atomic="true"></div>
+    <section class="bench" aria-labelledby="question">
+      <div class="tabs">
+        <button data-kind="code" data-es="Desarrollo">Software</button>
+        <button data-kind="rag">RAG</button>
+        <button data-kind="agent" data-es="Agentes">Agents</button>
+        <button id="restart"><svg><use href="#refresh"/></svg></button>
+      </div>
+      <div class="bench-main">
+        <h2 id="question"></h2>
+        <p id="demoHint" class="muted" data-es="Edita un dato o cambia la fuente citada.">Edit a value or switch a citation.</p>
+        <div class="split">
+          <div class="side" id="a">
+            <div class="pair"><b>A</b><span data-es="Antes">Before</span><output id="sa"></output></div>
+            <label><span data-es="Respuesta">Answer</span><input id="va" spellcheck="false" maxlength="160" autocomplete="off"></label>
+            <label><span id="la"></span><select id="ca"></select></label>
+          </div>
+          <div class="side" id="b">
+            <div class="pair"><b>B</b><span data-es="Después">After</span><output id="sb"></output></div>
+            <label><span data-es="Respuesta">Answer</span><input id="vb" spellcheck="false" maxlength="160" autocomplete="off"></label>
+            <label><span id="lb"></span><select id="cb"></select></label>
+          </div>
+        </div>
+        <div class="explain"><div aria-live="polite" aria-atomic="true"><strong id="finding"></strong><p id="reason"></p></div><button class="small" id="fix"></button></div>
+        <details id="sources"><summary data-es="Ver las reglas y las fuentes">Inspect rules and sources</summary><div id="fragments"></div></details>
+      </div>
+      <div class="bench-end"><span data-es="Ejemplo sintético">Synthetic example</span><button class="text-btn" id="saveExample"><svg><use href="#down"/></svg><span data-es="Descargar prueba">Download test</span></button></div>
+    </section>
   </section>
-</section>
-<section class="map">
-  <div class="map-top"><h2 data-es="¿Las citas respaldan la respuesta?">Do the sources support the answer?</h2>
-   <div id="arms" role="group" class="switch">
-    <button class="a" data-es="A · Solo tabla">A · Table only</button>
-    <button class="b" data-es="B · Con instrucciones">B · With instructions</button>
-   </div>
+  <section class="experiment">
+    <div>
+      <div class="flag"><i></i><span data-es="Ensayo grabado / npm">Recorded trial / npm</span></div>
+      <h2 data-es="Acertó los 60 datos. Solo respaldó 13.">60 correct values. Only 13 supported.</h2>
+      <p data-es="Con las instrucciones, Qwen acertó dos datos más. Los aciertos con las fuentes exigidas bajaron de 51 a 13. Revisa las citas de cada respuesta.">With instructions, Qwen got two more values right. Correct answers with the required sources fell from 51 to 13. Inspect the citations for each answer.</p>
+      <a data-page="study.html" href="./study.html" class="jump"><span data-es="Ver la comparación">See the comparison</span><svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="chart">
+      <div class="chart-line"><span data-es="De 60 campos">Out of 60 fields</span><span class="mint" data-es="Solo tabla">Table only</span><span class="coral" data-es="Con instrucciones">With instructions</span></div>
+      <div class="chart-line"><span data-es="Dato correcto">Correct value</span><b>58</b><b>60</b></div>
+      <div class="chart-line"><span data-es="Correcto con respaldo">Correct and supported</span><b>51</b><b>13</b></div>
+    </div>
+  </section>
+</div>
+<section id="case" class="subpage" hidden>
+  <a class="back" href="#home" data-es="← Volver a la demo">← Back to demo</a>
+  <h1 data-es="Prueba tu caso">Test your case</h1>
+  <p class="lead" data-es="Comprueba un dato concreto. Tú indicas qué fuente lo acredita. El borrador se queda en esta pestaña. Descárgalo antes de salir o recargar.">Test one specific value. You identify the supporting source. Your draft stays in this tab. Download it before leaving or reloading.</p>
+  <div class="case-layout">
+    <form id="custom" autocomplete="off" novalidate>
+      <div class="form-head"><h2 data-es="La regla">The rule</h2><button class="text-btn" id="fill" type="button" data-es="Rellenar ejemplo">Fill example</button></div>
+      <label><span data-es="Pregunta">Question</span><input id="task" required maxlength="320"></label>
+      <div class="two">
+        <label><span data-es="Valor esperado">Expected value</span><input id="expected" required maxlength="240"></label>
+        <label><span data-es="Fuente exigida">Required source</span><textarea rows="2" id="source" required maxlength="1000"></textarea></label>
+      </div>
+      <h2 data-es="La respuesta">The answer</h2>
+      <div class="two">
+        <label><span data-es="Dato del asistente">Assistant’s value</span><input id="actual" required maxlength="240"></label>
+        <label><span data-es="Fuente citada">Cited source</span><select id="cite" required></select></label>
+      </div>
+      <div id="otherLine" hidden><label><span data-es="Otra fuente citada (sin evaluar)">Other cited source (unreviewed)</span><textarea rows="2" id="other" maxlength="1000"></textarea></label></div>
+      <label class="check"><input type="checkbox" id="include"><span data-es="Comparar con una respuesta anterior">Compare with a previous answer</span></label>
+      <div id="previous" class="two" hidden>
+        <label><span data-es="Dato anterior">Previous value</span><input id="old" maxlength="240"></label>
+        <label><span data-es="Fuente anterior">Previous source</span><select id="oldcite"></select></label>
+      </div>
+      <p class="warn" role="alert" id="warning"></p>
+      <div class="cta"><button class="button primary" type="submit"><span data-es="Comprobar">Run test</span><svg><use href="#arrow"/></svg></button><button id="clear" class="text-btn" type="button" data-es="Limpiar">Clear</button></div>
+    </form>
+    <aside class="card" id="results" tabindex="-1">
+      <div class="flag"><i></i><span data-es="Resultado">Result</span></div>
+      <div id="diagnosis" aria-live="polite"></div>
+      <div id="deliver" hidden>
+        <button class="button primary" id="save"><svg><use href="#down"/></svg><span data-es="Descargar mi prueba · ZIP">Download my test · ZIP</span></button>
+        <a class="jump" href="#project"><span data-es="Usarlo en mi proyecto">Use in my project</span><svg><use href="#arrow"/></svg></a>
+      </div>
+      <p class="fine" data-es="Se compara el texto exacto del dato y la fuente que declaras. Caseflip no interpreta prosa ni comprueba por sí solo si un documento es fiable.">Caseflip matches the exact value and the source you identify. It cannot interpret prose or establish a document’s reliability.</p>
+    </aside>
   </div>
-  <p class="hint" data-es="Selecciona un campo para comparar las dos respuestas guardadas. Cada bloque reúne dos campos de un paquete en cinco rondas.">Pick a field to compare both recorded answers. Each block shows two fields for one package across five rounds.</p>
-  <div id="grid" role="group" aria-label="Recorded fields"></div>
-  <div class="legend">
-    <span><i class="ok"></i><b data-es="Verificado">Verified</b></span>
-    <span><i class="part"></i><b data-es="Sin respaldo">Unsupported</b></span>
-    <span><i class="miss"></i><b data-es="Incorrecto">Incorrect</b></span>
-  </div>
 </section>
-<div class="links"><a class="primary" href="./lab/" data-es="Abrir el laboratorio">Explore the lab</a><a href="./examples/" data-es="Ver los casos sintéticos">Try synthetic cases</a></div>
-<noscript>Enable JavaScript for the demo or <a href="./lab/results.md">read the results</a>. <a lang="es" href="./lab/results.es.md">Leer los resultados en español</a>.</noscript>
-<section class="note"><h2 data-es="Qué nos dicen estos resultados">What the comparison shows</h2>
-<p data-es="Al añadir instrucciones, los aciertos subieron de 58 a 60. Los aciertos con las fuentes exigidas bajaron de 51 a 13. Falta repetir el ensayo con la tabla sola para saber si la diferencia se mantiene.">Adding instructions raised the number of correct values from 58 to 60. The number backed by the required sources fell from 51 to 13. We need another run with the table alone to see whether that difference holds.</p>
-<a href="https://github.com/ajbermejov/caseflip/tree/main/experiments/field" data-es="Método y datos">Methods and data</a>
+<section id="project" class="subpage" hidden>
+  <a class="back" href="#home" data-es="← Volver a la demo">← Back to demo</a>
+  <h1 data-es="Úsalo en tu proyecto">Use it in your project</h1>
+  <p class="lead" data-es="Descarga tu prueba y repítela en local con Node.js 22 o posterior. El paquete incluye el motor, los datos y un ejemplo opcional para GitHub Actions.">Download your test and replay it locally with Node.js 22 or later. Each kit includes the engine, your data and an optional GitHub Actions example.</p>
+  <div class="case-layout">
+    <div class="setup">
+      <h2 data-es="1. Elige la prueba">1. Choose a test</h2>
+      <label><span data-es="Contenido del ZIP">ZIP contents</span><select id="choice"></select></label>
+      <p class="muted" id="kitInfo"></p>
+      <div class="cta"><button class="button primary" id="getKit"><svg><use href="#down"/></svg><span data-es="Descargar ZIP">Download ZIP</span></button><a class="jump" href="#case" data-es="Editar mi caso">Edit my case</a></div>
+      <h2 data-es="2. Ejecuta la prueba">2. Run the test</h2>
+      <p data-es="Descomprime el ZIP en la raíz del proyecto. Desde esa raíz, ejecuta el comando con Node.js.">Extract the ZIP into your project root. Run the command from there with Node.js.</p>
+      <div class="command"><code>node caseflip-check/run.mjs</code><button id="copy"><svg><use href="#copy"/></svg></button></div>
+      <span id="copied" role="status"></span>
+      <p data-es="Actualiza after.json con el dato y las citas de la siguiente respuesta. Conserva la regla en case.json y repite el comando.">Update after.json with your assistant’s new answer and run the command again. Keep your rule in case.json.</p>
+    </div>
+    <aside class="card">
+      <div class="flag"><i></i>GitHub Actions</div>
+      <h2 data-es="3. Automatiza la comprobación">3. Automate the check</h2>
+      <p data-es="Opcional. En un repositorio público, conserva la carpeta caseflip-check y copia su archivo caseflip.yml.example a .github/workflows/caseflip.yml. Revisa antes el código y retira cualquier dato privado.">Optional. In a public repository, keep the caseflip-check folder and copy its caseflip.yml.example to .github/workflows/caseflip.yml. Review the code and remove private data first.</p>
+      <p data-es="El flujo comprueba respuestas guardadas en cada pull request. No consulta modelos. Solo pasa si la respuesta candidata queda verificada.">The workflow checks saved answers on pull requests. It never calls a model. Only a verified candidate passes.</p>
+      <div class="codes"><span data-es="0 · Verificado">0 · Verified</span><span data-es="1 · Falló">1 · Failed</span><span data-es="2 · No se puede verificar">2 · Unverifiable</span><span data-es="3 · Entrada no válida">3 · Invalid input</span></div>
+      <details><summary data-es="Ver flujo de ejemplo">View sample workflow</summary><pre id="yaml"></pre></details>
+    </aside>
+  </div>
 </section>
 </main>
-<footer><span>Caseflip v@VERSION@ <span class="license">MIT</span></span><a class="manual" href="https://github.com/ajbermejov/caseflip/blob/main/docs/cases.md" data-es="Crea un caso">Build a case</a><a href="https://github.com/ajbermejov">Alejandro Bermejo</a><a href="https://github.com/ajbermejov/caseflip/issues/new?template=example.yml" data-es="Proponer un caso">Suggest a case</a></footer>
-<script id="sample" type="application/json">@SAMPLE@</script>
+<footer class="wrap"><span>Caseflip @VERSION@ · MIT</span><a data-page="examples/index.html" href="./examples/index.html" data-es="Casos sintéticos">Synthetic cases</a><a data-page="study.html" href="./study.html" data-es="Ensayo de npm">npm trial</a><a href="https://github.com/ajbermejov/caseflip/issues" data-es="Colaborar en GitHub ↗">Contribute on GitHub ↗</a></footer>
+<div id="notice" role="status"></div>
 </body></html>

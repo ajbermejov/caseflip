@@ -1,3 +1,4 @@
+import { browserEngine } from './browser-engine.mjs';
 // Build only from the public recordings and the bundled synthetic cases.
 import { typeFiles } from '../src/report/type.mjs';
 import { readFileSync, readdirSync, copyFileSync, chmodSync, statSync } from 'node:fs';
@@ -54,8 +55,8 @@ const data = JSON.stringify({ series, cases: cases.npm.variants, model: models.q
 const version = JSON.parse(readAsset('package.json')).version;
 save(
   dir,
-  'index.html',
-  readAsset('site/index.html')
+  'study.html',
+  readAsset('site/study.html')
     .replace('@SAMPLE@', () => data)
     .replaceAll('@VERSION@', version)
     .replace(/\.\/(demo\.css|demo\.js|language\.js)"/g, (_, file) => {
@@ -64,7 +65,21 @@ save(
       return './' + file + '?v=' + hash + '"';
     })
 );
-copyFileSync(join(root, 'src/report/language.js'), join(dir, 'language.js'));
+const home = readAsset('site/index.html').replaceAll('@VERSION@', version);
+const resources = {
+  'start.js':readAsset('site/start.js'),
+  'start.css':readAsset('site/start.css'),
+  'archive.js':readAsset('site/archive.js'),
+  'engine.js':browserEngine(),
+  'language.js':readAsset('src/report/language.js')
+};
+let output = home;
+for (const [file,source] of Object.entries(resources)) {
+  save(dir,file,source);
+  const hash = createHash('sha256').update(source).digest('hex').slice(0,12);
+  output = output.replace('./' + file + '"','./' + file + '?v=' + hash + '"');
+}
+save(dir,'index.html',output);
 for (const file of ['demo.css', 'demo.js']) copyFileSync(join(root, 'site', file), join(dir, file));
 copyFileSync(join(root, 'assets/brand/mark.svg'), join(dir, 'mark.svg'));
 const fonts = freshDir(join(dir, 'fonts'));
@@ -82,7 +97,7 @@ save(
 save(
   dir,
   'sitemap.xml',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ajbermejov.github.io/caseflip/</loc></url></urlset>\n'
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ajbermejov.github.io/caseflip/</loc></url><url><loc>https://ajbermejov.github.io/caseflip/study.html</loc></url></urlset>\n'
 );
 for (const item of readdirSync(dir, { recursive: true })) {
   const path = join(dir, item);
