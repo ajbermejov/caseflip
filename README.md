@@ -111,4 +111,4 @@ node benchmark/agents.mjs
 
 [GitHub Actions](.github/workflows/checks.yml) is configured for Node 22 and 24. It saves the demo and the corrected example. The optional manual `regression` gate deliberately exits 1. See [profiling](benchmark/agents.md), [prior work](docs/design.md) and [next studies](ROADMAP.md).
 
-The smallest contribution is a shareable mistake, one decisive fragment and a correction. Read [CONTRIBUTING.md](CONTRIBUTING.md). Code is [MIT](LICENSE). The bundled [Geist fonts](assets/fonts) are licensed under SIL OFL 1.1.
+The smallest contribution is a shareable mistake, one decisive fragment and a correction. Read [CONTRIBUTING.md](CONTRIBUTING.md). Code is [MIT](LICENSE). The [bundled fonts](assets/fonts) include IBM Plex Sans and Mono for the interface and Bitstream Charter for the wordmark. Each font ships with its license.

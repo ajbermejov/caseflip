@@ -113,7 +113,7 @@
 }
 .roundLine {
   width: 100%;
-  grid-template-columns: 1.35fr 1fr 1fr 1fr 1.3fr 1fr 1fr 16px;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr 1.3fr 1fr minmax(74px, 1.3fr) 16px;
   gap: 6px;
   text-align: right;
   font-size: 13px;
@@ -238,7 +238,7 @@
     font-size: 11px;
   }
   .roundLine {
-    grid-template-columns: 1.7fr repeat(3, 1fr) 1.2fr 14px;
+    grid-template-columns: 1.6fr repeat(3, 1fr) minmax(61px, 1.4fr) 14px;
     gap: 3px;
     font-size: 12px;
     padding-inline: 0;
@@ -283,11 +283,9 @@
 }
 
 /* Shared print typography and rules for the offline viewer. */
-:root {
-  --display: Charter, Georgia, serif;
-}
 .brand {
-  font: italic 700 31px/1 var(--display);
+  font: var(--brand);
+  font-size: 31px;
   letter-spacing: -0.055em;
 }
 .brand small {
@@ -304,7 +302,7 @@ header {
   border-bottom-color: var(--fg);
 }
 h1 {
-  font: 400 clamp(30px, 3.8vw, 48px)/1.08 var(--display);
+  font: var(--title);
   letter-spacing: -0.04em;
 }
 h2,
@@ -312,8 +310,7 @@ h3 {
   letter-spacing: -0.025em;
 }
 .eyebrow {
-  font-family: var(--code);
-  font-weight: 400;
+  font: var(--label);
 }
 .decision,
 .summary,
@@ -339,7 +336,7 @@ h3 {
 }
 .decisionNumbers b,
 .arms strong {
-  font: 400 29px/1.1 var(--display);
+  font: 400 28px/1.12 var(--mono);
   letter-spacing: -0.025em;
 }
 .dimensions {
@@ -399,4 +396,17 @@ h3 {
   h1 {
     font-size: 30px;
   }
+}
+
+.brand a {
+  font-family: var(--sans);
+  font-style: normal;
+}
+.walk + small,
+.arm strong,
+button.roundLine span:not(:first-child) {
+  font-family: var(--mono);
+}
+button.roundLine span:last-of-type {
+  white-space: nowrap;
 }

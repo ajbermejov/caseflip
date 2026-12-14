@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Set the interface in IBM Plex Sans, the figures and code in IBM Plex Mono, and the wordmark in Bitstream Charter. All three are available offline.
+- Use locale-specific counters, dates, percentages and export labels throughout the English and Spanish views.
 - Switch between English and Spanish in the demo, lab and report views. Keep the current selection and export results in the chosen language.
 - Use white surfaces and cool grays across the demo, reports and repository previews.
 

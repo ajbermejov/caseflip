@@ -9,9 +9,6 @@
   --pine: #064e44;
   --mint: #b6edcc;
   --soft: #e4f2f1;
-  --serif: Charter, 'Iowan Old Style', Georgia, serif;
-  --sans: Seravek, 'Gill Sans', 'Trebuchet MS', system-ui, sans-serif;
-  --mono: Menlo, 'Andale Mono', 'Courier New', monospace;
   font-family: var(--sans);
   color: var(--ink);
   background: var(--paper);
@@ -86,7 +83,7 @@ header {
 .brand {
   color: inherit;
   text-decoration: none;
-  font: bold italic 36px/0.95 var(--serif);
+  font: var(--brand);
   letter-spacing: -0.065em;
   gap: 10px;
 }
@@ -153,10 +150,7 @@ nav button[aria-pressed='true']:after {
 .meta,
 footer small,
 .fine {
-  font: 11.5px/1.35 var(--mono);
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
-  font-weight: 400;
+  font: var(--caption);
 }
 .eyebrow {
   gap: 14px;
@@ -171,12 +165,9 @@ footer small,
   color: var(--rust);
 }
 h1 {
-  font: 400 clamp(42px, 4.35vw, 76px)/1.07 var(--serif);
+  font: var(--title);
   letter-spacing: -0.052em;
   margin-top: 8px;
-}
-h1 em {
-  font-weight: 400;
 }
 h1 label,
 label.model {
@@ -245,20 +236,13 @@ h1 .down {
   flex-wrap: wrap;
 }
 h2 {
-  font: 500 26px/1.1 var(--sans);
+  font: var(--heading);
   letter-spacing: -0.035em;
 }
 .meta {
   gap: 10px;
   color: var(--dim);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-}
-.meta i {
-  width: 3px;
-  height: 3px;
-  background: currentColor;
-  border-radius: 50%;
+  font-size: 13px;
 }
 .legend {
   gap: 22px;
@@ -282,7 +266,7 @@ h2 {
 }
 .line {
   display: grid;
-  grid-template-columns: minmax(132px, 1.82fr) repeat(6, minmax(0, 1fr)) repeat(2, minmax(44px, 0.72fr));
+  grid-template-columns: minmax(132px, 1.82fr) repeat(6, minmax(0, 1fr)) repeat(2, minmax(50px, 0.75fr));
   column-gap: clamp(7px, 1vw, 17px);
   align-items: center;
   border-top: 1px solid var(--line);
@@ -292,13 +276,12 @@ h2 {
 .cols {
   border: 0;
   min-height: 37px;
-  font-size: 11px;
-  letter-spacing: 0.055em;
+  font: var(--label);
   text-align: right;
   color: var(--dim);
 }
 .cols b {
-  font-weight: 400;
+  font-weight: 500;
 }
 .cols b:first-child {
   text-align: left;
@@ -307,6 +290,7 @@ h2 {
   white-space: nowrap;
 }
 .vlabel {
+  font: 400 13px var(--mono);
   width: 100%;
   padding-block: 8px;
 }
@@ -317,7 +301,7 @@ h2 {
 }
 .rowname {
   text-align: left;
-  font-size: 17px;
+  font-size: 16px;
   letter-spacing: -0.014em;
   width: max-content;
 }
@@ -330,7 +314,7 @@ footer button:hover {
   text-underline-offset: 4px;
 }
 .num {
-  font: 400 23px/1 var(--serif);
+  font: 400 22px/1 var(--mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
   letter-spacing: -0.035em;
@@ -338,7 +322,7 @@ footer button:hover {
 }
 .cited {
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .line.sel {
   background: var(--soft);
@@ -423,7 +407,7 @@ footer button:hover {
   border-radius: 100%;
   background: #ffe0cc;
   color: var(--rust);
-  font: italic 700 22px/30px var(--serif);
+  font: 600 18px/30px var(--sans);
 }
 h3 {
   font-size: 18px;
@@ -476,7 +460,7 @@ aside:after {
 }
 aside .eyebrow {
   color: #c1d5ca;
-  font-size: 11.5px;
+  font-size: 14px;
 }
 .inspecttop,
 .value,
@@ -500,7 +484,7 @@ aside .eyebrow {
   background: #ffffff21;
 }
 .casetitle {
-  font: 400 39px/1.1 var(--serif);
+  font: 550 36px/1.15 var(--sans);
   letter-spacing: -0.04em;
   margin: 8px 0 10px;
   overflow-wrap: anywhere;
@@ -550,7 +534,7 @@ aside .eyebrow {
   flex-wrap: wrap;
 }
 .value strong {
-  font: 400 26px/1.22 var(--mono);
+  font: 600 26px/1.22 var(--mono);
   letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
@@ -608,7 +592,7 @@ aside .eyebrow {
   font-style: normal;
 }
 .source b {
-  font: 500 12px/19px var(--mono);
+  font: 600 12px/19px var(--mono);
   flex: none;
   width: 19px;
   text-align: center;
@@ -619,7 +603,6 @@ aside .eyebrow {
   background: #ace4c5;
 }
 .none {
-  font-style: italic;
   opacity: 0.8;
 }
 .expect {
@@ -652,13 +635,13 @@ footer small {
 
 /* Type, spacing and the three evidence states */
 h1 {
-  letter-spacing: -0.043em;
+  letter-spacing: -0.034em;
 }
 .brand {
   letter-spacing: -0.055em;
 }
 .why {
-  font-size: 17.5px;
+  font-size: 16px;
 }
 aside {
   align-self: stretch;
@@ -844,7 +827,7 @@ dialog::backdrop {
   height: 32px;
 }
 #body h2 {
-  font: normal 35px/1.15 var(--serif);
+  font: var(--heading);
   letter-spacing: -0.038em;
 }
 #body h3 {
@@ -886,7 +869,7 @@ pre {
   .line {
     column-gap: 8px;
     padding: 0 10px;
-    grid-template-columns: 125px repeat(6, minmax(0, 1fr)) repeat(2, 44px);
+    grid-template-columns: 125px repeat(6, minmax(0, 1fr)) repeat(2, 48px);
   }
   .legend {
     gap: 16px;
@@ -903,7 +886,7 @@ pre {
   }
   .meta {
     gap: 6px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .num {
     font-size: 21px;
@@ -922,15 +905,15 @@ pre {
     font-size: 13px;
   }
   .line {
-    grid-template-columns: 112px repeat(6, minmax(0, 1fr)) repeat(2, 40px);
+    grid-template-columns: 116px repeat(6, minmax(0, 1fr)) 37px 48px;
     column-gap: 6px;
     padding: 0 7px;
   }
   .rowname {
-    font-size: 16px;
+    font-size: 14px;
   }
   .cols {
-    font-size: 10.4px;
+    font-size: 11px;
   }
   .block {
     gap: 1px;
@@ -1089,7 +1072,7 @@ pre {
     gap: 17px;
   }
   h1 {
-    font-size: clamp(29px, 7.8vw, 42px);
+    font-size: clamp(24px, 6.85vw, 37px);
     letter-spacing: -0.045em;
   }
   h1 label {
@@ -1100,7 +1083,7 @@ pre {
     width: 14px;
   }
   .eyebrow {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .model .eyebrow {
     letter-spacing: 0.04em;
@@ -1117,7 +1100,7 @@ pre {
     font-size: 22px;
   }
   .meta {
-    font-size: 10px;
+    font-size: 12px;
   }
   .legend {
     font-size: 13px;
@@ -1147,7 +1130,7 @@ pre {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     row-gap: 0;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.3;
   }
   .cols .vlabel {
@@ -1297,7 +1280,7 @@ pre {
     width: 93%;
   }
   .line {
-    grid-template-columns: 90px minmax(0, 1fr) 31px 36px;
+    grid-template-columns: 95px minmax(0, 1fr) 31px 36px;
     column-gap: 4px;
   }
   .rowname {
@@ -1338,5 +1321,81 @@ pre {
 @media (max-width: 680px) {
   .mobhelp {
     display: inline;
+  }
+}
+
+#order,
+#date,
+.inspecttop .eyebrow {
+  font: 400 13px/1.4 var(--mono);
+}
+#order {
+  font-weight: 600;
+}
+#modelLabel {
+  font-size: 17px;
+}
+aside .eyebrow {
+  letter-spacing: 0;
+}
+.lead .heading,
+h1 label {
+  max-width: 100%;
+}
+#suiteLabel {
+  text-wrap: balance;
+}
+.underline .down,
+h1 .down {
+  flex-shrink: 0;
+}
+.rowname {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.context {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.bottom {
+  gap: 10px;
+}
+footer {
+  gap: 16px;
+}
+@media (max-width: 750px) {
+  #order,
+  #date,
+  .inspecttop .eyebrow {
+    font-size: 12px;
+  }
+  .fieldtabs {
+    gap: 14px;
+  }
+  .fieldtabs button {
+    font-size: 14px;
+  }
+  #modelLabel {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  footer {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    row-gap: 12px;
+  }
+  #summary {
+    grid-column: 1 / -1;
+  }
+  .line.cols {
+    font-size: 11px;
+  }
+  .rowname {
+    font-size: 13px;
+  }
+  .cols b {
+    letter-spacing: 0;
   }
 }

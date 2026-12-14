@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="@LANG@"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@JSHASH@'; style-src 'sha256-@CSSHASH@'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@JSHASH@'; style-src 'sha256-@CSSHASH@'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caseflip</title>
 <style>@STYLE@</style></head>
@@ -26,8 +26,8 @@
 <div class="left" id="canvas"></div>
 <aside id="inspector" aria-label="Detalles de la selección"></aside>
 </div>
-<footer><span>Caseflip <small>@VERSION@</small></span><a id="summary" href="results.md">Markdown ↓</a><button id="meta">Método y criterios ↗</button></footer>
+<footer><span>Caseflip <small>@VERSION@</small></span><a id="summary" href="results.md">Descargar informe (.md)</a><button id="meta">Método y criterios</button></footer>
 </main>
-<dialog id="modal"><div class="dialogbar"><span class="eyebrow">Caseflip &nbsp; / &nbsp; @VERSION@</span><button id="close" aria-label="Cerrar ventana">×</button></div><div id="body"></div></dialog>
+<dialog id="modal"><div class="dialogbar"><span class="eyebrow">Caseflip @VERSION@</span><button id="close" aria-label="Cerrar ventana">×</button></div><div id="body"></div></dialog>
 <script id="data" type="application/json">@DATA@</script><script>@SCRIPT@</script>
-</body></html>
+<template id="font-licenses">@LICENSES@</template></body></html>

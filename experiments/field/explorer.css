@@ -77,15 +77,13 @@ header {
   margin-top: 5px;
 }
 .cap {
-  font: 11.5px var(--mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: var(--label);
   padding-block: 12px;
   color: var(--dim);
 }
 .change,
 .row.three b {
-  font: 400 25px var(--serif);
+  font: 400 22px var(--mono);
   font-variant-numeric: tabular-nums;
 }
 .gain {
@@ -116,7 +114,7 @@ button.row[aria-pressed='true'],
   margin-top: 32px;
 }
 .sub h2 {
-  font: 400 29px var(--serif);
+  font: var(--heading);
 }
 .breakdown {
   margin: 8px 0 23px;
@@ -166,7 +164,7 @@ button.row[aria-pressed='true'],
 }
 .callrate strong {
   display: block;
-  font: 400 44px var(--serif);
+  font: 400 36px var(--mono);
   letter-spacing: -0.06em;
   color: var(--pine);
 }
@@ -208,7 +206,7 @@ button.row[aria-pressed='true'],
     font-size: 31px;
   }
   .cap {
-    font-size: 10px;
+    font-size: 12px;
   }
   .contrast span small {
     line-height: 1.35;
@@ -247,7 +245,7 @@ button.row[aria-pressed='true'],
     grid-template-columns: repeat(3, auto);
     height: auto;
     justify-content: space-between;
-    gap: 2px 6px;
+    gap: 2px 5px;
     margin-top: 10px;
   }
   nav button {
@@ -274,7 +272,7 @@ button.row[aria-pressed='true'],
     font-size: 14px;
   }
   .row.cap {
-    font-size: 10px;
+    font-size: 12px;
     text-transform: none;
     letter-spacing: 0;
   }
@@ -283,7 +281,7 @@ button.row[aria-pressed='true'],
   }
   .change,
   .row.three b {
-    font-size: 18px;
+    font-size: 15px;
   }
   .measure {
     padding: 12px 7px;
@@ -301,7 +299,7 @@ button.row[aria-pressed='true'],
     color: var(--dim);
   }
   .callrate strong {
-    font-size: 34px;
+    font-size: clamp(22px, 6.6vw, 32px);
   }
   .callrate p {
     font-size: 14px;
@@ -315,7 +313,7 @@ button.row[aria-pressed='true'],
 }
 @media (max-width: 390px) {
   .row.cap span {
-    font-size: 9px;
+    font-size: 11px;
   }
   .row:not(.cap) {
     font-size: 13px;
@@ -366,5 +364,32 @@ button.row[aria-pressed='true'],
   .actions #save {
     width: 36px;
     justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  header nav button {
+    font-size: clamp(12px, 3.55vw, 14px);
+  }
+  .row.three b {
+    font-size: 13px;
+  }
+  .row.cap {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 470px) {
+  .section-top:has(.meta) {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .detail {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .detail b {
+    white-space: normal;
   }
 }

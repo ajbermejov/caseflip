@@ -147,7 +147,7 @@ function dimensionMarkdown(s, t, label) {
     ...Object.entries(s.dimensions).map(([name, x]) => {
       const { noise, positive, negative, direction, verdict } = x.decision;
       const { base, repeat, skill } = x.correct;
-      return `| ${label(name)} | ${label(x.unit)} | ${x.eligible}/${x.total} | ${base} | ${repeat} | ${skill} | ${x.gains} | ${x.losses} | ${noise} | ${positive} / ${negative} | ${label(direction) ?? '—'} | ${label(verdict)} |`;
+      return `| ${label(name)} | ${label(x.unit)} | ${x.eligible}${t(' of ', ' de ')}${x.total} | ${base} | ${repeat} | ${skill} | ${x.gains} | ${x.losses} | ${noise} | ${positive} / ${negative} | ${label(direction) ?? '—'} | ${label(verdict)} |`;
     }),
     '',
     t(
@@ -164,7 +164,7 @@ function dimensionMarkdown(s, t, label) {
     ),
     t(
       'Direction requires complete coverage, at least five rounds, three variants, changes in at least two variants and 80% of rounds beyond baseline variation.',
-      'Para determinar una tendencia se exige cobertura completa, al menos cinco rondas, tres variantes, cambios en dos variantes como mínimo y un 80 % de rondas que superen la variación de la base.'
+      'Para determinar una tendencia se exige cobertura completa, al menos cinco rondas, tres variantes, cambios en dos variantes como mínimo y un 80 % de rondas que superen la variación de la base.'
     ),
     '',
     t(
@@ -175,7 +175,7 @@ function dimensionMarkdown(s, t, label) {
     ...Object.entries(s.dimensions).flatMap(([name, x]) =>
       x.rounds.map(
         (r) =>
-          `| ${r.round} | ${label(name)} | ${r.eligible}/${r.total} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.gains} | ${r.losses} | ${r.delta} | ${r.control} |`
+          `| ${r.round} | ${label(name)} | ${r.eligible}${t(' of ', ' de ')}${r.total} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.gains} | ${r.losses} | ${r.delta} | ${r.control} |`
       )
     ),
     ''
@@ -196,8 +196,8 @@ export function studyMarkdown(s, locale = 'en') {
     '## ' + label(d.verdict),
     '',
     t(
-      `${s.rounds.length} rounds · ${s.eligible}/${s.total} matched fields · ${s.gains} gains · ${s.losses} losses · ${s.rewrites} wrong-to-wrong rewrites.`,
-      `${s.rounds.length} rondas · ${s.eligible}/${s.total} campos comparables · ${s.gains} mejoras · ${s.losses} retrocesos · ${s.rewrites} cambios de un error a otro.`
+      `${s.rounds.length} rounds with ${s.eligible} of ${s.total} matched fields. We recorded ${s.gains} gains, ${s.losses} losses and ${s.rewrites} changes from one wrong value to another.`,
+      `${s.rounds.length} rondas con ${s.eligible} de ${s.total} campos comparables. Se registraron ${s.gains} mejoras, ${s.losses} retrocesos y ${s.rewrites} cambios de un error a otro.`
     ),
     t(
       `Baseline variation reached ${d.noise} net fields. ${d.positive} rounds exceeded it positively and ${d.negative} negatively. Required ${d.threshold}.`,
@@ -213,7 +213,7 @@ export function studyMarkdown(s, locale = 'en') {
     '|---|---:|---:|---:|---:|---:|---:|---:|',
     ...s.rounds.map(
       (r) =>
-        `| ${r.round} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.eligible}/${r.total} | ${r.delta} | ${r.control} | ${r.issues.length} |`
+        `| ${r.round} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.eligible}${t(' of ', ' de ')}${r.total} | ${r.delta} | ${r.control} | ${r.issues.length} |`
     ),
     '',
     ...dimensionMarkdown(s, t, label),

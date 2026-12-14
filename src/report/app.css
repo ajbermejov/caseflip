@@ -16,7 +16,7 @@
   --red: #b6391c;
   --warn: #975918;
   --shadow: 0 2px 4px #22395707, 0 1px 2px #22395705;
-  --code: Menlo, geist-mono, ui-monospace, monospace;
+  --code: var(--mono);
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -44,11 +44,7 @@ body {
   margin: 0;
   color: var(--fg);
   background: var(--bg);
-  font:
-    15px/1.45 Seravek,
-    geist,
-    system-ui,
-    sans-serif;
+  font: 15px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -249,18 +245,14 @@ button.primary:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
-  font-weight: 620;
-  letter-spacing: 1.35px;
-  text-transform: uppercase;
+  font: var(--label);
   color: var(--muted);
 }
 .eyebrow i {
-  width: 7px;
-  height: 7px;
+  width: 18px;
+  height: 8px;
   display: inline-block;
-  background: var(--focus);
-  border-radius: 50%;
+  background: repeating-linear-gradient(130deg, var(--focus) 0 2px, transparent 2px 5px);
 }
 .actions {
   gap: 16px;

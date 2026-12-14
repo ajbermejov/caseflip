@@ -15,14 +15,18 @@ const getData = (s) =>
   JSON.parse(s.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const documentHtml = standalone(demoCases(), 'es');
 
-test('offline document embeds both fonts, matching CSP, one program and all demo variants', () => {
+test('offline document embeds the four local typefaces, matching CSP, one program and all demo variants', () => {
   const data = getData(documentHtml);
   assert.deepEqual(
     data.map((x) => x.report.after.length),
     [4, 3, 3, 1]
   );
   assert.match(documentHtml, /<html lang="es">/);
-  assert.equal((documentHtml.match(/data:font\/woff2/g) || []).length, 2);
+  assert.equal((documentHtml.match(/data:font\/woff2/g) || []).length, 4);
+  assert.match(documentHtml, /IBM Plex Sans/);
+  assert.match(documentHtml, /IBM Plex Mono/);
+  assert.match(documentHtml, /Bitstream Charter/);
+  assert.match(documentHtml, /BITSTREAM CHARTER is a registered trademark/);
   assert.match(documentHtml, /SIL OPEN FONT LICENSE/);
   assert.doesNotMatch(documentHtml, /<(?:script|link|img)[^>]+(?:src|href)="https?:/);
   assert.match(documentHtml, /connect-src 'none'/);

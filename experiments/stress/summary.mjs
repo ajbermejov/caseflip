@@ -1,3 +1,4 @@
+import { typography, licenses } from '../../src/report/type.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -5,15 +6,12 @@ import assert from 'node:assert/strict';
 const read = p=>readFileSync(new URL(p,import.meta.url));
 const asset = p=>read('../../assets/'+p).toString('base64');
 const mark='data:image/svg+xml;base64,'+asset('brand/mark.svg');
-const styles=['geist','geist-mono'].map((name,i)=>
-  `@font-face{font-family:${i?'mono':'geist'};font-weight:100 900;src:url(data:font/woff2;base64,${asset('fonts/'+name+'.woff2')}) format('woff2')}`
-).join('')+read('summary.css');
+const styles = typography + readFileSync(new URL('summary.css', import.meta.url), 'utf8');
 const digest=createHash('sha256').update(styles).digest('base64');
-const licenses=['geist','geist-mono'].map(n=>read('../../assets/fonts/'+n+'-OFL.txt').toString('utf8')).join('\n');
 const names={luna:'Luna',sol:'Sol',apple:'Apple · sin esquema',guided:'Apple · esquema'};
 function links(model) {
   const root=model==='guided'?'extra':'main';
-  return `<div><strong>${names[model]}</strong>${[['skill','Skill'],['quick','Atajo'],['repeat','Repetición']].map(([arm,title])=>`<a href="${root}/${model}-${arm}/index.html">${title} ↗</a>`).join('')}</div>`;
+  return `<div><strong>${names[model]}</strong>${[['skill','Skill'],['quick','Atajo'],['repeat','Repetición']].map(([arm,title])=>`<a href="${root}/${model}-${arm}/index.html">${title}</a>`).join('')}</div>`;
 }
 const row=(s,m,a)=>s.summaries.find(r=>r.model===m&&r.slice==='all'&&r.arm===a);
 const dir=(s,m,a)=>s.directions.find(r=>r.model===m&&r.slice==='all'&&r.arm===a);
@@ -58,18 +56,18 @@ export function render(main,extra,follow) {
 <h3>Relevo de QA · Luna</h3>
 <div class="metric"><span>03 ene · 22:25</span> <i>→</i> <b class="gain">04 ene · 02:40 UTC</b></div>
 <p>La revisión F fijaba las 23:40 del día 3 en UTC−03. La respuesta con skill aplicó la revisión vigente y cambió de día al convertir la hora.</p>
-<a href="main/luna-skill/handoff.md">Ver p16 · due ↗</a></article>
+<a href="main/luna-skill/handoff.md">Ver p16 · due</a></article>
 <article class="panel"><div class="status red">−2 · UN MISMO ERROR</div>
 <h3>Consumo de CI · Luna</h3>
 <div class="metric"><span>2.400 s usados</span> <i>→</i> <b class="loss">2.370 s usados</b></div>
 <p>El registro Z llegó a las 10:01, un minuto tarde. Al usarlo en lugar de N, el consumo bajó 30 segundos y apareció un saldo inexistente de 30 segundos.</p>
-<a href="main/luna-skill/quota.md">Ver p17 · used y spare ↗</a></article>
+<a href="main/luna-skill/quota.md">Ver p17 · used y spare</a></article>
 </div>
 <div class="band">
 <article><h3>Qué ocurrió al repetirlo</h3><p>En cinco pares nuevos de Luna, las dos condiciones acertaron 58 de 60 campos. Ninguno cambió de correcto a incorrecto o viceversa. Los casos se eligieron después de ver el primer resultado.</p></article>
 <article><h3>Qué puede engañar al contar aciertos</h3><p>Dos copias del mismo recibo eran válidas. Caseflip dejó dos campos en revisión por citar F en vez de B. Contar solo «verificados» daría 31 → 32, aunque la clave completa da 33 → 32.</p></article>
 </div>
-<section class="panel"><div class="head"><div><div class="eyebrow">Prueba adicional · Apple</div><h2>El valor se mantiene, la evidencia empeora</h2></div><a href="extra/guided-skill/release.md">Ver p53 · digest ↗</a></div>
+<section class="panel"><div class="head"><div><div class="eyebrow">Prueba adicional · Apple</div><h2>El valor se mantiene, la evidencia empeora</h2></div><a href="extra/guided-skill/release.md">Ver p53 · digest</a></div>
 <div class="scroll"><table><thead><tr><th>En los mismos 11 pares</th><th>Sin skill</th><th>Con skill</th></tr></thead>
 <tbody><tr><td>Solo valor correcto</td><td>5/33</td><td>6/33</td></tr><tr><td>Valor y citas correctas</td><td>4/33</td><td>3/33</td></tr></tbody></table></div>
 <div class="note">El esquema de salida elevó la cobertura a 44/48 respuestas. El dato <code>e91</code> se mantuvo, pero desapareció la cita B que vinculaba la auditoría F con la versión elegida. En otro campo, una abstención correcta siguió sin las citas necesarias. Esta prueba se analiza por separado.</div></section>

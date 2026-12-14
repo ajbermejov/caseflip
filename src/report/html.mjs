@@ -1,3 +1,4 @@
+import { typography, licenses } from './type.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { explainCheck } from './explain.mjs';
@@ -11,19 +12,8 @@ const script = [text('language.js'), text('download.js'), explainCheck.toString(
   '\n'
 );
 const version = JSON.parse(text('../../package.json')).version;
-const fonts = ['geist', 'geist-mono'];
-const styles =
-  fonts
-    .map(
-      (name) =>
-        `@font-face{font-family:${name};font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64('../../assets/fonts/' + name + '.woff2')}) format('woff2')}`
-    )
-    .join('') +
-  text('app.css') +
-  text('flow.css') +
-  text('study.css');
+const styles = typography + text('app.css') + text('flow.css') + text('study.css');
 const mark = 'data:image/svg+xml;base64,' + b64('../../assets/brand/mark.svg');
-const licenses = fonts.map((name) => text('../../assets/fonts/' + name + '-OFL.txt')).join('\n');
 
 // The sole executable script is fixed and hash-pinned. Input, including pasted prose,
 // is transported as inert JSON. Never interpolate a case into markup or a script.

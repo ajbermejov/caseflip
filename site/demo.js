@@ -31,11 +31,16 @@
     const row = series[arm][index],
       test = cases[row.variant],
       expected = test.expect[row.field];
-    $('place').textContent = t('Field ', 'Campo ') + String(index + 1).padStart(2, '0') + ' / ' + size;
+    $('place').textContent = t('Field ', 'Campo ') + (index + 1) + t(' of ', ' de ') + size;
     const record = $('record');
     record.replaceChildren();
     add(record, 'h2', test.change.Q);
-    add(record, 'p', names(row.field) + ' · ' + t('Round ', 'Ronda ') + row.round + ' / 5', 'context');
+    add(
+      record,
+      'p',
+      names(row.field) + t(', round ', ', ronda ') + row.round + t(' of 5', ' de 5'),
+      'context'
+    );
     const line = add(record, 'div', '', 'line');
     add(line, 'strong', row.value ?? '∅');
     add(line, 'span', state(row), row.score === 'ok' ? 'good' : 'bad');
@@ -88,13 +93,15 @@
     const lang = t('en', 'es');
     document.documentElement.lang = lang;
     document.querySelectorAll('.brand, .links a').forEach((link) => {
+      if (location.protocol === 'file:' && !link.pathname.endsWith('index.html'))
+        link.pathname += 'index.html';
       link.search = '?lang=' + lang;
     });
     document.querySelector('.manual').href =
       'https://github.com/ajbermejov/caseflip/blob/main/docs/' + t('cases.md', 'es.md');
     document.title = t(
-      'Caseflip · Test AI answers and their sources',
-      'Caseflip · Evalúa respuestas de IA y sus fuentes'
+      'Caseflip — Do the sources support the answer?',
+      'Caseflip — ¿Las citas respaldan la respuesta?'
     );
     $('lang').textContent = t('ES', 'EN');
     $('lang').lang = t('es', 'en');
@@ -118,7 +125,7 @@
         names(r.field),
         t('Round ', 'Ronda ') + r.round,
         state(r)
-      ].join(' · ');
+      ].join(', ');
       m.setAttribute('aria-label', m.title);
     });
     select(index);

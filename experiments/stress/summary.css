@@ -1,15 +1,15 @@
 *{box-sizing:border-box}
 :root{--ink:#172038;--muted:#526079;--line:#dce1ec;--violet:#5144e7;--green:#00694e;--red:#b03045;--amber:#875309}
-body{margin:0;color:var(--ink);background:#f6f7fb;font:15px/1.53 geist,system-ui,sans-serif}
+body{margin:0;color:var(--ink);background:#f6f7fb;font:15px/1.53 var(--sans)}
 header{background:#fff;border-bottom:1px solid var(--line)}
 .wrap{max-width:1072px;margin:0 auto;padding:0 30px}
 header .wrap,.brand,.head,footer,.metric{display:flex;align-items:center;gap:12px}
 header .wrap,footer,.head{justify-content:space-between}
 header .wrap{min-height:72px}
-.brand{font-size:21px;font-weight:720;letter-spacing:-.7px;gap:8px}
-small,.eyebrow,code,.status,time,.labels{font:500 12px/1.55 mono,monospace}
+.brand{font:var(--brand);font-size:30px;letter-spacing:-.7px;gap:8px}
+small,.eyebrow,code,.status,time,.labels{font:500 12px/1.55 var(--mono)}
 small,time{color:var(--muted);letter-spacing:0}
-time,.eyebrow{letter-spacing:.07em;text-transform:uppercase}
+time,.eyebrow{letter-spacing: 0}
 a{color:var(--violet);text-underline-offset:3px;font-weight:590;text-decoration:none}
 a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #8277fa;outline-offset:3px}
 .eyebrow{color:var(--violet);font-weight:620}

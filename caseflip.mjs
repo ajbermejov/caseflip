@@ -36,8 +36,8 @@ function demo(out, locale) {
   const runs = demoCases();
   console.log(
     t(
-      'CASEFLIP   /   SYNTHETIC REPLAY   ·   No assistant was run.\n',
-      'CASEFLIP   /   EJEMPLOS SINTÉTICOS   ·   No se ejecutó ningún asistente.\n'
+      'Caseflip — Synthetic replay. No assistant was run.\n',
+      'Caseflip — Ejemplos sintéticos. No se ejecutó ningún asistente.\n'
     )
   );
   const r = runs[0].report.before[0];
@@ -183,11 +183,11 @@ async function main() {
     const root = freshDir(target);
     writeStudy(test, summary, root, locale);
     console.log(
-      `${label(summary.decision.verdict)} · ${summary.eligible}/${summary.total} ${t('matched', 'comparables')} · +${summary.gains} / −${summary.losses}`
+      `${label(summary.decision.verdict)} · ${summary.eligible}${t(' of ', ' de ')}${summary.total} ${t('matched', 'comparables')} · +${summary.gains} / −${summary.losses}`
     );
     for (const [dimension, row] of Object.entries(summary.dimensions)) {
       console.log(
-        `${label(dimension)} · ${label(row.decision.verdict)} · ${row.correct.base} → ${row.correct.skill} / ${row.eligible} · +${row.gains} / −${row.losses}`
+        `${label(dimension)} · ${label(row.decision.verdict)} · ${row.correct.base} → ${row.correct.skill}${t(' of ', ' de ')}${row.eligible} · +${row.gains} / −${row.losses}`
       );
     }
     console.log(t('Report → ', 'Informe → ') + plain(root) + '/index.html');

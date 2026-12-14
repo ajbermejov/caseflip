@@ -16,11 +16,11 @@ export function markdown(report, locale = 'en') {
   function details(r, title) {
     const raw = typeof r.answer === 'string' ? r.answer : r.answer.raw;
     return [
-      `## ${title} · ${r.variant} · ${label(r.status)}`,
+      `## ${title} — ${r.variant} (${label(r.status)})`,
       '',
       `${t('Format', 'Formato')} **${label(r.format.kind)}**${r.format.kind === 'valid' ? '' : t(' · Content not scored', ' · Contenido sin evaluar')}`,
       '',
-      `${t('Route', 'Decisión')} **${label(r.orchestration.route)}** · ${r.orchestration.coverage.resolved}/${r.checks.length} ${t('resolved', 'comprobaciones resueltas')} · ${r.orchestration.modelCalls} ${t('model calls', 'llamadas al modelo')}`,
+      `${t('Route', 'Decisión')} **${label(r.orchestration.route)}**. ${r.orchestration.coverage.resolved}${t(' of ', ' de ')}${r.checks.length} ${t('resolved', 'comprobaciones resueltas')}, ${r.orchestration.modelCalls} ${t('model calls', 'llamadas al modelo')}`,
       '',
       ...(raw ? ['> ' + cell(raw), ''] : []),
       t('| Agent | Check | Result | Reason |', '| Agente | Comprobación | Resultado | Motivo |'),

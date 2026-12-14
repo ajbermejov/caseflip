@@ -72,11 +72,22 @@
       skipped: t('Skipped', 'Omitido')
     })[s];
   const bucket = (c) => (c.failed ? 'failed' : c.unverifiable ? 'unverifiable' : 'verified');
+  const kindLabel = (kind) =>
+    state.lang === 'es'
+      ? ({
+          syntax: 'sintaxis JSON',
+          schema: 'estructura',
+          text: 'texto libre',
+          empty: 'respuesta vacía'
+        }[kind] ?? kind)
+      : kind;
+  const count = (value, total) => caseflipLanguage.count(value, total, state.lang);
   const format = (n, decimals = 2) => n.toFixed(decimals).replace('.', t('.', ','));
+  const usd = (n) => t('$' + format(n), format(n) + ' USD');
   const time = (ms) =>
-    ms < 0.001 ? '< 1 μs' : ms < 1 ? format(ms * 1000, 1) + ' μs' : format(ms) + ' ms';
+    ms < 0.001 ? '< 1 μs' : ms < 1 ? format(ms * 1000, 1) + ' μs' : format(ms) + ' ms';
   const timed = (ms) => esc(time(ms));
-  const pct = (c) => (c.total ? format(100 * c.ratio, 1) + '%' : '—');
+  const pct = (c) => (c.total ? format(100 * c.ratio, 1) + t('%', ' %') : '—');
   const button = (action, inside, attrs = '') =>
     `<button type="button" data-do="${action}" ${attrs}>${inside}</button>`;
   const pressed = (on) => 'aria-pressed="' + on + '"';
@@ -103,8 +114,13 @@
     })[name];
   function caseName(report) {
     if (trial) {
-      const title = trial.caseId.replace(/[_-]/g, ' ').replace(/^./, (c) => c.toUpperCase());
-      return title + (state.tab === 'study' ? '' : t(' · Round ', ' · Ronda ') + (state.caseIndex + 1));
+      const title =
+        trial.caseId === 'npm'
+          ? 'npm'
+          : trial.caseId === 'iana'
+            ? 'IANA'
+            : trial.caseId.replace(/[_-]/g, ' ').replace(/^./, (c) => c.toUpperCase());
+      return title + (state.tab === 'study' ? '' : t(', round ', ', ronda ') + (state.caseIndex + 1));
     }
     if (!report.synthetic) return report.caseId;
     return (
@@ -208,8 +224,8 @@
     const o = current().orchestration;
     $('#footer').innerHTML =
       state.tab === 'study'
-        ? `<span>${icon('local')} ${t('Offline scoring · saved responses', 'Evaluación local · respuestas guardadas')}</span>`
-        : `<span>${icon('local', 15)} ${t('Local rules', 'Reglas locales')}</span><span>${o.modelCalls} ${t('model calls', 'llamadas a modelos')}</span><span>${t('API cost', 'Coste de API')} $${format(o.costUsd)}</span><span>${icon('clock', 14)} ${timed(o.elapsedMs)} · ${t('evaluation', 'evaluación')}</span>`;
+        ? `<span>${icon('local')} ${t('Saved responses scored offline', 'Respuestas guardadas y evaluadas sin conexión')}</span>`
+        : `<span>${icon('local', 15)} ${t('Local rules', 'Reglas locales')}</span><span>${o.modelCalls} ${t('model calls', 'llamadas a modelos')}</span><span>${t('API cost', 'Coste de API')} ${usd(o.costUsd)}</span><span>${icon('clock', 14)} ${t('Evaluation', 'Evaluación')} ${timed(o.elapsedMs)}</span>`;
   }
   function nodeStatus(agent) {
     if (agent.state === 'skipped') return 'skipped';
@@ -230,7 +246,7 @@
         const group = agents.filter((a) => a.level === level);
         const selected = group.some((a) => a.id === state.selected);
         return `<div class="level ${group.length === 1 ? 'single' : 'triple'} ${selected ? 'on' : ''}">
-      <span class="rank"><em>0${level + 1}</em><small>${labels[level]}</small></span>${group
+      <span class="rank"><em>${level + 1}</em><small>${labels[level]}</small></span>${group
         .map((a) => {
           const s = nodeStatus(a);
           const caption = a.state === 'skipped' ? statusText('skipped') : role(a.id);
@@ -254,7 +270,7 @@
     return `<section class="canvas"><div class="canvasTitle">
       <b>${icon('flow', 18)} ${t('Agent hierarchy', 'Jerarquía de agentes')}</b>
       <div class="playback">${step(at - 1, 'back', t('Previous agent', 'Agente anterior'))}
-      <small>${at + 1} / ${agents.length}</small>${step(at + 1, 'next', t('Next agent', 'Agente siguiente'))}
+      <small>${count(at + 1, agents.length)}</small>${step(at + 1, 'next', t('Next agent', 'Agente siguiente'))}
       ${button('replay', icon('play', 14) + t('Replay', 'Reproducir'), 'class="quiet"')}</div></div>
       <div class="diagram"><svg id="wires" aria-hidden="true"></svg>${blocks}</div>
       <div class="legend">${['verified', 'failed', 'unverifiable', 'skipped'].map((s) => `<span>${tag(s, 11)} ${statusText(s)}</span>`).join('')}</div></section>`;
@@ -339,7 +355,7 @@
       [cov.unverifiable, t('unverified', 'sin verificar'), 'unverifiable']
     ];
     const summary = `<div class="summary" aria-live="polite">
-      <div class="summaryHead"><div class="eyebrow">${t('Variant verdict', 'Dictamen de la variante')}</div><span class="code">${esc(r.caseId)} / ${esc(r.variant)}</span></div>
+      <div class="summaryHead"><div class="eyebrow">${t('Variant verdict', 'Dictamen de la variante')}</div><span class="code">${esc(r.caseId)}/${esc(r.variant)}</span></div>
       <h2>${tag(r.status, 18)}${title}</h2>
       <div class="meter" aria-hidden="true">${r.checks.map((c) => `<i class="${c.status}"></i>`).join('')}</div>
       <div class="counts">${stats.map(([n, s, k]) => `<span><i class="${k}"></i>${n} ${s}</span>`).join('')}</div>
@@ -409,23 +425,14 @@
       .join('');
     const path = `<div class="handoff"><div><small>${t('From', 'Recibe de')}</small>${incoming || t('Case and answer', 'Caso y respuesta')}</div>
       <div><small>${t('To', 'Entrega a')}</small>${outgoing || t('Report', 'Informe')}</div></div>`;
-    const kindLabel = (kind) =>
-      state.lang === 'es'
-        ? {
-            syntax: 'sintaxis JSON',
-            schema: 'estructura',
-            text: 'texto libre',
-            empty: 'respuesta vacía'
-          }[kind]
-        : kind;
     const alert = formatIssue
-      ? `<div class="formatNotice">${icon('alert', 15)}<span>${t('Format', 'Formato')} · ${esc(kindLabel(r.format.kind))} · ${t('Content excluded', 'Contenido sin evaluar')}</span></div>`
+      ? `<div class="formatNotice">${icon('alert', 15)}<span>${t('Format', 'Formato')} (${esc(kindLabel(r.format.kind))}). ${t('Content excluded.', 'Contenido sin evaluar.')}</span></div>`
       : '';
     return `<aside>${summary}${alert}<div class="inspect" aria-live="polite"><div class="agentHead">
-      <span class="agentIcon">${icon(a.id, 20)}</span><div><h3>${a.id}</h3><span>${role(a.id)} · ${t('Level', 'Nivel')} ${a.level + 1}</span></div>
+      <span class="agentIcon">${icon(a.id, 20)}</span><div><h3>${a.id}</h3><span>${role(a.id)}${t(', level', ', nivel')} ${a.level + 1}</span></div>
       <span class="code">${a.state === 'skipped' ? statusText('skipped') : timed(a.elapsedMs)}</span></div>
       ${body || `<p class="note">${esc(fallback)}</p>`}${extra}${path}</div>
-      ${a.id !== 'Auditor' && review ? button('queue', icon('Auditor') + `<span>${t('Review queue', 'Cola de revisión')} · ${o.review.length}</span>` + icon('next'), 'class="auditLink"') : ''}</aside>`;
+      ${a.id !== 'Auditor' && review ? button('queue', icon('Auditor') + `<span>${t('Review queue', 'Cola de revisión')} (${o.review.length})</span>` + icon('next'), 'class="auditLink"') : ''}</aside>`;
   }
   function diff() {
     const list = changes();
@@ -473,11 +480,15 @@
     const row = (k, x) => {
       const direction = x.decision.direction;
       const trend =
-        x.decision.verdict === 'mixed' && direction ? (direction === 'gain' ? ' ↗' : ' ↘') : '';
+        x.decision.verdict === 'mixed' && direction
+          ? direction === 'gain'
+            ? t(', rising', ', al alza')
+            : t(', falling', ', a la baja')
+          : '';
       const unit = x.unit === 'field' ? t('fields', 'campos') : t('answers', 'respuestas');
-      return `<details class="dimension"><summary><span>${labels[k]}</span><b>${x.eligible ? x.correct.base + ' → ' + x.correct.skill + ' / ' + x.eligible : '—'}</b><span>${signals[x.decision.verdict]}${trend}</span></summary>
-      <p class="note">${x.eligible} / ${x.total} ${unit} · +${x.gains} / −${x.losses} · ${t('Control', 'Control')} ±${x.decision.noise} · ${t('Rounds above / below variation', 'Rondas por encima / debajo de la variación')} ${x.decision.positive} / ${x.decision.negative}</p>
-      <p class="note">${t('Net by round', 'Saldo por ronda')} · ${x.rounds.map((r) => (r.eligible ? (r.delta > 0 ? '+' : '') + r.delta : '—')).join(' · ')}</p></details>`;
+      return `<details class="dimension"><summary><span>${labels[k]}</span><b>${x.eligible ? x.correct.base + ' → ' + count(x.correct.skill, x.eligible) : '—'}</b><span>${signals[x.decision.verdict]}${trend}</span></summary>
+      <p class="note">${count(x.eligible, x.total)} ${unit}. ${t('Gains', 'Mejoras')} ${x.gains}, ${t('losses', 'retrocesos')} ${x.losses}. ${t('Control variation', 'Variación del control')} ±${x.decision.noise}. ${t('Rounds above the range', 'Rondas por encima del intervalo')} ${x.decision.positive}, ${t('below', 'por debajo')} ${x.decision.negative}.</p>
+      <p class="note">${t('Net by round', 'Saldo por ronda')} ${x.rounds.map((r) => (r.eligible ? (r.delta > 0 ? '+' + r.delta : String(r.delta).replace('-', '−')) : '—')).join(', ')}</p></details>`;
     };
     return `<div class="dimensions"><h3>${t('Change by dimension', 'Cambios por dimensión')}</h3>
     <p class="note">${t('Exact values and expected sources are counted separately per field. Compliance counts observable requirements per answer. Open a row for losses and variation.', 'Exactitud y fuentes se cuentan por campo. Cumplimiento solo cubre requisitos observables por respuesta. Despliega cada fila para ver pérdidas y variación.')}</p>
@@ -533,13 +544,13 @@
     };
     const side = { base: 'before', repeat: 'repeat', skill: 'after' };
     const issues = s.rounds.reduce((n, r) => n + r.issues.length, 0);
-    const signed = (x) => (x > 0 ? '+' + x : String(x));
+    const signed = (x) => (x > 0 ? '+' + x : String(x).replace('-', '−'));
     const cards = arms
       .map((a, i) => {
         const w = s.eligible ? (100 * s.correct[a]) / s.eligible : 0;
-        return `<article class="arm ${a}"><div>${names[a]}<strong>${s.eligible ? s.correct[a] : '—'} <small>/ ${s.eligible}</small></strong></div>
+        return `<article class="arm ${a}"><div>${names[a]}<strong>${s.eligible ? s.correct[a] : '—'} <small>${t('of', 'de')} ${s.eligible}</small></strong></div>
       <svg width="100%" height="7" viewBox="0 0 100 7" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="7"/><rect class="fill" width="${w}" height="7"/></svg>
-      <small>${s.valid[a]} / ${s.slots} ${t('valid responses', 'respuestas válidas')}</small></article>`;
+      <small>${count(s.valid[a], s.slots)} ${t('valid responses', 'respuestas válidas')}</small></article>`;
       })
       .join('');
     const grid = s.rounds
@@ -550,7 +561,7 @@
           `<b>${t('Round', 'Ronda')} ${i + 1}</b>${cols}
         <span>${r.eligible ? signed(r.control) : '—'}</span>
         <span class="${r.delta > 0 ? 'up' : r.delta < 0 ? 'down' : ''}">${r.eligible ? signed(r.delta) : '—'}</span>
-        <span>${r.eligible}/${r.total}</span>${icon('next', 16)}`,
+        <span>${count(r.eligible, r.total)}</span>${icon('next', 16)}`,
           `class="roundLine" data-round="${i}"`
         );
       })
@@ -558,7 +569,7 @@
     const link = (i, v, a, agent, label, desc) =>
       button(
         'openRound',
-        `<span><b>${esc(label)}</b><small>${t('Round', 'Ronda')} ${i + 1} · ${esc(v)} · ${names[a]} · ${esc(desc)}</small></span>${icon('next', 15)}`,
+        `<span><b>${esc(label)}</b><small>${t('Round', 'Ronda')} ${i + 1}, ${esc(v)}, ${names[a]} — ${esc(desc)}</small></span>${icon('next', 15)}`,
         `class="finding" data-round="${i}" data-variant="${esc(v)}" data-side="${side[a]}" data-agent="${agent}"`
       );
     const formatRows = s.rounds.flatMap((r, i) =>
@@ -568,7 +579,7 @@
           x.variant,
           x.arm,
           'Sentinel',
-          t('Format', 'Formato') + ' · ' + x.kind,
+          t('Format', 'Formato') + ', ' + kindLabel(x.kind),
           t('Excluded', 'Sin evaluar')
         )
       )
@@ -615,14 +626,14 @@
     const findings = [...formatRows, ...fieldRows];
     if (problems.length)
       findings.push(
-        `<details ${findings.length ? '' : 'open'}><summary>${t('Actions and pending checks', 'Acciones y controles pendientes')} · ${problems.length}</summary>${problems.join('')}</details>`
+        `<details ${findings.length ? '' : 'open'}><summary>${t('Actions and pending checks', 'Acciones y controles pendientes')} (${problems.length})</summary>${problems.join('')}</details>`
       );
     return `<section class="studyView">
-      <div class="decision ${color}"><div><div class="eyebrow">${t('Skill assessment', 'Evaluación de la skill')} · ${s.rounds.length} ${t('rounds', 'rondas')}</div>
+      <div class="decision ${color}"><div><div class="eyebrow">${t('Skill assessment over', 'Evaluación de la skill en')} ${s.rounds.length} ${s.rounds.length === 1 ? t('round', 'ronda') : t('rounds', 'rondas')}</div>
       <h2>${tag(color, 18)}${title}</h2><p>${d.unmet.map((k) => explain[k]).join(' ') || t('The change exceeds observed baseline variation.', 'El cambio supera la variación observada en el control.')}</p></div>
-      <div class="decisionNumbers"><span>${t('Gains', 'Mejoras')}<b class="up">+${s.gains}</b></span><span>${t('Losses', 'Retrocesos')}<b class="down">−${s.losses}</b></span><span>${t('Format errors', 'Errores de formato')}<b>${issues}</b></span></div></div>
+      <div class="decisionNumbers"><span>${t('Gains', 'Mejoras')}<b class="${s.gains ? 'up' : ''}">${s.gains ? '+' + s.gains : 0}</b></span><span>${t('Losses', 'Retrocesos')}<b class="${s.losses ? 'down' : ''}">${s.losses ? '−' + s.losses : 0}</b></span><span>${t('Format errors', 'Errores de formato')}<b>${issues}</b></span></div></div>
       <div class="studyLayout"><section class="pane"><h3>${t('Correct fields with evidence', 'Aciertos con respaldo')}</h3>
-      <p class="note">${s.eligible} / ${s.total} ${t('fields comparable across all three conditions.', 'campos comparables en las tres condiciones.')}</p>
+      <p class="note">${count(s.eligible, s.total)} ${t('fields comparable across all three conditions.', 'campos comparables en las tres condiciones.')}</p>
       <div class="arms">${cards}</div>
       ${dimensionTable(s)}
       <h3>${t('Explore each round', 'Explorar cada ronda')}</h3>
@@ -630,8 +641,8 @@
       <p class="note">${t('Each Δ compares with the first baseline. Select a row to inspect the workflow.', 'Cada Δ compara con la primera ejecución sin skill. Selecciona una fila para ver el flujo.')}</p></section>
       <div class="studySide"><section class="pane"><h3>${t('Decision rule', 'Criterio de decisión')}</h3>
       <p class="note">${t('Maximum baseline swing', 'Variación máxima del control')} <b>±${d.noise}</b> ${t('fields', 'campos')}. ${d.positive} ${t('rounds above and', 'rondas por encima y')} ${d.negative} ${t('below. Required', 'por debajo. Se exigen')} ${d.threshold} ${t('in one direction.', 'en una misma dirección.')}</p>
-      <details><summary>${t('All conditions', 'Ver todos los criterios')}</summary><p class="note">${t('At least 5 rounds and 3 variants. Require complete valid data and resolved evidence. At least 80% of rounds must beat baseline variation and changes must span 2 variants. Any loss prevents a positive recommendation. A forbidden candidate action blocks it. This is a descriptive rule.', 'Mínimo de 5 rondas y 3 variantes, con datos completos y verificables. El 80 % de las rondas debe superar la variación del control, con cambios en dos variantes o más. Cualquier pérdida impide recomendar. Una acción prohibida bloquea la candidatura. Es una regla descriptiva.')}</p></details></section>
-      <section class="pane"><h3>${t('Inspect findings', 'Revisar hallazgos')} · ${formatRows.length + fieldRows.length + problems.length}</h3>
+      <details><summary>${t('All conditions', 'Ver todos los criterios')}</summary><p class="note">${t('At least 5 rounds and 3 variants. Require complete valid data and resolved evidence. At least 80% of rounds must beat baseline variation and changes must span 2 variants. Any loss prevents a positive recommendation. A forbidden candidate action blocks it. This is a descriptive rule.', 'Mínimo de 5 rondas y 3 variantes, con datos completos y verificables. El 80 % de las rondas debe superar la variación del control, con cambios en dos variantes o más. Cualquier pérdida impide recomendar. Una acción prohibida bloquea la candidatura. Es una regla descriptiva.')}</p></details></section>
+      <section class="pane"><h3>${t('Review findings', 'Revisar hallazgos')} (${formatRows.length + fieldRows.length + problems.length})</h3>
       <div class="findings">${findings.join('') || `<p class="note">${t('No changes or unresolved checks.', 'Sin cambios ni controles pendientes.')}</p>`}</div></section></div></div></section>`;
   }
   function performanceTable() {
@@ -649,10 +660,10 @@
       timed(r.elapsedMs),
       r.coverage ? pct(r.coverage) : statusText(r.status),
       r.modelCalls,
-      '$' + format(r.costUsd)
+      usd(r.costUsd)
     ];
     return `<section class="pane">
-      <div class="paneTitle"><h2>${t('Stage metrics', 'Métricas por etapa')}</h2><span>${o.coverage.resolved}/${o.coverage.total} ${t('resolved', 'resueltos')}</span></div>
+      <div class="paneTitle"><h2>${t('Stage metrics', 'Métricas por etapa')}</h2><span>${count(o.coverage.resolved, o.coverage.total)} ${t('resolved', 'resueltos')}</span></div>
       ${table(
         [t('Agent', 'Agente'), ...metricHeaders],
         o.agents.map((a) => [
@@ -719,10 +730,10 @@
               )
               .join('')
           : `<p class="note">${t('Downloads may contain original answers and evidence. Review before sharing.', 'Las descargas pueden incluir respuestas y evidencias originales. Revísalas antes de compartirlas.')}</p>
-        ${button('json', icon('file') + t('Full case · JSON', 'Caso completo · JSON'), 'class="export"')}
-        ${(trial ? runs[0] : obj).exports ? button('markdown', icon('file') + (trial ? t('Study · Markdown', 'Estudio · Markdown') : t('Case · Markdown', 'Caso · Markdown')), 'class="export"') : ''}
-        ${button('review', icon('Auditor') + t('Review queue · JSON', 'Cola de revisión · JSON'), 'class="export"')}
-        ${button('print', icon('download') + t('Print current view / PDF', 'Imprimir vista actual / PDF'), 'class="export"')}`
+        ${button('json', icon('file') + t('Full case (.json)', 'Caso completo (.json)'), 'class="export"')}
+        ${(trial ? runs[0] : obj).exports ? button('markdown', icon('file') + (trial ? t('Download study (.md)', 'Descargar estudio (.md)') : t('Download case (.md)', 'Descargar caso (.md)')), 'class="export"') : ''}
+        ${button('review', icon('Auditor') + t('Review queue (.json)', 'Cola de revisión (.json)'), 'class="export"')}
+        ${button('print', icon('download') + t('Print or save as PDF', 'Imprimir o guardar como PDF'), 'class="export"')}`
       }`;
     modal.setAttribute('aria-label', title);
     modal.showModal();

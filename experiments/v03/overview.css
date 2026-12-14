@@ -6,9 +6,7 @@ body {
   color: #171c34;
   background: #f6f7fb;
   font:
-    15px/1.53 geist,
-    system-ui,
-    sans-serif;
+    15px/1.53 var(--sans);
 }
 header {
   background: #fff;
@@ -30,7 +28,8 @@ footer {
   gap: 25px;
 }
 nav strong {
-  font-size: 23px;
+  font: var(--brand);
+  font-size: 30px;
   letter-spacing: -0.05em;
   gap: 9px;
   margin-right: auto;
@@ -45,8 +44,7 @@ nav a {
 small,
 .cap {
   font:
-    550 12px/1.5 mono,
-    monospace;
+    550 12px/1.5 var(--mono);
   letter-spacing: 0.04em;
 }
 small {

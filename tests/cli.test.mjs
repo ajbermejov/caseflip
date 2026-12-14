@@ -24,7 +24,7 @@ test('demo works outside the project, writes paired reports and refuses overwrit
   const args = ['demo', '--out', 'reports'];
   const run = cli(args);
   assert.equal(run.status, 0, run.stderr);
-  assert.match(run.stdout, /^CASEFLIP.*SYNTHETIC/);
+  assert.match(run.stdout, /^Caseflip — Synthetic replay\. No assistant was run\./);
   assert.equal(readdirSync(join(dir, 'reports')).length, 9);
   assert.match(read(join(dir, 'reports', 'meeting.md')), /coverage lost/);
   assert.equal(cli(args).status, 3);

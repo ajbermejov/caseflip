@@ -41,6 +41,12 @@ test('Browser language is a fallback and a shared URL overrides it', () => {
   assert.equal(location.href, base + '?lang=es&round=2#sources');
 });
 
+test('Case and trial counts use local wording without zero padding', () => {
+  const { api } = page('https://example.test/', 'en');
+  assert.equal(api.count(1, 2, 'es'), '1 de 2');
+  assert.equal(api.count(36, 60, 'en'), '36 of 60');
+  assert.equal(api.count(0, 60, 'es'), '0 de 60');
+});
 test('Standalone reports respect the CLI language and explicit local links', () => {
   const url = 'file:///lab/index.html';
   const { api, location } = page(url, 'en-US', 'es');

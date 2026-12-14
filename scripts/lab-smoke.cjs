@@ -51,6 +51,9 @@ const { pathToFileURL } = require('node:url');
     const language = () => p.locator('html').getAttribute('lang');
     const chosen = () => p.locator('.picked').getAttribute('data-cell');
     assert.equal(await language(), 'en');
+    assert.equal(await p.locator('#order').innerText(), 'Trial 1 of 2');
+    assert.equal(await p.locator('#date').innerText(), 'Dec 14, 2026');
+    assert.equal(await p.locator('#summary').innerText(), 'Download report (.md)');
     await snap('compare-en');
     const start = await chosen();
     assert.equal(await p.locator('#compare').innerText(), 'Compare');
@@ -63,6 +66,9 @@ const { pathToFileURL } = require('node:url');
     assert.equal(await language(), 'es');
     assert.equal(await chosen(), start);
     assert.equal(await p.locator('#summary').getAttribute('href'), 'results.es.md');
+    assert.equal(await p.locator('#order').innerText(), 'Ensayo 1 de 2');
+    assert.equal(await p.locator('#date').innerText(), '14 dic. 2026');
+    assert.equal(await p.locator('#summary').innerText(), 'Descargar informe (.md)');
     await snap('comparativa');
     assert.equal(await p.locator('.square').count(), 360);
     assert.equal(await p.locator('.picked').count(), 1);
@@ -71,11 +77,22 @@ const { pathToFileURL } = require('node:url');
     await cdp.send('DOM.enable');
     await cdp.send('CSS.enable');
     const root = (await cdp.send('DOM.getDocument')).root.nodeId;
-    for (const selector of ['.brand', 'h1 em', '.rowname', '.source b']) {
+    for (const [selector, expected] of Object.entries({
+      '.brand': /Charter/,
+      '#suiteLabel': /IBM Plex Sans/,
+      '.rowname': /IBM Plex Sans/,
+      '.source b': /IBM Plex Mono/,
+      '.num': /IBM Plex Mono/
+    })) {
       const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root, selector });
+      const fonts = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts;
+      assert.ok(
+        fonts.some((f) => f.isCustomFont && expected.test(f.familyName)),
+        selector
+      );
       console.log(
         selector,
-        (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts.map((f) => f.familyName)
+        fonts.map((f) => f.familyName)
       );
     }
 
@@ -131,6 +148,7 @@ const { pathToFileURL } = require('node:url');
       for (const id of ['compare', 'dimensions', 'components', 'pilot', 'path']) {
         await p.click('#' + id);
         await resize(w);
+        if (w === 320) await snap('compact-' + id);
         await p.click('#lang');
         assert.equal(await language(), 'en');
         await resize(w);

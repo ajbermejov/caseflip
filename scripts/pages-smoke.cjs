@@ -52,6 +52,8 @@ const assert = require('node:assert/strict');
     assert.equal(await p.locator('#grid button').count(), 60);
     assert.equal(await p.locator('#grid .ok').count(), 51);
     assert.equal(await text('#correct'), '58');
+    assert.equal(await text('h1'), 'Do the sources support the answer?');
+    assert.equal(await text('#place'), 'Field 36 of 60');
     await snapshot('en');
     await p.click('#arms button:last-child');
     assert.equal(await version(), '7.1.2');
@@ -72,6 +74,11 @@ const assert = require('node:assert/strict');
           await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           'overflow ' + w
         );
+        assert.equal(
+          await text('h1'),
+          i ? 'Do the sources support the answer?' : '¿Las citas respaldan la respuesta?'
+        );
+        assert.equal(await text('#place'), i ? 'Field 36 of 60' : 'Campo 36 de 60');
         if (w === 1440 && !i) await snapshot('es');
         if (w === 390) await snapshot(i ? 'mobile' : 'movil');
       }
@@ -120,6 +127,7 @@ const assert = require('node:assert/strict');
           'components ' + width
         );
       }
+      if (lang === 'es') await snapshot('componentes-320');
       await p.click('header nav a[lang]');
       await checkLanguage(lang === 'es' ? 'en' : 'es', 'header nav a:first-child');
       await p.setViewportSize({ width: 1280, height: 940 });

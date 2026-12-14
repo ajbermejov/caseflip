@@ -149,8 +149,8 @@ function markdown(s, groups, lang, base) {
     descriptive: t('Descriptive', 'Descriptivo')
   };
 
-  const signed = (n) => (n > 0 ? '+' + n : String(n));
-  const format = (r) => r.correct.base + ' → ' + r.correct.skill + ' / ' + r.eligible;
+  const signed = (n) => (n > 0 ? '+' + n : String(n).replace('-', '−'));
+  const format = (r) => r.correct.base + ' → ' + r.correct.skill + t(' of ', ' de ') + r.eligible;
   return [
     '# Caseflip ' +
       version +
@@ -160,24 +160,24 @@ function markdown(s, groups, lang, base) {
         : t('New collection', 'Nueva recogida')),
     '',
     s.totals.answers +
-      t(' answers · ', ' respuestas · ') +
+      t(' answers, ', ' respuestas, ') +
       s.totals.valid +
-      t(' valid · ', ' válidas · ') +
+      t(' valid. ', ' válidas. ') +
       s.totals.omitted +
-      t(' fields without citations · ', ' campos sin citas · ') +
+      t(' fields without citations and ', ' campos sin citas y ') +
       s.discrepancies.length +
       t(' discrepancies with the reference check.', ' discrepancias con la comprobación auxiliar.'),
     '',
     t('## Joint verification', '## Verificación conjunta'),
     '',
     t(
-      'The joint rule requires the exact value and the required sources. Cases 04–06 were held out. The three skills and the additional control share the same baseline run and repeat.',
-      'El criterio global exige el valor correcto y el respaldo exacto. Los casos 04–06 se reservaron para el final. Las tres skills y el control adicional comparten la ejecución sin skill y su réplica.'
+      'The joint rule requires the exact value and the required sources. Cases 4–6 were held out. The three skills and the additional control share the same baseline run and repeat.',
+      'El criterio global exige el valor correcto y el respaldo exacto. Los casos 4–6 se reservaron para el final. Las tres skills y el control adicional comparten la ejecución sin skill y su réplica.'
     ),
     '',
     t(
-      '| Study | Baseline → condition / fields | Gains | Losses | Held-out Δ | Decision |',
-      '| Estudio | Base → condición / campos | Ganados | Perdidos | Reserva Δ | Decisión |'
+      '| Study | Verified fields (baseline → condition) | Gains | Losses | Held-out Δ | Decision |',
+      '| Estudio | Campos verificados (base → condición) | Ganados | Perdidos | Reserva Δ | Decisión |'
     ),
     '|---|---:|---:|---:|---:|---|',
     ...s.comparisons.map(
@@ -193,8 +193,8 @@ function markdown(s, groups, lang, base) {
     ),
     '',
     t(
-      '| Study | Dimension | Baseline → condition / matched | Gains | Losses | Rounds beyond noise (+ / −) | Signal |',
-      '| Estudio | Dimensión | Base → condición / comparables | Ganados | Perdidos | Rondas sobre el ruido (+ / −) | Señal |'
+      '| Study | Dimension | Matched data (baseline → condition) | Gains | Losses | Rounds beyond noise (+ / −) | Signal |',
+      '| Estudio | Dimensión | Datos comparables (base → condición) | Ganados | Perdidos | Rondas sobre el ruido (+ / −) | Señal |'
     ),
     '|---|---|---:|---:|---:|---:|---|',
     ...s.comparisons.flatMap((c) =>
@@ -235,27 +235,27 @@ function markdown(s, groups, lang, base) {
       'Apple SystemLanguageModel seleccionó la política adecuada en '
     ) +
       s.activation.auto.expectedOnly +
-      '/' +
+      t(' of ', ' de ') +
       s.activation.auto.positive +
       t(
-        ' positive attempts. Unnecessary activations on negative controls · ',
-        ' intentos positivos. Activaciones innecesarias en controles negativos · '
+        ' positive attempts. It also activated unnecessarily on ',
+        ' intentos positivos. También se activó sin necesidad en '
       ) +
       s.activation.auto.falseActivations +
-      '/' +
+      t(' of ', ' de ') +
       s.activation.auto.negative +
       t(
-        '. Exact labels out of 12 attempts per condition · baseline ',
-        '. Aciertos de etiqueta exacta sobre 12 intentos por condición · base '
+        ' negative controls. Out of 12 attempts, the correct label appeared in the baseline condition ',
+        ' controles negativos. En 12 intentos por condición, los aciertos fueron '
       ) +
       s.activation.answers.base.correct +
-      t(', automatic ', ', automática ') +
+      t(' times, with automatic selection ', ' sin política, ') +
       s.activation.answers.auto.correct +
-      t(', forced ', ', forzada ') +
+      t(' times and with the policy included ', ' con selección automática y ') +
       s.activation.answers.forced.correct +
       t(
-        '. The adapter recorded the calls. This pilot does not establish native discovery of SKILL.md files.',
-        '. El adaptador registró las invocaciones. Este piloto no acredita la detección nativa de archivos SKILL.md.'
+        ' times. The adapter recorded the calls. This pilot does not establish native discovery of SKILL.md files.',
+        ' con la política incluida. El adaptador registró las invocaciones. Este piloto no acredita la detección nativa de archivos SKILL.md.'
       ),
     '',
     `[${t('Interactive map', 'Mapa interactivo')}](${base}index.html?lang=${lang}) · [${t('Machine-readable results', 'Resultados en JSON')}](${base}results.json) · [${t('Original protocol', 'Protocolo previo')}](${base}PLAN.md)`,

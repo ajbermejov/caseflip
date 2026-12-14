@@ -92,6 +92,7 @@ async function main() {
       'format'
     ]) {
       await go(id);
+      assert.deepEqual(errors, [], 'Render ' + id + ' ' + errors.join(', '));
       const data = await page.evaluate(() => JSON.parse(document.querySelector('#data').textContent));
       const s = data[0].study;
       assert.equal(await page.locator('button.roundLine').count(), s.rounds.length);

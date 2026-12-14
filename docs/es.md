@@ -6,6 +6,8 @@ Una respuesta puede citar un informe real y sacar de él una conclusión equivoc
 
 Para reproducir el ensayo en tu equipo necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
 
+La interfaz usa IBM Plex Sans para el texto, IBM Plex Mono para los datos y Bitstream Charter para la marca. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
+
 ## Abre el laboratorio
 
 ```sh

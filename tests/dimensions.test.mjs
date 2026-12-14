@@ -54,8 +54,8 @@ test('required empty citations are known failures and do not veto paired compari
   assert.equal(check.status, FAIL);
   assert.match(check.reason, /omitted.*A.*B/);
   const md = studyMarkdown(s);
-  assert.match(md, /evidence \| field \| 30\/30/);
-  assert.match(md, /compliance \| answer \| 15\/15/);
+  assert.match(md, /evidence \| field \| 30 of 30/);
+  assert.match(md, /compliance \| answer \| 15 of 15/);
 });
 
 test('missing citations property is a schema failure, leaving content unscored', () => {

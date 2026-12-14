@@ -1,4 +1,5 @@
 // Build only from the public recordings and the bundled synthetic cases.
+import { typeFiles } from '../src/report/type.mjs';
 import { readFileSync, readdirSync, copyFileSync, chmodSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,15 +66,9 @@ save(
 );
 copyFileSync(join(root, 'src/report/language.js'), join(dir, 'language.js'));
 for (const file of ['demo.css', 'demo.js']) copyFileSync(join(root, 'site', file), join(dir, file));
-for (const file of [
-  'brand/mark.svg',
-  'fonts/geist.woff2',
-  'fonts/geist-mono.woff2',
-  'fonts/geist-OFL.txt',
-  'fonts/geist-mono-OFL.txt'
-]) {
-  copyFileSync(join(root, 'assets', file), join(dir, file.split('/')[1]));
-}
+copyFileSync(join(root, 'assets/brand/mark.svg'), join(dir, 'mark.svg'));
+const fonts = freshDir(join(dir, 'fonts'));
+for (const file of typeFiles) copyFileSync(join(root, 'assets/fonts', file), join(fonts, file));
 copyFileSync(join(root, 'assets/brand/preview.png'), join(dir, 'preview.png'));
 const examples = freshDir(join(dir, 'examples'));
 const runs = demoCases();

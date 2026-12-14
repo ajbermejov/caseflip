@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url(plex-sans.woff2) format('woff2');
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url(plex-mono.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url(plex-mono-600.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bitstream Charter';
+  src: url(charter.woff2) format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --wordmark: 'Bitstream Charter', Charter, Georgia, serif;
+  --title: 550 clamp(30px, 3.35vw, 48px)/1.12 var(--sans);
+  --heading: 600 clamp(21px, 1.8vw, 26px)/1.22 var(--sans);
+  --caption: 500 14px/1.4 var(--sans);
+  --label: 550 13px/1.4 var(--sans);
+  --display-number: 400 clamp(38px, 4vw, 56px)/1.08 var(--mono);
+  --brand: italic 700 36px/1 var(--wordmark);
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-synthesis: none;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--mono);
+}
+
+.stats,
+.num,
+.detail,
+.measure,
+.row,
+.roundLine,
+.counts,
+.metric,
+td,
+time {
+  font-variant-numeric: lining-nums tabular-nums;
+}
