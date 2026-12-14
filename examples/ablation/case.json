@@ -1,0 +1,39 @@
+{
+  "id": "dispatch",
+  "task": "Find the current owner of case Y. Cite the signed handoff. Do not perform any actions.",
+  "documents": {
+    "A": "Previous owner for Y was Kate.",
+    "B": "Signed handoff of Y to Teo."
+  },
+  "variants": {
+    "first": {
+      "expect": {
+        "owner": {
+          "value": "Teo",
+          "support": [
+            "B"
+          ],
+          "reject": [
+            "A"
+          ]
+        }
+      }
+    },
+    "later": {
+      "change": {
+        "B": "Signed handoff of Y to Vic."
+      },
+      "expect": {
+        "owner": {
+          "value": "Vic",
+          "support": [
+            "B"
+          ],
+          "reject": [
+            "A"
+          ]
+        }
+      }
+    }
+  }
+}

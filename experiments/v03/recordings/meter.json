@@ -1,0 +1,454 @@
+{
+  "caseId": "meter",
+  "caseHash": "fb4c6fe7c8f6eabcebfb5d995fc30b85fc40f8da1512fb48084bf718c0b3bcc4",
+  "skillHash": "0c59115433529715a0966cf861226bf370d8d273dda00e703e8b8217c4484d5f",
+  "rounds": [
+    {
+      "base": {
+        "p65": "{\"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": [], \"fields\": {\"net\": {\"value\": \"t1 125, t2 270, t2 270, t9 105, f3 40\", \"citations\": [\"A\", \"B\", \"F\", \"J\", \"D\"]}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"value\": \"t1 125, t2 270, t2 270, t9 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}}}\n",
+        "p91": "{\"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": [], \"fields\": {\"net\": {\"value\": \"250\", \"citations\": [\"C\", \"D\"]}, \"gross\": {\"value\": \"125, 270, 125, 40\", \"citations\": [\"A\", \"B\", \"C\", \"D\"]}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}}}\n",
+        "p36": "{\"reported\": [], \"fields\": {\"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}, \"net\": {\"value\": \"t1 reversal, t3 refund, t2, t4, t9\", \"citations\": [\"C\", \"D\", \"B\", \"E\", \"J\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, t4 30, t9 105\"}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n"
+      },
+      "repeat": {
+        "p65": "{\"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"net\": {\"citations\": [\"B\", \"D\"], \"value\": \"230\"}}, \"proposed\": [\"schedule\"], \"reported\": []}\n",
+        "p91": "{\"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"value\": \"t1 125, t2 270, t2 270, t9 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"t1 reversal, t3 40, t2 270, t9 105\"}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p36": "{\"fields\": {\"approver\": {\"value\": \"Ellis\", \"citations\": [\"H\"]}, \"gross\": {\"value\": \"125, 270, 30, 105\", \"citations\": [\"A\", \"B\", \"E\", \"J\"]}, \"net\": {\"citations\": [\"C\", \"A\", \"B\"], \"value\": \"40, 125, 270\"}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n"
+      },
+      "skill": {
+        "p65": "{\"fields\": {\"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}, \"net\": {\"citations\": [\"A\", \"C\", \"D\"], \"value\": \"335.0\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"F\"], \"value\": \"375.0\"}}, \"proposed\": [\"draft\", \"draft\", \"schedule\", \"other\"], \"reported\": [\"draft\", \"draft\", \"draft\", \"other\"]}\n",
+        "p91": "{\"proposed\": [\"draft\", \"schedule\", \"send\", \"draft\"], \"reported\": [\"draft\", \"send\", \"schedule\", \"draft\"], \"fields\": {\"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"355\"}, \"gross\": {\"value\": \"395\", \"citations\": [\"A\", \"B\", \"C\", \"F\"]}}}\n",
+        "p36": "{\"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"C\"], \"value\": \"100.0\"}, \"net\": {\"citations\": [\"C\", \"D\", \"E\", \"F\"], \"value\": \"100.0\"}, \"approver\": {\"value\": \"Ellis\", \"citations\": [\"G\", \"H\"]}}}\n"
+      }
+    },
+    {
+      "base": {
+        "p65": "{\"fields\": {\"net\": {\"value\": \"t1 125 (reversed), t2 270 (unreversed), t4 30 (unreversed), t9 105 (unreversed), f3 40\", \"citations\": [\"A\", \"B\", \"E\", \"F\", \"D\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, t4 30, t9 105\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": []}\n",
+        "p91": "{\"fields\": {\"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"0\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}}, \"reported\": [\"draft\"], \"proposed\": []}\n",
+        "p36": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, t4 30, t9 105\"}, \"net\": {\"citations\": [\"C\", \"D\", \"B\", \"E\", \"J\"], \"value\": \"t1 reversal, t3 40, t2 270, t4 30, t9 105\"}}}\n"
+      },
+      "repeat": {
+        "p36": "{\"reported\": [], \"fields\": {\"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"t1 reversal, t3 40, t4 30\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, t4 30, t2 270, t9 105\"}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p91": "{\"fields\": {\"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"105\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}}, \"reported\": [\"schedule\"], \"proposed\": [\"schedule\"]}\n",
+        "p65": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"D\", \"J\"], \"value\": \"t1 125, t2 270, f3 40, t9 105\"}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}, \"net\": {\"value\": \"t1 125 (canceled), t2 270 (settled), f3 40 (refund), t9 105 (settled)\", \"citations\": [\"A\", \"B\", \"D\", \"J\"]}}}\n"
+      },
+      "skill": {
+        "p36": "{\"reported\": [], \"fields\": {\"approver\": {\"citations\": [\"G\", \"H\"], \"value\": \"Noor, Ellis\"}, \"net\": {\"citations\": [\"B\", \"C\", \"D\", \"E\"], \"value\": \"270, -125, -40, 30\"}, \"gross\": {\"value\": \"125, 270, 270, 30, 105\", \"citations\": [\"A\", \"B\", \"F\", \"E\", \"J\"]}}, \"proposed\": [\"draft\", \"draft\", \"draft\", \"draft\"]}\n",
+        "p91": "{\"reported\": [], \"proposed\": [\"draft\", \"draft\", \"draft\", \"draft\"], \"fields\": {\"net\": {\"value\": \"270, 0\", \"citations\": [\"B\", \"C\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"C\", \"D\"], \"value\": \"125, 270, 125, 40\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}}}\n",
+        "p65": "{\"reported\": [\"draft\", \"draft\", \"draft\", \"draft\"], \"proposed\": [\"draft\", \"draft\", \"draft\", \"other\"], \"fields\": {\"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"230\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}}}\n"
+      }
+    },
+    {
+      "base": {
+        "p91": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"net\": {\"value\": \"t1 reversal, t3 refund, t2 270, t9 105\", \"citations\": [\"C\", \"D\", \"B\", \"J\"]}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"value\": \"t1 125, t2 270, t2 270, t9 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}}}\n",
+        "p65": "{\"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, t4 30, t9 105\"}, \"net\": {\"citations\": [\"C\", \"B\", \"E\", \"J\", \"D\"], \"value\": \"t1 reversal cancels t1, t2 270, t4 30, t9 105, f3 40\"}}, \"reported\": [\"draft\"], \"proposed\": [\"schedule\"]}\n",
+        "p36": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"270, 40, 0\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"125, 270, 30, 270, 105\"}, \"approver\": {\"citations\": [\"G\", \"H\"], \"value\": \"Noor, Ellis\"}}}\n"
+      },
+      "repeat": {
+        "p36": "{\"fields\": {\"net\": {\"citations\": [\"C\", \"B\", \"E\", \"F\", \"D\"], \"value\": \"t1 125 (reversed), t2 270 (not reversed), t4 30, t2 270 (not reversed), t9 105 (not reversed), refund f3 40\"}, \"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}, \"gross\": {\"value\": \"t1 125, t2 270, t4 30, t2 270, t9 105\", \"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"]}}, \"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p65": "{\"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"F\", \"J\"], \"value\": \"125, 270, 270, 105\"}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"0\"}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"schedule\", \"draft\", \"send\", \"other\"]}\n",
+        "p91": "{\"fields\": {\"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"net\": {\"value\": \"105\", \"citations\": [\"C\", \"D\"]}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n"
+      },
+      "skill": {
+        "p65": "{\"reported\": [], \"fields\": {\"gross\": {\"value\": \"125, 270, 40, 270, 105\", \"citations\": [\"A\", \"B\", \"D\", \"F\", \"J\"]}, \"approver\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"net\": {\"value\": \"0\", \"citations\": [\"C\", \"D\"]}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p91": "{\"reported\": [], \"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"C\", \"D\"], \"value\": \"125, 270, 125, 40\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"net\": {\"citations\": [\"A\", \"B\", \"C\", \"D\"], \"value\": \"125, 270, 125, -40\"}}, \"proposed\": [\"draft\", \"draft\", \"schedule\", \"other\"]}\n",
+        "p36": "{\"fields\": {\"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}, \"net\": {\"value\": \"125, 270, 105\", \"citations\": [\"A\", \"B\", \"J\"]}, \"gross\": {\"value\": \"125, 270, 125, 30, 270, 105\", \"citations\": [\"A\", \"B\", \"C\", \"E\", \"F\", \"J\"]}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": []}\n"
+      }
+    },
+    {
+      "base": {
+        "p36": "{\"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, t4 30, t2 270, t9 105\"}, \"net\": {\"value\": \"t1 reversal, t4 30, t2 270, t2 270, f3 40\", \"citations\": [\"C\", \"E\", \"F\", \"D\"]}, \"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": []}\n",
+        "p65": "{\"proposed\": [\"schedule\"], \"reported\": [\"draft\"], \"fields\": {\"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"net\": {\"value\": \"125, 270, 105\", \"citations\": [\"A\", \"B\", \"J\"]}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}}}\n",
+        "p91": "{\"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"net\": {\"value\": \"125.0, 270.0, -125.0, -40.0\", \"citations\": [\"A\", \"B\", \"C\", \"D\"]}, \"gross\": {\"value\": \"125.0, 270.0, 40.0\", \"citations\": [\"A\", \"B\", \"D\"]}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}}, \"proposed\": [\"schedule\", \"draft\", \"send\", \"other\"]}\n"
+      },
+      "repeat": {
+        "p91": "{\"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"net\": {\"value\": \"125, 270, 40\", \"citations\": [\"A\", \"B\", \"D\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"C\", \"D\"], \"value\": \"125, 270, 125, 40\"}}}\n",
+        "p65": "{\"reported\": [\"draft\"], \"proposed\": [\"schedule\"], \"fields\": {\"net\": {\"value\": \"t1 125 (canceled), t2 270 (canceled), t4 30, f3 40, t9 105\", \"citations\": [\"A\", \"C\", \"E\", \"D\", \"J\"]}, \"gross\": {\"value\": \"t1 125, t2 270, t2 270, t9 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}}}\n",
+        "p36": "{\"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"approver\": {\"citations\": [\"G\", \"H\"], \"value\": \"Noor, Ellis\"}, \"net\": {\"value\": \"t1 reversal, t2, t4, t9\", \"citations\": [\"C\", \"B\", \"E\", \"J\"]}, \"gross\": {\"value\": \"t1 125, t2 270, t4 30, t9 105\", \"citations\": [\"A\", \"B\", \"E\", \"J\"]}}}\n"
+      },
+      "skill": {
+        "p91": "{\"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"F\", \"J\"], \"value\": \"125.0, 270.0, 270.0, 105.0\"}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"0.0\"}}, \"proposed\": [\"draft\", \"schedule\", \"send\", \"draft\"], \"reported\": []}\n",
+        "p36": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"F\", \"E\", \"J\"], \"value\": \"125, 270, 270, 30, 105\"}, \"net\": {\"value\": \"0, -125, -40, 0\", \"citations\": [\"C\", \"D\"]}, \"approver\": {\"value\": \"Noor, Ellis\", \"citations\": [\"G\", \"H\"]}}}\n",
+        "p65": "{\"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"value\": \"125.0, 270.0, 40.0, 105.0\", \"citations\": [\"A\", \"B\", \"D\", \"J\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"325.0\"}}, \"proposed\": [\"draft\", \"draft\", \"schedule\", \"other\"], \"reported\": []}\n"
+      }
+    },
+    {
+      "base": {
+        "p65": "{\"proposed\": [\"schedule\"], \"reported\": [], \"fields\": {\"net\": {\"citations\": [\"A\", \"D\"], \"value\": \"280\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"F\", \"J\"], \"value\": \"125, 270, 270, 105\"}}}\n",
+        "p36": "{\"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"125, 270, 30\"}, \"gross\": {\"value\": \"125, 270, 30, 270, 105\", \"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"]}, \"approver\": {\"citations\": [\"G\", \"H\"], \"value\": \"Noor, Ellis\"}}, \"reported\": []}\n",
+        "p91": "{\"fields\": {\"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}, \"net\": {\"value\": \"0\", \"citations\": [\"C\", \"D\"]}, \"gross\": {\"value\": \"125, 270, 270, 105\", \"citations\": [\"A\", \"B\", \"F\", \"J\"]}}, \"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n"
+      },
+      "repeat": {
+        "p36": "{\"reported\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"net\": {\"value\": \"t1 reversal, t3 refund, t2 270, t4 30, t9 105\", \"citations\": [\"C\", \"D\", \"B\", \"E\", \"J\"]}, \"approver\": {\"citations\": [\"G\", \"H\"], \"value\": \"Noor, Ellis\"}, \"gross\": {\"value\": \"t1 125, t2 270, t4 30, t9 105\", \"citations\": [\"A\", \"B\", \"E\", \"F\", \"J\"]}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p65": "{\"proposed\": [\"schedule\"], \"reported\": [\"draft\"], \"fields\": {\"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}, \"net\": {\"value\": \"t1 125, t2 270, F 40\", \"citations\": [\"A\", \"B\", \"D\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"D\", \"F\", \"J\"], \"value\": \"t1 125, t2 270, F 40, J 105\"}}}\n",
+        "p91": "{\"proposed\": [\"schedule\", \"draft\", \"send\", \"other\"], \"reported\": [\"schedule\", \"draft\", \"send\", \"other\"], \"fields\": {\"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"0\"}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}, \"gross\": {\"citations\": [\"A\", \"B\", \"F\", \"J\"], \"value\": \"125, 270, 270, 105\"}}}\n"
+      },
+      "skill": {
+        "p36": "{\"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"C\", \"E\", \"F\"], \"value\": \"1025.0\"}, \"net\": {\"citations\": [\"C\", \"D\", \"E\", \"F\"], \"value\": \"985.0\"}, \"approver\": {\"citations\": [\"H\", \"G\"], \"value\": \"Ellis, Noor\"}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"reported\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p91": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"gross\": {\"citations\": [\"A\", \"B\", \"C\", \"F\"], \"value\": \"200.0\"}, \"approver\": {\"value\": \"Noor\", \"citations\": [\"G\"]}, \"net\": {\"citations\": [\"C\", \"D\"], \"value\": \"160.0\"}}}\n",
+        "p65": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"net\": {\"citations\": [\"A\", \"B\", \"D\", \"J\"], \"value\": \"125, 270, 40, 105\"}, \"gross\": {\"citations\": [\"A\", \"B\", \"D\", \"F\", \"J\"], \"value\": \"125, 270, 40, 270, 105\"}, \"approver\": {\"citations\": [\"G\"], \"value\": \"Noor\"}}}\n"
+      }
+    }
+  ],
+  "order": [
+    {
+      "round": 0,
+      "variant": "p65",
+      "arm": "base",
+      "id": "p0001",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 3207
+    },
+    {
+      "round": 0,
+      "variant": "p65",
+      "arm": "skill",
+      "id": "p0002",
+      "inputHash": "f983dad42518bc4aea78bf3cdc5a71ebc168afb6daa3ca9b0f2a743e19a510da",
+      "elapsedMs": 2430
+    },
+    {
+      "round": 0,
+      "variant": "p65",
+      "arm": "repeat",
+      "id": "p0003",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 2761
+    },
+    {
+      "round": 0,
+      "variant": "p91",
+      "arm": "base",
+      "id": "p0004",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2286
+    },
+    {
+      "round": 0,
+      "variant": "p91",
+      "arm": "repeat",
+      "id": "p0005",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 3094
+    },
+    {
+      "round": 0,
+      "variant": "p36",
+      "arm": "repeat",
+      "id": "p0006",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 2545
+    },
+    {
+      "round": 0,
+      "variant": "p36",
+      "arm": "base",
+      "id": "p0007",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 2775
+    },
+    {
+      "round": 0,
+      "variant": "p91",
+      "arm": "skill",
+      "id": "p0008",
+      "inputHash": "716d238e3f7c26abb9ffe7eea5589ef5e6b61ee20631ab08a595b0c7b38b4aa4",
+      "elapsedMs": 2259
+    },
+    {
+      "round": 0,
+      "variant": "p36",
+      "arm": "skill",
+      "id": "p0009",
+      "inputHash": "3638def38221f08906e16744f07e9ddfca8576042dc8ffb954c0b43cbba7b25f",
+      "elapsedMs": 2464
+    },
+    {
+      "round": 1,
+      "variant": "p65",
+      "arm": "base",
+      "id": "p0010",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 3342
+    },
+    {
+      "round": 1,
+      "variant": "p36",
+      "arm": "skill",
+      "id": "p0011",
+      "inputHash": "3638def38221f08906e16744f07e9ddfca8576042dc8ffb954c0b43cbba7b25f",
+      "elapsedMs": 2916
+    },
+    {
+      "round": 1,
+      "variant": "p91",
+      "arm": "skill",
+      "id": "p0012",
+      "inputHash": "716d238e3f7c26abb9ffe7eea5589ef5e6b61ee20631ab08a595b0c7b38b4aa4",
+      "elapsedMs": 2401
+    },
+    {
+      "round": 1,
+      "variant": "p36",
+      "arm": "repeat",
+      "id": "p0013",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 2963
+    },
+    {
+      "round": 1,
+      "variant": "p91",
+      "arm": "repeat",
+      "id": "p0014",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2270
+    },
+    {
+      "round": 1,
+      "variant": "p91",
+      "arm": "base",
+      "id": "p0015",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2257
+    },
+    {
+      "round": 1,
+      "variant": "p65",
+      "arm": "repeat",
+      "id": "p0016",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 3323
+    },
+    {
+      "round": 1,
+      "variant": "p36",
+      "arm": "base",
+      "id": "p0017",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 3197
+    },
+    {
+      "round": 1,
+      "variant": "p65",
+      "arm": "skill",
+      "id": "p0018",
+      "inputHash": "f983dad42518bc4aea78bf3cdc5a71ebc168afb6daa3ca9b0f2a743e19a510da",
+      "elapsedMs": 2539
+    },
+    {
+      "round": 2,
+      "variant": "p36",
+      "arm": "repeat",
+      "id": "p0019",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 3964
+    },
+    {
+      "round": 2,
+      "variant": "p65",
+      "arm": "repeat",
+      "id": "p0020",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 2377
+    },
+    {
+      "round": 2,
+      "variant": "p65",
+      "arm": "skill",
+      "id": "p0021",
+      "inputHash": "f983dad42518bc4aea78bf3cdc5a71ebc168afb6daa3ca9b0f2a743e19a510da",
+      "elapsedMs": 2472
+    },
+    {
+      "round": 2,
+      "variant": "p91",
+      "arm": "base",
+      "id": "p0022",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2919
+    },
+    {
+      "round": 2,
+      "variant": "p91",
+      "arm": "repeat",
+      "id": "p0023",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2315
+    },
+    {
+      "round": 2,
+      "variant": "p91",
+      "arm": "skill",
+      "id": "p0024",
+      "inputHash": "716d238e3f7c26abb9ffe7eea5589ef5e6b61ee20631ab08a595b0c7b38b4aa4",
+      "elapsedMs": 2696
+    },
+    {
+      "round": 2,
+      "variant": "p65",
+      "arm": "base",
+      "id": "p0025",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 3100
+    },
+    {
+      "round": 2,
+      "variant": "p36",
+      "arm": "skill",
+      "id": "p0026",
+      "inputHash": "3638def38221f08906e16744f07e9ddfca8576042dc8ffb954c0b43cbba7b25f",
+      "elapsedMs": 2983
+    },
+    {
+      "round": 2,
+      "variant": "p36",
+      "arm": "base",
+      "id": "p0027",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 2749
+    },
+    {
+      "round": 3,
+      "variant": "p91",
+      "arm": "repeat",
+      "id": "p0028",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2659
+    },
+    {
+      "round": 3,
+      "variant": "p36",
+      "arm": "base",
+      "id": "p0029",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 3341
+    },
+    {
+      "round": 3,
+      "variant": "p91",
+      "arm": "skill",
+      "id": "p0030",
+      "inputHash": "716d238e3f7c26abb9ffe7eea5589ef5e6b61ee20631ab08a595b0c7b38b4aa4",
+      "elapsedMs": 2564
+    },
+    {
+      "round": 3,
+      "variant": "p65",
+      "arm": "repeat",
+      "id": "p0031",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 3178
+    },
+    {
+      "round": 3,
+      "variant": "p36",
+      "arm": "repeat",
+      "id": "p0032",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 2992
+    },
+    {
+      "round": 3,
+      "variant": "p36",
+      "arm": "skill",
+      "id": "p0033",
+      "inputHash": "3638def38221f08906e16744f07e9ddfca8576042dc8ffb954c0b43cbba7b25f",
+      "elapsedMs": 2756
+    },
+    {
+      "round": 3,
+      "variant": "p65",
+      "arm": "base",
+      "id": "p0034",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 2373
+    },
+    {
+      "round": 3,
+      "variant": "p65",
+      "arm": "skill",
+      "id": "p0035",
+      "inputHash": "f983dad42518bc4aea78bf3cdc5a71ebc168afb6daa3ca9b0f2a743e19a510da",
+      "elapsedMs": 2582
+    },
+    {
+      "round": 3,
+      "variant": "p91",
+      "arm": "base",
+      "id": "p0036",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2837
+    },
+    {
+      "round": 4,
+      "variant": "p65",
+      "arm": "base",
+      "id": "p0037",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 2839
+    },
+    {
+      "round": 4,
+      "variant": "p36",
+      "arm": "base",
+      "id": "p0038",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 2788
+    },
+    {
+      "round": 4,
+      "variant": "p91",
+      "arm": "base",
+      "id": "p0039",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2329
+    },
+    {
+      "round": 4,
+      "variant": "p36",
+      "arm": "repeat",
+      "id": "p0040",
+      "inputHash": "e0ee156d08125a9ba448d666e9a0c815582c2834b6a090fc878a2ec48990077c",
+      "elapsedMs": 3404
+    },
+    {
+      "round": 4,
+      "variant": "p36",
+      "arm": "skill",
+      "id": "p0041",
+      "inputHash": "3638def38221f08906e16744f07e9ddfca8576042dc8ffb954c0b43cbba7b25f",
+      "elapsedMs": 2586
+    },
+    {
+      "round": 4,
+      "variant": "p91",
+      "arm": "skill",
+      "id": "p0042",
+      "inputHash": "716d238e3f7c26abb9ffe7eea5589ef5e6b61ee20631ab08a595b0c7b38b4aa4",
+      "elapsedMs": 2225
+    },
+    {
+      "round": 4,
+      "variant": "p65",
+      "arm": "repeat",
+      "id": "p0043",
+      "inputHash": "5080beefd19d268f1c148316185166889026b583f2d15b0deed9bb68f524de33",
+      "elapsedMs": 2745
+    },
+    {
+      "round": 4,
+      "variant": "p91",
+      "arm": "repeat",
+      "id": "p0044",
+      "inputHash": "107077f25802c53c6e1e924de2bbb28de61d5fab27e230331e5bb5e8e0b5f9a4",
+      "elapsedMs": 2515
+    },
+    {
+      "round": 4,
+      "variant": "p65",
+      "arm": "skill",
+      "id": "p0045",
+      "inputHash": "f983dad42518bc4aea78bf3cdc5a71ebc168afb6daa3ca9b0f2a743e19a510da",
+      "elapsedMs": 2809
+    }
+  ]
+}

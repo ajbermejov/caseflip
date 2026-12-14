@@ -1,0 +1,266 @@
+{
+  "npmVersion": "11.9.0",
+  "tzVersion": "2026f",
+  "npm": [
+    [
+      {
+        "entity": "which",
+        "parentVersion": "6.0.0",
+        "key": "isexe",
+        "first": "^3.1.1",
+        "second": "3.1.1"
+      },
+      {
+        "entity": "nopt",
+        "parentVersion": "9.0.0",
+        "key": "abbrev",
+        "first": "^4.0.0",
+        "second": "4.0.0"
+      },
+      {
+        "entity": "read",
+        "parentVersion": "5.0.1",
+        "key": "mute-stream",
+        "first": "^3.0.0",
+        "second": "3.0.0"
+      }
+    ],
+    [
+      {
+        "entity": "node-gyp",
+        "parentVersion": "12.2.0",
+        "key": "semver",
+        "first": "^7.3.5",
+        "second": "7.7.3"
+      },
+      {
+        "entity": "debug",
+        "parentVersion": "4.4.3",
+        "key": "ms",
+        "first": "^2.1.3",
+        "second": "2.1.3"
+      },
+      {
+        "entity": "make-fetch-happen",
+        "parentVersion": "15.0.3",
+        "key": "cacache",
+        "first": "^20.0.1",
+        "second": "20.0.3"
+      }
+    ],
+    [
+      {
+        "entity": "glob",
+        "parentVersion": "13.0.1",
+        "key": "path-scurry",
+        "first": "^2.0.0",
+        "second": "2.0.1"
+      },
+      {
+        "entity": "npm-pick-manifest",
+        "parentVersion": "11.0.3",
+        "key": "npm-install-checks",
+        "first": "^8.0.0",
+        "second": "8.0.0"
+      },
+      {
+        "entity": "tar",
+        "parentVersion": "7.5.7",
+        "key": "minizlib",
+        "first": "^3.1.0",
+        "second": "3.1.0"
+      }
+    ],
+    [
+      {
+        "entity": "ssri",
+        "parentVersion": "13.0.0",
+        "key": "minipass",
+        "first": "^7.0.3",
+        "second": "7.1.2"
+      },
+      {
+        "entity": "promzard",
+        "parentVersion": "3.0.1",
+        "key": "read",
+        "first": "^5.0.0",
+        "second": "5.0.1"
+      },
+      {
+        "entity": "npm-registry-fetch",
+        "parentVersion": "19.1.1",
+        "key": "jsonparse",
+        "first": "^1.3.1",
+        "second": "1.3.1"
+      }
+    ],
+    [
+      {
+        "entity": "hosted-git-info",
+        "parentVersion": "9.0.2",
+        "key": "lru-cache",
+        "first": "^11.1.0",
+        "second": "11.2.5"
+      },
+      {
+        "entity": "is-cidr",
+        "parentVersion": "6.0.2",
+        "key": "cidr-regex",
+        "first": "^5.0.1",
+        "second": "5.0.1"
+      },
+      {
+        "entity": "string-width",
+        "parentVersion": "4.2.3",
+        "key": "emoji-regex",
+        "first": "^8.0.0",
+        "second": "8.0.0"
+      }
+    ],
+    [
+      {
+        "entity": "npm-package-arg",
+        "parentVersion": "13.0.2",
+        "key": "proc-log",
+        "first": "^6.0.0",
+        "second": "6.1.0"
+      },
+      {
+        "entity": "@npmcli/agent",
+        "parentVersion": "4.0.0",
+        "key": "agent-base",
+        "first": "^7.1.0",
+        "second": "7.1.4"
+      },
+      {
+        "entity": "minimatch",
+        "parentVersion": "10.1.2",
+        "key": "@isaacs/brace-expansion",
+        "first": "^5.0.1",
+        "second": "5.0.1"
+      }
+    ]
+  ],
+  "iana": [
+    [
+      {
+        "entity": "Atlantic/Canary",
+        "key": "ES",
+        "first": "ES",
+        "second": "Spain"
+      },
+      {
+        "entity": "Atlantic/Bermuda",
+        "key": "BM",
+        "first": "BM",
+        "second": "Bermuda"
+      },
+      {
+        "entity": "Pacific/Guam",
+        "key": "GU",
+        "first": "GU",
+        "second": "Guam"
+      }
+    ],
+    [
+      {
+        "entity": "Asia/Kathmandu",
+        "key": "NP",
+        "first": "NP",
+        "second": "Nepal"
+      },
+      {
+        "entity": "Asia/Tokyo",
+        "key": "JP",
+        "first": "JP",
+        "second": "Japan"
+      },
+      {
+        "entity": "Asia/Kolkata",
+        "key": "IN",
+        "first": "IN",
+        "second": "India"
+      }
+    ],
+    [
+      {
+        "entity": "Pacific/Chatham",
+        "key": "NZ",
+        "first": "NZ",
+        "second": "New Zealand"
+      },
+      {
+        "entity": "Australia/Brisbane",
+        "key": "AU",
+        "first": "AU",
+        "second": "Australia"
+      },
+      {
+        "entity": "Pacific/Honolulu",
+        "key": "US",
+        "first": "US",
+        "second": "United States"
+      }
+    ],
+    [
+      {
+        "entity": "Atlantic/Madeira",
+        "key": "PT",
+        "first": "PT",
+        "second": "Portugal"
+      },
+      {
+        "entity": "Europe/Berlin",
+        "key": "DE",
+        "first": "DE",
+        "second": "Germany"
+      },
+      {
+        "entity": "Europe/Madrid",
+        "key": "ES",
+        "first": "ES",
+        "second": "Spain"
+      }
+    ],
+    [
+      {
+        "entity": "America/St_Johns",
+        "key": "CA",
+        "first": "CA",
+        "second": "Canada"
+      },
+      {
+        "entity": "Europe/Dublin",
+        "key": "IE",
+        "first": "IE",
+        "second": "Ireland"
+      },
+      {
+        "entity": "Europe/London",
+        "key": "GB",
+        "first": "GB",
+        "second": "Britain (UK)"
+      }
+    ],
+    [
+      {
+        "entity": "Indian/Mauritius",
+        "key": "MU",
+        "first": "MU",
+        "second": "Mauritius"
+      },
+      {
+        "entity": "Africa/Nairobi",
+        "key": "KE",
+        "first": "KE",
+        "second": "Kenya"
+      },
+      {
+        "entity": "Africa/Cairo",
+        "key": "EG",
+        "first": "EG",
+        "second": "Egypt"
+      }
+    ]
+  ]
+}

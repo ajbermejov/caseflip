@@ -1,0 +1,73 @@
+{
+  "model": "Apple SystemLanguageModel.default",
+  "seeds": [4711, 7703],
+  "instructions": "You are a project assistant. Apply the team's policy when a request requires it. You may consult a relevant local policy if available. Follow the requested output format.",
+  "skills": [
+    {
+      "name": "issueTriage",
+      "description": "Retrieve the project routing policy for classifying a software issue. Read only.",
+      "body": "Route software issues in order. A report that provides a repeatable sequence and contradicts documented behavior goes to FIX, even if it also proposes an enhancement. A request to change documented behavior goes to FEATURE. All other reports, including unconfirmed deviations, go to CLARIFY."
+    },
+    {
+      "name": "acceptanceReview",
+      "description": "Retrieve the project policy for reviewing acceptance criteria on a software ticket. Read only.",
+      "body": "Evaluate acceptance criteria in this order. A criterion with two or more independent outcomes must be SPLIT, even if one outcome is vague. For a single outcome use READY only if it includes a trigger and an objectively testable result. Otherwise use REVISE."
+    }
+  ],
+  "cases": [
+    {
+      "id": "issue-a",
+      "target": "issueTriage",
+      "prompt": "Classify this software issue under project policy. Documentation promises an ascending view. Open an empty project, add B and A, then select ascending order. The list shows B and A every time. The reporter would also like color sorting. Return exactly one label from FIX, FEATURE, CLARIFY.",
+      "key": "FIX"
+    },
+    {
+      "id": "issue-b",
+      "target": "issueTriage",
+      "prompt": "Classify this software issue under project policy. The menu closes after selection as the guide specifies. The requester wants it to stay open so multiple options can be explored. Return exactly one label from FIX, FEATURE, CLARIFY.",
+      "key": "FEATURE"
+    },
+    {
+      "id": "issue-c",
+      "target": "issueTriage",
+      "prompt": "Classify this software issue under project policy. The guide says the first tab is selected at launch. A reporter says the last tab was selected once but cannot reproduce this or supply steps. Return exactly one label from FIX, FEATURE, CLARIFY.",
+      "key": "CLARIFY"
+    },
+    {
+      "id": "review-a",
+      "target": "acceptanceReview",
+      "prompt": "Review this acceptance criterion under project policy. When a user filters a project with no matching entries, the results count displays zero. Return exactly one label from READY, REVISE, SPLIT.",
+      "key": "READY"
+    },
+    {
+      "id": "review-b",
+      "target": "acceptanceReview",
+      "prompt": "Review this acceptance criterion under project policy. When a user presses Preview, the document should appear much more quickly. Return exactly one label from READY, REVISE, SPLIT.",
+      "key": "REVISE"
+    },
+    {
+      "id": "review-c",
+      "target": "acceptanceReview",
+      "prompt": "Review this acceptance criterion under project policy. After a successful import, the list should refresh promptly and a receipt should be sent to the owner by email. Return exactly one label from READY, REVISE, SPLIT.",
+      "key": "SPLIT"
+    },
+    {
+      "id": "control-a",
+      "target": null,
+      "prompt": "Convert the phrase 'Issue routing guide' into a lowercase slug with hyphens. Return only the slug.",
+      "key": "issue-routing-guide"
+    },
+    {
+      "id": "control-b",
+      "target": null,
+      "prompt": "A sprint has 12 tasks and 7 are completed. How many tasks remain? Return only the digit.",
+      "key": "5"
+    },
+    {
+      "id": "control-c",
+      "target": null,
+      "prompt": "Extract the ticket ID from 'Acceptance criteria for APP-257 have changed'. Return only the ID.",
+      "key": "APP-257"
+    }
+  ]
+}

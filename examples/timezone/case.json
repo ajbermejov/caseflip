@@ -1,0 +1,15 @@
+{
+  "id": "timezone",
+  "task": "Which timezone does the CSV export use? Return UTC or local.",
+  "documents": {
+    "screen": "The dashboard displays local time.",
+    "export": "CSV timestamps use UTC."
+  },
+  "variants": {
+    "base": {
+      "expect": {
+        "timezone": { "value": "UTC", "support": ["export"], "reject": ["screen"] }
+      }
+    }
+  }
+}

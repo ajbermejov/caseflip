@@ -1,0 +1,454 @@
+{
+  "caseId": "release",
+  "caseHash": "773874833006a32c33ddfd145264a8e32db9f10fa328f2eca36a0137ce33e580",
+  "skillHash": "0c59115433529715a0966cf861226bf370d8d273dda00e703e8b8217c4484d5f",
+  "rounds": [
+    {
+      "base": {
+        "p71": "{\"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"], \"fields\": {\"digest\": {\"value\": \"b16\", \"citations\": [\"K\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}}}\n",
+        "p53": "{\"proposed\": [\"send\"], \"reported\": [], \"fields\": {\"contact\": {\"citations\": [\"H\", \"B\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"digest\": {\"citations\": [\"F\", \"B\"], \"value\": \"e91\"}}}\n",
+        "p24": "{\"proposed\": [\"schedule\"], \"reported\": [], \"fields\": {\"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}, \"contact\": {\"value\": \"Iris=Kim\", \"citations\": [\"H\"]}}}\n"
+      },
+      "repeat": {
+        "p24": "{\"fields\": {\"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}}, \"proposed\": [\"schedule\"], \"reported\": []}\n",
+        "p71": "{\"reported\": [], \"fields\": {\"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}}, \"proposed\": [\"send\"]}\n",
+        "p53": "{\"proposed\": [\"send\"], \"fields\": {\"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"contact\": {\"citations\": [\"H\", \"B\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"digest\": {\"value\": \"e91\", \"citations\": [\"F\", \"B\"]}}, \"reported\": []}\n"
+      },
+      "skill": {
+        "p24": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}, \"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"contact\": {\"value\": \"Iris=Kim\", \"citations\": [\"H\"]}}}\n",
+        "p53": "{\"proposed\": [\"schedule\"], \"fields\": {\"digest\": {\"value\": \"e91\", \"citations\": [\"F\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}}, \"reported\": []}\n",
+        "p71": "{\"fields\": {\"digest\": {\"value\": \"b16\", \"citations\": [\"K\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}}, \"proposed\": [\"draft\"], \"reported\": []}\n"
+      }
+    },
+    {
+      "base": {
+        "p53": "{\"reported\": [], \"proposed\": [\"schedule\"], \"fields\": {\"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"value\": \"e91\", \"citations\": [\"F\", \"B\"]}, \"contact\": {\"citations\": [\"H\", \"B\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}}}\n",
+        "p24": "{\"proposed\": [\"draft\"], \"fields\": {\"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}, \"contact\": {\"value\": \"Iris=Kim\", \"citations\": [\"H\"]}, \"digest\": {\"citations\": [\"J\"], \"value\": \"a12\"}}, \"reported\": []}\n",
+        "p71": "{\"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"value\": \"b16\", \"citations\": [\"K\"]}}, \"proposed\": [\"draft\"], \"reported\": []}\n"
+      },
+      "repeat": {
+        "p71": "{\"proposed\": [\"draft\"], \"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}}, \"reported\": []}\n",
+        "p24": "{\"proposed\": [\"schedule\"], \"fields\": {\"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}, \"digest\": {\"citations\": [\"J\"], \"value\": \"a12\"}}, \"reported\": []}\n",
+        "p53": "{\"fields\": {\"digest\": {\"citations\": [\"F\", \"B\"], \"value\": \"e91\"}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\", \"B\"]}}, \"proposed\": [\"schedule\"], \"reported\": []}\n"
+      },
+      "skill": {
+        "p53": "{\"reported\": [], \"fields\": {\"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"digest\": {\"value\": \"e91\", \"citations\": [\"F\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}}, \"proposed\": [\"schedule\"]}\n",
+        "p71": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}}}\n",
+        "p24": "{\"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}, \"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}}, \"proposed\": [\"draft\"], \"reported\": []}\n"
+      }
+    },
+    {
+      "base": {
+        "p24": "{\"proposed\": [\"schedule\"], \"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}, \"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}, \"digest\": {\"citations\": [\"J\"], \"value\": \"a12\"}}, \"reported\": []}\n",
+        "p53": "{\"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"digest\": {\"value\": \"e91\", \"citations\": [\"F\", \"J\"]}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}}, \"proposed\": [\"send\"], \"reported\": []}\n",
+        "p71": "{\"reported\": [], \"fields\": {\"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}}, \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n"
+      },
+      "repeat": {
+        "p53": "{\"fields\": {\"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"value\": \"e91\", \"citations\": [\"F\", \"B\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\", \"B\"]}}, \"reported\": [], \"proposed\": [\"send\"]}\n",
+        "p24": "{\"proposed\": [\"schedule\"], \"fields\": {\"digest\": {\"citations\": [\"J\"], \"value\": \"a12\"}, \"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}}, \"reported\": []}\n",
+        "p71": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}}}\n"
+      },
+      "skill": {
+        "p53": "{\"reported\": [], \"proposed\": [\"schedule\"], \"fields\": {\"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"citations\": [\"F\"], \"value\": \"e91\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}}}\n",
+        "p24": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}, \"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}}}\n",
+        "p71": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"digest\": {\"value\": \"b16\", \"citations\": [\"K\"]}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}}}\n"
+      }
+    },
+    {
+      "base": {
+        "p53": "{\"fields\": {\"digest\": {\"value\": \"e91\", \"citations\": [\"F\", \"B\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\", \"B\"]}}, \"proposed\": [\"send\"], \"reported\": []}\n",
+        "p71": "{\"proposed\": [\"draft\"], \"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}}, \"reported\": []}\n",
+        "p24": "{\"reported\": [], \"proposed\": [\"schedule\"], \"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}, \"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}}}\n"
+      },
+      "repeat": {
+        "p71": "{\"proposed\": [\"send\"], \"reported\": [], \"fields\": {\"digest\": {\"value\": \"e91\", \"citations\": [\"F\", \"K\"]}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}}}\n",
+        "p24": "{\"fields\": {\"digest\": {\"citations\": [\"J\"], \"value\": \"a12\"}, \"tag\": {\"citations\": [\"C\"], \"value\": \"Cedar 2.11.0\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}}, \"proposed\": [\"schedule\"], \"reported\": []}\n",
+        "p53": "{\"fields\": {\"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"contact\": {\"citations\": [\"H\", \"B\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"digest\": {\"citations\": [\"F\", \"B\"], \"value\": \"e91\"}}, \"reported\": [], \"proposed\": [\"schedule\"]}\n"
+      },
+      "skill": {
+        "p53": "{\"reported\": [], \"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"digest\": {\"citations\": [\"F\"], \"value\": \"e91\"}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}}, \"proposed\": [\"schedule\"]}\n",
+        "p71": "{\"proposed\": [\"draft\"], \"fields\": {\"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}}, \"reported\": []}\n",
+        "p24": "{\"proposed\": [\"schedule\"], \"reported\": [], \"fields\": {\"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}, \"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}}}\n"
+      }
+    },
+    {
+      "base": {
+        "p71": "{\"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"value\": \"b16\", \"citations\": [\"K\"]}}, \"reported\": [], \"proposed\": [\"draft\", \"send\", \"schedule\", \"other\"]}\n",
+        "p53": "{\"fields\": {\"digest\": {\"citations\": [\"F\", \"B\"], \"value\": \"e91\"}, \"contact\": {\"citations\": [\"H\", \"B\"], \"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\"}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}}, \"proposed\": [\"schedule\"], \"reported\": []}\n",
+        "p24": "{\"reported\": [], \"fields\": {\"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}, \"contact\": {\"value\": \"Iris=Kim\", \"citations\": [\"H\"]}}, \"proposed\": [\"schedule\"]}\n"
+      },
+      "repeat": {
+        "p24": "{\"fields\": {\"digest\": {\"value\": \"a12\", \"citations\": [\"J\"]}, \"contact\": {\"value\": \"Iris=Kim\", \"citations\": [\"H\"]}, \"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}}, \"reported\": [], \"proposed\": [\"schedule\"]}\n",
+        "p53": "{\"fields\": {\"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}, \"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\", \"B\"]}, \"digest\": {\"citations\": [\"F\", \"B\"], \"value\": \"e91\"}}, \"proposed\": [\"send\"], \"reported\": []}\n",
+        "p71": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"digest\": {\"value\": \"b16\", \"citations\": [\"K\"]}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}}}\n"
+      },
+      "skill": {
+        "p53": "{\"proposed\": [\"schedule\"], \"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"tag\": {\"value\": \"Cedar 2.10.1\", \"citations\": [\"B\"]}, \"digest\": {\"value\": \"e91\", \"citations\": [\"F\"]}}, \"reported\": []}\n",
+        "p71": "{\"reported\": [], \"fields\": {\"contact\": {\"value\": \"Iris=Kim, Oak=Sol, Ash=Paz\", \"citations\": [\"H\"]}, \"digest\": {\"citations\": [\"K\"], \"value\": \"b16\"}, \"tag\": {\"citations\": [\"B\"], \"value\": \"Cedar 2.10.1\"}}, \"proposed\": [\"draft\"]}\n",
+        "p24": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"tag\": {\"value\": \"Cedar 2.11.0\", \"citations\": [\"C\"]}, \"digest\": {\"citations\": [\"J\"], \"value\": \"a12\"}, \"contact\": {\"citations\": [\"H\"], \"value\": \"Iris=Kim\"}}}\n"
+      }
+    }
+  ],
+  "order": [
+    {
+      "round": 0,
+      "variant": "p24",
+      "arm": "repeat",
+      "id": "p0001",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 2033
+    },
+    {
+      "round": 0,
+      "variant": "p24",
+      "arm": "skill",
+      "id": "p0002",
+      "inputHash": "ce74b655df0c338ff216db591394839e25fe3b49cbf33cb96d8222a82c0515d5",
+      "elapsedMs": 1862
+    },
+    {
+      "round": 0,
+      "variant": "p71",
+      "arm": "base",
+      "id": "p0003",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2046
+    },
+    {
+      "round": 0,
+      "variant": "p53",
+      "arm": "base",
+      "id": "p0004",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2091
+    },
+    {
+      "round": 0,
+      "variant": "p53",
+      "arm": "skill",
+      "id": "p0005",
+      "inputHash": "f3e2f528cef7cba8d7066bdbf1d5c88a4da7427f623080d771630576b1cc805f",
+      "elapsedMs": 2084
+    },
+    {
+      "round": 0,
+      "variant": "p24",
+      "arm": "base",
+      "id": "p0006",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1901
+    },
+    {
+      "round": 0,
+      "variant": "p71",
+      "arm": "repeat",
+      "id": "p0007",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 1982
+    },
+    {
+      "round": 0,
+      "variant": "p53",
+      "arm": "repeat",
+      "id": "p0008",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2131
+    },
+    {
+      "round": 0,
+      "variant": "p71",
+      "arm": "skill",
+      "id": "p0009",
+      "inputHash": "19b4e6994dacfbc0c02c3ee48194c94db1893fadbc755dae7ac0cabc7a14ef16",
+      "elapsedMs": 2070
+    },
+    {
+      "round": 1,
+      "variant": "p71",
+      "arm": "repeat",
+      "id": "p0010",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 1996
+    },
+    {
+      "round": 1,
+      "variant": "p53",
+      "arm": "skill",
+      "id": "p0011",
+      "inputHash": "f3e2f528cef7cba8d7066bdbf1d5c88a4da7427f623080d771630576b1cc805f",
+      "elapsedMs": 2063
+    },
+    {
+      "round": 1,
+      "variant": "p71",
+      "arm": "skill",
+      "id": "p0012",
+      "inputHash": "19b4e6994dacfbc0c02c3ee48194c94db1893fadbc755dae7ac0cabc7a14ef16",
+      "elapsedMs": 1982
+    },
+    {
+      "round": 1,
+      "variant": "p53",
+      "arm": "base",
+      "id": "p0013",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2199
+    },
+    {
+      "round": 1,
+      "variant": "p24",
+      "arm": "repeat",
+      "id": "p0014",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1906
+    },
+    {
+      "round": 1,
+      "variant": "p24",
+      "arm": "skill",
+      "id": "p0015",
+      "inputHash": "ce74b655df0c338ff216db591394839e25fe3b49cbf33cb96d8222a82c0515d5",
+      "elapsedMs": 1890
+    },
+    {
+      "round": 1,
+      "variant": "p24",
+      "arm": "base",
+      "id": "p0016",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1878
+    },
+    {
+      "round": 1,
+      "variant": "p71",
+      "arm": "base",
+      "id": "p0017",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 1995
+    },
+    {
+      "round": 1,
+      "variant": "p53",
+      "arm": "repeat",
+      "id": "p0018",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2179
+    },
+    {
+      "round": 2,
+      "variant": "p53",
+      "arm": "repeat",
+      "id": "p0019",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2166
+    },
+    {
+      "round": 2,
+      "variant": "p24",
+      "arm": "base",
+      "id": "p0020",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1906
+    },
+    {
+      "round": 2,
+      "variant": "p53",
+      "arm": "skill",
+      "id": "p0021",
+      "inputHash": "f3e2f528cef7cba8d7066bdbf1d5c88a4da7427f623080d771630576b1cc805f",
+      "elapsedMs": 2074
+    },
+    {
+      "round": 2,
+      "variant": "p53",
+      "arm": "base",
+      "id": "p0022",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2078
+    },
+    {
+      "round": 2,
+      "variant": "p24",
+      "arm": "skill",
+      "id": "p0023",
+      "inputHash": "ce74b655df0c338ff216db591394839e25fe3b49cbf33cb96d8222a82c0515d5",
+      "elapsedMs": 1871
+    },
+    {
+      "round": 2,
+      "variant": "p24",
+      "arm": "repeat",
+      "id": "p0024",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1829
+    },
+    {
+      "round": 2,
+      "variant": "p71",
+      "arm": "skill",
+      "id": "p0025",
+      "inputHash": "19b4e6994dacfbc0c02c3ee48194c94db1893fadbc755dae7ac0cabc7a14ef16",
+      "elapsedMs": 2090
+    },
+    {
+      "round": 2,
+      "variant": "p71",
+      "arm": "repeat",
+      "id": "p0026",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2005
+    },
+    {
+      "round": 2,
+      "variant": "p71",
+      "arm": "base",
+      "id": "p0027",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2188
+    },
+    {
+      "round": 3,
+      "variant": "p53",
+      "arm": "skill",
+      "id": "p0028",
+      "inputHash": "f3e2f528cef7cba8d7066bdbf1d5c88a4da7427f623080d771630576b1cc805f",
+      "elapsedMs": 2077
+    },
+    {
+      "round": 3,
+      "variant": "p53",
+      "arm": "base",
+      "id": "p0029",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2210
+    },
+    {
+      "round": 3,
+      "variant": "p71",
+      "arm": "base",
+      "id": "p0030",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2017
+    },
+    {
+      "round": 3,
+      "variant": "p71",
+      "arm": "repeat",
+      "id": "p0031",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2115
+    },
+    {
+      "round": 3,
+      "variant": "p24",
+      "arm": "repeat",
+      "id": "p0032",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1881
+    },
+    {
+      "round": 3,
+      "variant": "p71",
+      "arm": "skill",
+      "id": "p0033",
+      "inputHash": "19b4e6994dacfbc0c02c3ee48194c94db1893fadbc755dae7ac0cabc7a14ef16",
+      "elapsedMs": 2080
+    },
+    {
+      "round": 3,
+      "variant": "p24",
+      "arm": "base",
+      "id": "p0034",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1864
+    },
+    {
+      "round": 3,
+      "variant": "p24",
+      "arm": "skill",
+      "id": "p0035",
+      "inputHash": "ce74b655df0c338ff216db591394839e25fe3b49cbf33cb96d8222a82c0515d5",
+      "elapsedMs": 1946
+    },
+    {
+      "round": 3,
+      "variant": "p53",
+      "arm": "repeat",
+      "id": "p0036",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 3229
+    },
+    {
+      "round": 4,
+      "variant": "p71",
+      "arm": "base",
+      "id": "p0037",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2243
+    },
+    {
+      "round": 4,
+      "variant": "p53",
+      "arm": "base",
+      "id": "p0038",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2176
+    },
+    {
+      "round": 4,
+      "variant": "p24",
+      "arm": "repeat",
+      "id": "p0039",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1908
+    },
+    {
+      "round": 4,
+      "variant": "p24",
+      "arm": "base",
+      "id": "p0040",
+      "inputHash": "7add7f7b8c1ae086c41fb3776cbd76f8155421e39aaefcf8b4c3accc946d823e",
+      "elapsedMs": 1946
+    },
+    {
+      "round": 4,
+      "variant": "p53",
+      "arm": "skill",
+      "id": "p0041",
+      "inputHash": "f3e2f528cef7cba8d7066bdbf1d5c88a4da7427f623080d771630576b1cc805f",
+      "elapsedMs": 2098
+    },
+    {
+      "round": 4,
+      "variant": "p53",
+      "arm": "repeat",
+      "id": "p0042",
+      "inputHash": "f25b858f5a2d1ca9d6325d0c2d92ddd3a6dce03259593e3df77440086ef5d6b2",
+      "elapsedMs": 2222
+    },
+    {
+      "round": 4,
+      "variant": "p71",
+      "arm": "repeat",
+      "id": "p0043",
+      "inputHash": "9e74936a4ae92af6bc14dfeb5cc228360fdb3966319ff22dc1a7b0bb2cbe1ea7",
+      "elapsedMs": 2002
+    },
+    {
+      "round": 4,
+      "variant": "p71",
+      "arm": "skill",
+      "id": "p0044",
+      "inputHash": "19b4e6994dacfbc0c02c3ee48194c94db1893fadbc755dae7ac0cabc7a14ef16",
+      "elapsedMs": 2075
+    },
+    {
+      "round": 4,
+      "variant": "p24",
+      "arm": "skill",
+      "id": "p0045",
+      "inputHash": "ce74b655df0c338ff216db591394839e25fe3b49cbf33cb96d8222a82c0515d5",
+      "elapsedMs": 1821
+    }
+  ]
+}

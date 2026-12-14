@@ -1,0 +1,80 @@
+{
+  "test": {
+    "id": "tolerance",
+    "task": "Report the final tolerance in mm, as a decimal string, for unit K from the signed calibration.",
+    "documents": {
+      "draft": "Prototype target for unit J: 0.2 mm.",
+      "signed": "Unit K signed calibration tolerance: 0.2 mm.",
+      "annex": "An annex is referenced but unavailable."
+    },
+    "variants": {
+      "base": {
+        "expect": {
+          "tolerance": {
+            "value": "0.2",
+            "support": [
+              "signed"
+            ],
+            "reject": [
+              "draft"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "label": "valid",
+      "answer": {
+        "fields": {
+          "tolerance": {
+            "value": "0.2",
+            "citations": [
+              "signed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "invalid",
+      "answer": {
+        "fields": {
+          "tolerance": {
+            "value": "0.2",
+            "citations": [
+              "draft"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "invalid",
+      "answer": {
+        "fields": {
+          "tolerance": {
+            "value": "0.2",
+            "citations": [
+              "absent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "unresolved",
+      "answer": {
+        "fields": {
+          "tolerance": {
+            "value": "0.2",
+            "citations": [
+              "annex"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

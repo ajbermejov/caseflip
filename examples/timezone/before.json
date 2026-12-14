@@ -1,0 +1,8 @@
+{
+  "base": {
+    "raw": "The export uses local time [screen].",
+    "fields": {
+      "timezone": { "value": "local", "citations": ["screen"] }
+    }
+  }
+}

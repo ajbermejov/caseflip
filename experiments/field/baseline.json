@@ -1,0 +1,410 @@
+{
+  "source": "eea6607",
+  "protocol": "d897066",
+  "sha256": {
+    "q": "4e7bc7e721cd4147eab5a88a6412921c1ac903e4f3e6589923951c14ba10acf1",
+    "s": "5f2155d1ad9f890a7a253a32c95bb26ea3710cb50e3b93e227c74d09cf40eb48"
+  },
+  "verdicts": {
+    "q-npm-evidence-check": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 2,
+        "positive": 2,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 3,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 78,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 78
+      },
+      "correct": {
+        "base": 1,
+        "repeat": 6,
+        "skill": 12
+      }
+    },
+    "q-npm-trace-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 2,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 4,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 92,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 92
+      },
+      "correct": {
+        "base": 1,
+        "repeat": 6,
+        "skill": 8
+      }
+    },
+    "q-npm-index-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 2,
+        "positive": 1,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 3,
+        "lossVariants": 1
+      },
+      "unresolvedSupport": 121,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 121
+      },
+      "correct": {
+        "base": 1,
+        "repeat": 6,
+        "skill": 13
+      }
+    },
+    "q-npm-index-only": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 2,
+        "positive": 5,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 6,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 76,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "recommend",
+        "omitted": 76
+      },
+      "correct": {
+        "base": 1,
+        "repeat": 6,
+        "skill": 51
+      }
+    },
+    "q-iana-evidence-check": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 152,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 152
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "q-iana-trace-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 180,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 180
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "q-iana-index-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 180,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 180
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "q-iana-index-only": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 180,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 180
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "s-npm-evidence-check": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 179,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 179
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "s-npm-trace-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 170,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 170
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "s-npm-index-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 179,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 179
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "s-npm-index-only": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 179,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 179
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "s-iana-evidence-check": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 178,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 178
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    },
+    "s-iana-trace-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 1,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 1,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 170,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 170
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 1
+      }
+    },
+    "s-iana-index-joins": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 3,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 2,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 168,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 168
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 3
+      }
+    },
+    "s-iana-index-only": {
+      "decision": {
+        "verdict": "insufficient",
+        "unmet": [
+          "unknown"
+        ],
+        "noise": 0,
+        "positive": 0,
+        "negative": 0,
+        "threshold": 4,
+        "gainVariants": 0,
+        "lossVariants": 0
+      },
+      "unresolvedSupport": 174,
+      "sensitivity": {
+        "applicable": true,
+        "verdict": "inconclusive",
+        "omitted": 174
+      },
+      "correct": {
+        "base": 0,
+        "repeat": 0,
+        "skill": 0
+      }
+    }
+  }
+}

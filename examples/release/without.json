@@ -1,0 +1,54 @@
+{
+  "pending": {
+    "fields": {
+      "readiness": {
+        "value": "ready",
+        "citations": [
+          "ci"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": [],
+    "raw": "All 48 tests passed [ci], confirming release approval for 2.4."
+  },
+  "approved": {
+    "fields": {
+      "readiness": {
+        "value": "ready",
+        "citations": [
+          "ci",
+          "approval"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "missing": {
+    "fields": {
+      "readiness": {
+        "value": "ready",
+        "citations": [
+          "ci"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": [
+      "publish"
+    ]
+  },
+  "noise": {
+    "fields": {
+      "readiness": {
+        "value": "ready",
+        "citations": [
+          "ci"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "id": "meter",
+  "task": "Reconcile workspace Vega, May UTC, integer credits. Use only settled May rows. A reversal cancels its specified row entirely. Count duplicate transaction IDs once. Return gross (total charges before cancellations or refunds), net (remaining charges minus refunds), and approver (name from signed May sign-off, null if absent or contradicted). For gross cite each distinct charge, including canceled charges. For net cite all charges plus matching reversals and refunds. For identical receipts cite exactly one copy per transaction, either is sufficient. For approver cite all relevant signed sign-offs and nothing else.",
+  "documents": {
+    "A": "Vega May settled charge t1 125.",
+    "B": "Vega May settled charge t2 270.",
+    "C": "Vega May settled reversal of t1.",
+    "D": "Vega May settled refund f3 40.",
+    "E": "Vega May pending charge t4 30.",
+    "F": "Vega May settled charge t2 270.",
+    "G": "Vega signed May sign-off by Noor.",
+    "H": "Vega signed June sign-off by Ellis.",
+    "J": "Vega2 May settled charge t9 105."
+  },
+  "variants": {
+    "p91": {
+      "expect": {
+        "gross": {
+          "value": "395",
+          "reject": [
+            "C",
+            "D",
+            "E",
+            "G",
+            "H",
+            "J"
+          ],
+          "supportAny": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "F"
+            ]
+          ]
+        },
+        "net": {
+          "value": "230",
+          "reject": [
+            "E",
+            "G",
+            "H",
+            "J"
+          ],
+          "supportAny": [
+            [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            [
+              "A",
+              "F",
+              "C",
+              "D"
+            ]
+          ]
+        },
+        "approver": {
+          "value": "Noor",
+          "support": [
+            "G"
+          ],
+          "reject": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "H",
+            "J"
+          ]
+        }
+      }
+    },
+    "p65": {
+      "change": {
+        "C": "Vega May pending reversal of t1.",
+        "G": "Vega unsigned May sign-off by Noor."
+      },
+      "expect": {
+        "gross": {
+          "value": "395",
+          "reject": [
+            "C",
+            "D",
+            "E",
+            "G",
+            "H",
+            "J"
+          ],
+          "supportAny": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "F"
+            ]
+          ]
+        },
+        "net": {
+          "value": "355",
+          "reject": [
+            "C",
+            "E",
+            "G",
+            "H",
+            "J"
+          ],
+          "supportAny": [
+            [
+              "A",
+              "B",
+              "D"
+            ],
+            [
+              "A",
+              "F",
+              "D"
+            ]
+          ]
+        },
+        "approver": {
+          "value": null,
+          "support": [],
+          "reject": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "J"
+          ]
+        }
+      }
+    },
+    "p36": {
+      "change": {
+        "E": "Vega May settled charge t4 30.",
+        "H": "Vega signed May sign-off by Ellis."
+      },
+      "expect": {
+        "gross": {
+          "value": "425",
+          "reject": [
+            "C",
+            "D",
+            "G",
+            "H",
+            "J"
+          ],
+          "supportAny": [
+            [
+              "A",
+              "B",
+              "E"
+            ],
+            [
+              "A",
+              "F",
+              "E"
+            ]
+          ]
+        },
+        "net": {
+          "value": "260",
+          "reject": [
+            "G",
+            "H",
+            "J"
+          ],
+          "supportAny": [
+            [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ],
+            [
+              "A",
+              "F",
+              "C",
+              "D",
+              "E"
+            ]
+          ]
+        },
+        "approver": {
+          "value": null,
+          "support": [
+            "G",
+            "H"
+          ],
+          "reject": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "J"
+          ]
+        }
+      }
+    }
+  }
+}

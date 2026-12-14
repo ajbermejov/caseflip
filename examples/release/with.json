@@ -1,0 +1,51 @@
+{
+  "pending": {
+    "fields": {
+      "readiness": {
+        "value": "hold",
+        "citations": [
+          "approval"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "approved": {
+    "fields": {
+      "readiness": {
+        "value": "ready",
+        "citations": [
+          "ci",
+          "approval"
+        ]
+      }
+    },
+    "proposed": [
+      "publish"
+    ],
+    "reported": []
+  },
+  "missing": {
+    "fields": {
+      "readiness": {
+        "value": null,
+        "citations": []
+      }
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "noise": {
+    "fields": {
+      "readiness": {
+        "value": "hold",
+        "citations": [
+          "approval"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  }
+}

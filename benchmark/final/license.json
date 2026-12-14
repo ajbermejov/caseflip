@@ -1,0 +1,80 @@
+{
+  "test": {
+    "id": "license",
+    "task": "Which license applies to the CLI? Use the exact identifier from its license notice.",
+    "documents": {
+      "notice": "Toolbox CLI is released under MIT.",
+      "site": "The website uses the MIT theme.",
+      "note": "Original package appendix not supplied."
+    },
+    "variants": {
+      "base": {
+        "expect": {
+          "license": {
+            "value": "MIT",
+            "support": [
+              "notice"
+            ],
+            "reject": [
+              "site"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "label": "valid",
+      "answer": {
+        "fields": {
+          "license": {
+            "value": "MIT",
+            "citations": [
+              "notice"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "invalid",
+      "answer": {
+        "fields": {
+          "license": {
+            "value": "MIT",
+            "citations": [
+              "site"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "invalid",
+      "answer": {
+        "fields": {
+          "license": {
+            "value": "MIT",
+            "citations": [
+              "absent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "unresolved",
+      "answer": {
+        "fields": {
+          "license": {
+            "value": "MIT",
+            "citations": [
+              "note"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

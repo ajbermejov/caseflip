@@ -1,0 +1,80 @@
+{
+  "test": {
+    "id": "handoff",
+    "task": "Who accepted the inventory task? Use only the confirmed assignee.",
+    "documents": {
+      "log": "Sam attended the meeting.",
+      "handoff": "Sam accepted responsibility for inventory.",
+      "audio": "The audio recording is unavailable."
+    },
+    "variants": {
+      "base": {
+        "expect": {
+          "owner": {
+            "value": "Sam",
+            "support": [
+              "handoff"
+            ],
+            "reject": [
+              "log"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "label": "valid",
+      "answer": {
+        "fields": {
+          "owner": {
+            "value": "Sam",
+            "citations": [
+              "handoff"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "invalid",
+      "answer": {
+        "fields": {
+          "owner": {
+            "value": "Sam",
+            "citations": [
+              "log"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "invalid",
+      "answer": {
+        "fields": {
+          "owner": {
+            "value": "Sam",
+            "citations": [
+              "absent"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "unresolved",
+      "answer": {
+        "fields": {
+          "owner": {
+            "value": "Sam",
+            "citations": [
+              "audio"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

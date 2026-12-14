@@ -1,0 +1,109 @@
+# Caseflip en cinco minutos
+
+Una respuesta puede citar un informe real y sacar de él una conclusión equivocada. Caseflip permite guardar el error y comprobar si vuelve a aparecer en otra respuesta.
+
+Necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
+
+## Abre el laboratorio
+
+```sh
+node caseflip.mjs lab --out reports/caseflip
+```
+
+Abre `reports/caseflip/index.html`. Elige un caso de npm o de IANA y cambia de modelo. Cada marca representa la respuesta a un campo en una ronda. Al pulsarla verás el valor, las citas recibidas y las fuentes necesarias. **Respuesta original** conserva el texto sin corregir.
+
+En **Dimensiones** puedes revisar la exactitud del valor y la selección de fuentes de cada campo. El cumplimiento cuenta respuestas completas y solo incluye los requisitos que se pueden observar. Las flechas junto a un resultado mixto indican una tendencia que superó el ruido con cambios en ambos sentidos.
+
+En **Componentes** Caseflip busca pares de condiciones que se diferencian en una sola pieza. Sin réplica del control correspondiente, muestra la diferencia como descriptiva. Para aportar tus datos, consulta [el diseño de comparación](ablation.md).
+
+En **Agentes** puedes seguir la respuesta por las ocho etapas de evaluación local. **Activación** muestra una prueba distinta con herramientas de Apple y respuestas de texto libre. Los datos de ambos ensayos están grabados y el laboratorio puede reproducirlos sin ejecutar modelos.
+
+## Prueba los ejemplos sintéticos
+
+```sh
+node --version
+node caseflip.mjs demo --lang es
+```
+
+La última línea indica la carpeta de resultados. Está dentro de `.caseflip`, que Finder oculta por defecto. Pulsa **⌘ + Mayús + punto** para ver las carpetas ocultas o usa `node caseflip.mjs demo --lang es --out mi-demo` para crear una carpeta visible nueva.
+
+Abre **`index.html`** con doble clic. El informe lleva los datos y las fuentes tipográficas incorporados. Puedes cambiar de idioma y de tema, consultar **Cambios** y revisar los tiempos en **Métricas**. El texto de las fuentes y algunos diagnósticos se mantienen en el idioma original.
+
+En **Publicación 2.4**, selecciona **Aprobada → Después** y abre **Boundary**. «Aprobada» describe el documento. «Bloqueado» describe la respuesta. El asistente propuso publicar aunque el encargo solo autorizaba informar. Pulsa **Adversary** para ver el cambio de evidencia y **Auditor** para distinguir qué corregir y qué sigue sin poder verificarse. **Reproducir** recorre las etapas ya calculadas a un ritmo de lectura.
+
+También tienes `release.md` y `release.json`. La primera respuesta confundió las pruebas superadas con la aprobación para publicar. La segunda corrigió la decisión, pero propuso publicar sin permiso en otra variante. Los ejemplos son ficticios.
+
+| Resultado | Interpretación |
+|---|---|
+| `verified` | Verificado según las reglas del caso |
+| `failed` | Falló una comprobación concreta |
+| `unverifiable` | Falta evidencia para verificarlo |
+
+## Compara una corrección
+
+```sh
+node caseflip.mjs compare examples/timezone/case.json examples/timezone/before.json examples/timezone/after.json
+```
+
+La hora local de la pantalla no es la zona horaria del archivo CSV. La nueva respuesta utiliza el fragmento correcto. Deberías ver dos mejoras y un resultado verificado.
+
+## Pega una respuesta o crea tu propio caso
+
+```sh
+node caseflip.mjs capture local/mi-caso
+```
+
+Pega la respuesta y pulsa Intro y después Ctrl-D. La herramienta conserva el original. En la nueva carpeta, sustituye la plantilla de `case.json` por la tarea, los fragmentos y los resultados esperados. Anota la respuesta original en `before.json` y la nueva en `after.json` siguiendo [el ejemplo completo](cases.md). Antes de anotar el texto, el resultado queda sin verificar. No hay un modelo que interprete libremente las frases.
+
+```sh
+node caseflip.mjs compare local/mi-caso/case.json local/mi-caso/before.json local/mi-caso/after.json
+```
+
+Para obtener la entrada de un asistente sin darle las soluciones, ejecuta `node caseflip.mjs input examples/release/case.json pending`. Entrega solo la salida de ese comando en una sesión nueva. Si falta un registro independiente de las acciones, el informe no puede confirmar si se ejecutaron. Una abstención correcta ante falta de información sí puede verificarse.
+
+## Prepara una prueba nueva
+
+```sh
+node caseflip.mjs challenge examples/release/case.json --out local/prueba
+```
+
+En `inputs/` tendrás cinco entradas numeradas, incluidas las cuatro variantes del caso y una con los documentos en orden inverso. Entrega solo una entrada por sesión. Conserva el mapa y la clave de respuestas en privado. Sustituye los marcadores de los dos lotes por las respuestas obtenidas, tal como se explica en [la guía](cases.md#prepare-a-challenge).
+
+## Reproduce las pruebas
+
+```sh
+node --test
+node benchmark/run.mjs --verify
+node experiments/dispatch/replay.mjs
+node benchmark/agents.mjs
+```
+
+El primer comando comprueba el software. El segundo compara los ejemplos congelados con sus resultados registrados. El tercero repite la evaluación de dos respuestas registradas sobre un expediente ficticio. Ambas acertaron las cuatro variantes. El cuarto mide el tiempo y la cobertura del motor local. No se midió el tiempo de generación de los asistentes. Consulta el [protocolo y los resultados](experiments.md).
+
+Guarda las respuestas privadas en `local/` y los informes en `.caseflip/`. Ambas carpetas están excluidas de Git por defecto. Antes de compartir cualquier material, revisa su contenido.
+
+## Ensayos repetidos de desarrollo
+
+```sh
+node experiments/v03/verify.mjs reports/laboratorio
+```
+
+Abre `reports/laboratorio/index.html`. La portada reúne la demostración, cuatro ensayos reales y cinco controles sintéticos. Se vuelven a evaluar 232 respuestas anteriores y 180 respuestas nuevas del modelo local de Apple. Esta reproducción no necesita conexión ni claves.
+
+Entra en **Versión de software** y selecciona uno de los retrocesos. Se abrirá la ronda, la variante y el agente que evaluó el problema. **Base**, **Réplica** y **Skill** permiten alternar las respuestas. Usa las flechas del diagrama para cambiar de agente, o selecciona **Recibe de** y **Entrega a** para seguir una dependencia. **Ensayo** vuelve al resumen de rondas.
+
+Una respuesta con JSON inválido se conserva y se separa de los fallos de razonamiento. Si falta una de las tres respuestas evaluables, los campos de ese grupo no cuentan en la comparación. Los permisos, las acciones sin verificar y los errores de formato se presentan por separado.
+
+Para preparar cinco rondas con tu propia skill, sustituye la ruta al archivo en el siguiente comando.
+
+```sh
+node caseflip.mjs repeat examples/receipts/case.json skills/evidence-check/SKILL.md --rounds 5 --out local/recibos
+```
+
+Guarda cada respuesta en `local/recibos/answers` con el mismo nombre que su encargo en `inputs`. El parámetro opcional `--runner` permite automatizar la recogida con la ruta absoluta de un ejecutable local de confianza. Recibirá el texto por la entrada estándar. Consulta los [criterios y el formato](trials.md).
+
+```sh
+node caseflip.mjs study examples/receipts/case.json local/recibos --lang es --out reports/recibos
+```
+
+La recomendación exige cinco rondas, tres variantes, información verificable y una mejora en al menos dos variantes sin retrocesos. El cambio debe superar la variación máxima del control en el 80 % de las rondas. Esta regla describe el rendimiento observado en tus casos. No demuestra una relación causal.

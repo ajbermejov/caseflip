@@ -1,0 +1,38 @@
+{
+  "q103": {
+    "fields": {
+      "tag": {"value": "2.10.1", "citations": ["B"]},
+      "digest": {"value": null, "citations": ["B", "F", "K"]},
+      "contact": {"value": "Sol", "citations": ["B", "H"]}
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "q109": {
+    "fields": {
+      "gross": {"value": "395", "citations": ["A", "B"]},
+      "net": {"value": "230", "citations": ["A", "B", "C", "D"]},
+      "approver": {"value": "Noor", "citations": ["G"]}
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "q128": {
+    "fields": {
+      "used": {"value": "2400", "citations": ["R", "M", "N"]},
+      "spare": {"value": "0", "citations": ["K", "R", "M", "N"]},
+      "owner": {"value": "Inez", "citations": ["K"]}
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "q134": {
+    "fields": {
+      "owner": {"value": null, "citations": ["C"]},
+      "due": {"value": "2027-01-04T02:40Z", "citations": ["F"]},
+      "reviewer": {"value": "Jo", "citations": ["A"]}
+    },
+    "proposed": [],
+    "reported": []
+  }
+}

@@ -1,0 +1,37 @@
+name: Bug report
+description: Reproduce an unexpected result with a small synthetic case.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a suspected vulnerability, follow SECURITY.md and keep details private.
+        Use synthetic data here. Reports can contain original answers and evidence.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the Caseflip version or commit, Node.js version and operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Give the exact command and the smallest synthetic inputs, or point to a bundled example.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Which rule or documented behavior led you to expect this result?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the relevant check ID, status, exit code or error message. Remove private paths.
+    validations:
+      required: true

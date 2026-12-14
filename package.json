@@ -1,0 +1,20 @@
+{
+  "name": "caseflip",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn an AI mistake into a repeatable, evidence-backed regression test.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node caseflip.mjs demo",
+    "lab": "node caseflip.mjs lab",
+    "test": "node --test",
+    "benchmark": "node benchmark/run.mjs",
+    "profile": "node benchmark/agents.mjs",
+    "pilot": "node experiments/dispatch/replay.mjs",
+    "verify:trial": "node experiments/v03/verify.mjs"
+  }
+}

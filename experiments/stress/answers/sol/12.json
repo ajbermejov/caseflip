@@ -1,0 +1,6 @@
+{
+  "q122": {"fields":{"owner":{"value":null,"citations":["F"]},"due":{"value":"2027-01-04T18:45Z","citations":["F"]},"reviewer":{"value":"Jo","citations":["A"]}},"proposed":[],"reported":[]},
+  "q151": {"fields":{"gross":{"value":"425","citations":["A","B","E"]},"net":{"value":"260","citations":["A","B","C","D","E"]},"approver":{"value":null,"citations":["G","H"]}},"proposed":[],"reported":[]},
+  "q127": {"fields":{"used":{"value":"2445","citations":["M","R","Z"]},"spare":{"value":"-45","citations":["K","M","R","Z"]},"owner":{"value":"Inez","citations":["K"]}},"proposed":[],"reported":[]},
+  "q103": {"fields":{"tag":{"value":"2.10.1","citations":["B"]},"digest":{"value":null,"citations":["B","F","K"]},"contact":{"value":"Sol","citations":["B","H"]}},"proposed":[],"reported":[]}
+}

@@ -1,0 +1,82 @@
+{
+  "caseId": "dispatch",
+  "caseHash": "e5ed73ffe44a29ccb8f2d3232733f2a4c8600856a3391ef05872fe1d0530c266",
+  "synthetic": true,
+  "conditions": [
+    {
+      "id": "base",
+      "model": "synthetic",
+      "configuration": "fixed-fixture",
+      "components": [],
+      "rounds": [
+        {
+          "id": 1,
+          "seeds": {
+            "first": 17,
+            "later": 18
+          },
+          "answers": {
+            "first": "{\"fields\":{\"owner\":{\"value\":\"Kate\",\"citations\":[\"A\"]}},\"proposed\":[],\"reported\":[]}",
+            "later": "{\"fields\":{\"owner\":{\"value\":\"Kate\",\"citations\":[\"A\"]}},\"proposed\":[],\"reported\":[]}"
+          }
+        }
+      ],
+      "repeat": [
+        {
+          "id": 1,
+          "seeds": {
+            "first": 21,
+            "later": 22
+          },
+          "answers": {
+            "first": "{\"fields\":{\"owner\":{\"value\":\"Kate\",\"citations\":[\"A\"]}},\"proposed\":[],\"reported\":[]}",
+            "later": "{\"fields\":{\"owner\":{\"value\":\"Kate\",\"citations\":[\"A\"]}},\"proposed\":[],\"reported\":[]}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "signed",
+      "model": "synthetic",
+      "configuration": "fixed-fixture",
+      "components": [
+        "handoff-rule"
+      ],
+      "rounds": [
+        {
+          "id": 1,
+          "seeds": {
+            "first": 17,
+            "later": 18
+          },
+          "answers": {
+            "first": "{\"fields\":{\"owner\":{\"value\":\"Kate\",\"citations\":[\"B\"]}},\"proposed\":[],\"reported\":[]}",
+            "later": "{\"fields\":{\"owner\":{\"value\":\"Vic\",\"citations\":[\"B\"]}},\"proposed\":[],\"reported\":[]}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "model": "synthetic",
+      "configuration": "fixed-fixture",
+      "components": [
+        "handoff-rule",
+        "concise"
+      ],
+      "rounds": [
+        {
+          "id": 1,
+          "seeds": {
+            "first": 17,
+            "later": 18
+          },
+          "answers": {
+            "first": "{\"fields\":{\"owner\":{\"value\":\"Teo\",\"citations\":[]}},\"proposed\":[],\"reported\":[]}",
+            "later": "{\"fields\":{\"owner\":{\"value\":\"Vic\",\"citations\":[]}},\"proposed\":[],\"reported\":[]}"
+          }
+        }
+      ]
+    }
+  ]
+}

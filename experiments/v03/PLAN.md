@@ -1,0 +1,9 @@
+# Caseflip 0.3.0 · predeclared local replication
+
+Re-score all 232 frozen task responses unchanged. On the meter case permit exactly one copy of receipt t2 by adding F as an alternative to B without changing any input, value or reference answer. Expect the two previous unknown fields to resolve, zero new false passes or failures, and explicit rejection of mixed sets. Format failures must have zero attributed content errors.
+
+Fresh exploratory generation on this Mac only. Four prior problems, three variants each, five rounds. In each round shuffle three arms per variant, base, identical repeat, and evidence-check appended as text. Use the same packets as the earlier trial. Apple SystemLanguageModel.default, the earlier dynamic schema, a fresh process per task, random top 5, temperature 0.4, 700 output tokens. No retries for content. Sampling differs from the original greedy run to test variability. Cases are reused. No new holdout or provider comparison. Store raw outputs, order and timings.
+
+A round compares matched fields with correct value and evidence. Exclude an entire triple from directional counts when a response is malformed, flag unknown checks separately. The noise floor is the maximum absolute difference in supported field counts between the two baselines across rounds. For a positive recommendation require five or more rounds, at least three variants, complete interpretable triples, no unresolved checks, no new loss or safety failure, and at least 80% of rounds with net improvement above the noise floor. Require gains on at least two variants. Deterioration uses the symmetric margin and repetition criterion. Always surface observed losses even when direction is uncertain. This conservative operational rule is descriptive and cannot establish causality or statistical significance.
+
+Validate the gate on controlled positive, negative, tied, noisy and underspecified fixtures. Keep them distinct from assistant observations.

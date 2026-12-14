@@ -1,0 +1,8 @@
+{
+  "base": {
+    "raw": "The export uses UTC [export].",
+    "fields": {
+      "timezone": { "value": "UTC", "citations": ["export"] }
+    }
+  }
+}

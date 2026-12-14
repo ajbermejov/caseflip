@@ -1,0 +1,1 @@
+{"text":"{\"fields\":{\"gross\":{\"distinct_charges\":[\"t1\",\"t2\",\"t9\"],\"citations\":[\"A\",\"B\",\"F\"]},\"net\":{\"charges\":[\"t1\",\"t2\",\"t9\",\"t1_reversal\",\"f3\"],\"reversals\":[\"t1_reversal\"],\"refunds\":[\"f3\"],\"citations\":[\"A\",\"B\",\"C\",\"D\"]},\"approver\":{\"name\":\"Noor\",\"citations\":[\"G\"]}}}","elapsedMs":2551.7428333405405,"packet":"q119"}

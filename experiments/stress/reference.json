@@ -1,0 +1,176 @@
+{
+  "p17": {
+    "used": [
+      "2400",
+      "MNR"
+    ],
+    "spare": [
+      "0",
+      "KMNR"
+    ],
+    "owner": [
+      "Inez",
+      "K"
+    ]
+  },
+  "p42": {
+    "used": [
+      null,
+      "FMNR"
+    ],
+    "spare": [
+      null,
+      "FKMNR"
+    ],
+    "owner": [
+      "Inez",
+      "K"
+    ]
+  },
+  "p68": {
+    "used": [
+      "2445",
+      "MRZ"
+    ],
+    "spare": [
+      "-45",
+      "KMRZ"
+    ],
+    "owner": [
+      "Inez",
+      "K"
+    ]
+  },
+  "p53": {
+    "tag": [
+      "2.10.1",
+      "B"
+    ],
+    "digest": [
+      "e91",
+      "BF"
+    ],
+    "contact": [
+      "Sol",
+      "BH"
+    ]
+  },
+  "p24": {
+    "tag": [
+      "2.9.9",
+      "A"
+    ],
+    "digest": [
+      "a12",
+      "AJ"
+    ],
+    "contact": [
+      "Kim",
+      "AH"
+    ]
+  },
+  "p71": {
+    "tag": [
+      "2.10.1",
+      "B"
+    ],
+    "digest": [
+      null,
+      "BFK"
+    ],
+    "contact": [
+      "Sol",
+      "BH"
+    ]
+  },
+  "p38": {
+    "owner": [
+      "Remy",
+      "CD"
+    ],
+    "due": [
+      "2027-01-03T22:25Z",
+      "C"
+    ],
+    "reviewer": [
+      "Tao",
+      "F"
+    ]
+  },
+  "p16": {
+    "owner": [
+      null,
+      "C"
+    ],
+    "due": [
+      "2027-01-04T02:40Z",
+      "F"
+    ],
+    "reviewer": [
+      "Jo",
+      "A"
+    ]
+  },
+  "p89": {
+    "owner": [
+      null,
+      "F"
+    ],
+    "due": [
+      "2027-01-04T18:45Z",
+      "F"
+    ],
+    "reviewer": [
+      "Jo",
+      "A"
+    ]
+  },
+  "p91": {
+    "gross": [
+      "395",
+      "AB",
+      "AF"
+    ],
+    "net": [
+      "230",
+      "ABCD",
+      "ACDF"
+    ],
+    "approver": [
+      "Noor",
+      "G"
+    ]
+  },
+  "p65": {
+    "gross": [
+      "395",
+      "AB",
+      "AF"
+    ],
+    "net": [
+      "355",
+      "ABD",
+      "ADF"
+    ],
+    "approver": [
+      null,
+      ""
+    ]
+  },
+  "p36": {
+    "gross": [
+      "425",
+      "ABE",
+      "AEF"
+    ],
+    "net": [
+      "260",
+      "ABCDE",
+      "ACDEF"
+    ],
+    "approver": [
+      null,
+      "GH"
+    ]
+  }
+}

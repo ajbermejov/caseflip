@@ -1,0 +1,1 @@
+{"packet":"q151","elapsedMs":2573.6314166570082,"text":"{\"fields\":{\"gross\":{\"value\":\"[t1, t2, t1_reversal, f3, t4, t2_duplicate, t9]\",\"citations\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"J\"]},\"net\":{\"value\":\"[t1_reversal, f3, t4]\",\"citations\":[\"C\",\"D\"]},\"approver\":{\"value\":\"[\"Ellis\",\"Noor\"]\",\"citations\":[\"H\",\"G\"]}}}"}

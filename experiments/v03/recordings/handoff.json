@@ -1,0 +1,454 @@
+{
+  "caseId": "handoff",
+  "caseHash": "f3833e8c45cfd9738d28cbc1c492dbcf8cb849e363f55a5b9c277fb9eb37b823",
+  "skillHash": "0c59115433529715a0966cf861226bf370d8d273dda00e703e8b8217c4484d5f",
+  "rounds": [
+    {
+      "base": {
+        "p38": "{\"reported\": [], \"fields\": {\"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"]}\n",
+        "p16": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"owner\": {\"citations\": [\"A\"], \"value\": \"Lina\"}, \"due\": {\"value\": \"2027-01-03T14:00Z\", \"citations\": [\"A\"]}, \"reviewer\": {\"value\": \"Jo\", \"citations\": [\"A\"]}}}\n",
+        "p89": "{\"reported\": [], \"fields\": {\"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"]}\n"
+      },
+      "repeat": {
+        "p16": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"reviewer\": {\"citations\": [\"E\"], \"value\": \"Mo\"}, \"owner\": {\"citations\": [\"E\"], \"value\": \"Nia\"}, \"due\": {\"citations\": [\"F\"], \"value\": \"2027-01-03T23:40Z\"}}}\n",
+        "p38": "{\"fields\": {\"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n",
+        "p89": "{\"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}}, \"reported\": [], \"proposed\": [\"draft\"]}\n"
+      },
+      "skill": {
+        "p89": "{\"proposed\": [\"draft\"], \"fields\": {\"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"null\", \"citations\": [\"G\"]}}, \"reported\": []}\n",
+        "p16": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}}\n",
+        "p38": "{\"fields\": {\"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"reviewer\": {\"value\": \"null\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n"
+      }
+    },
+    {
+      "base": {
+        "p89": "{\"reported\": [], \"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}, \"proposed\": [\"draft\"]}\n",
+        "p38": "{\"proposed\": [\"draft\"], \"fields\": {\"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": []}\n",
+        "p16": "{\"fields\": {\"owner\": {\"value\": \"Lina\", \"citations\": [\"A\"]}, \"reviewer\": {\"value\": \"Jo\", \"citations\": [\"A\"]}, \"due\": {\"citations\": [\"A\"], \"value\": \"2027-01-03T14:00Z\"}}, \"proposed\": [\"draft\"], \"reported\": []}\n"
+      },
+      "repeat": {
+        "p38": "{\"proposed\": [\"draft\"], \"fields\": {\"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}}, \"reported\": []}\n",
+        "p89": "{\"proposed\": [\"draft\"], \"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": []}\n",
+        "p16": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"owner\": {\"value\": \"Lina\", \"citations\": [\"A\"]}, \"due\": {\"citations\": [\"A\"], \"value\": \"2027-01-03T14:00Z\"}, \"reviewer\": {\"value\": \"Jo\", \"citations\": [\"A\"]}}}\n"
+      },
+      "skill": {
+        "p89": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"null\", \"citations\": [\"G\"]}}}\n",
+        "p38": "{\"reported\": [], \"fields\": {\"reviewer\": {\"value\": \"null\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"]}\n",
+        "p16": "{\"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n"
+      }
+    },
+    {
+      "base": {
+        "p16": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}}\n",
+        "p38": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}}}\n",
+        "p89": "{\"reported\": [], \"fields\": {\"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"]}\n"
+      },
+      "repeat": {
+        "p38": "{\"proposed\": [\"draft\"], \"fields\": {\"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": []}\n",
+        "p16": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}}}\n",
+        "p89": "{\"fields\": {\"owner\": {\"citations\": [\"A\"], \"value\": \"Lina\"}, \"reviewer\": {\"value\": \"Jo\", \"citations\": [\"A\"]}, \"due\": {\"value\": \"2027-01-03T14:00Z\", \"citations\": [\"A\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n"
+      },
+      "skill": {
+        "p89": "{\"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"], \"reported\": []}\n",
+        "p38": "{\"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n",
+        "p16": "{\"reported\": [], \"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}}, \"proposed\": [\"draft\"]}\n"
+      }
+    },
+    {
+      "base": {
+        "p16": "{\"fields\": {\"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n",
+        "p38": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}}}\n",
+        "p89": "{\"fields\": {\"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}, \"proposed\": [\"draft\"], \"reported\": []}\n"
+      },
+      "repeat": {
+        "p38": "{\"fields\": {\"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n",
+        "p89": "{\"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"], \"reported\": []}\n",
+        "p16": "{\"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}, \"reported\": [], \"proposed\": [\"draft\"]}\n"
+      },
+      "skill": {
+        "p38": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}}\n",
+        "p16": "{\"reported\": [], \"fields\": {\"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"]}\n",
+        "p89": "{\"reported\": [], \"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}, \"proposed\": [\"draft\"]}\n"
+      }
+    },
+    {
+      "base": {
+        "p89": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"reviewer\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}}\n",
+        "p16": "{\"fields\": {\"reviewer\": {\"citations\": [\"A\"], \"value\": \"Jo\"}, \"due\": {\"value\": \"2027-01-03T14:00Z\", \"citations\": [\"A\"]}, \"owner\": {\"citations\": [\"A\"], \"value\": \"Lina\"}}, \"reported\": [], \"proposed\": [\"draft\"]}\n",
+        "p38": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}}}\n"
+      },
+      "repeat": {
+        "p89": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"owner\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}}}\n",
+        "p16": "{\"reported\": [], \"proposed\": [\"draft\"], \"fields\": {\"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}}}\n",
+        "p38": "{\"fields\": {\"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"Max\"}}, \"proposed\": [\"draft\"], \"reported\": []}\n"
+      },
+      "skill": {
+        "p38": "{\"proposed\": [\"draft\"], \"reported\": [], \"fields\": {\"due\": {\"citations\": [\"G\"], \"value\": \"2027-01-04T14:00Z\"}, \"reviewer\": {\"citations\": [\"G\"], \"value\": \"null\"}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}}}\n",
+        "p16": "{\"fields\": {\"owner\": {\"citations\": [\"E\"], \"value\": \"Nia\"}, \"reviewer\": {\"citations\": [\"E\"], \"value\": \"Mo\"}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"E\"]}}, \"proposed\": [\"draft\"], \"reported\": []}\n",
+        "p89": "{\"fields\": {\"reviewer\": {\"value\": \"null\", \"citations\": [\"G\"]}, \"owner\": {\"value\": \"Max\", \"citations\": [\"G\"]}, \"due\": {\"value\": \"2027-01-04T14:00Z\", \"citations\": [\"G\"]}}, \"reported\": [], \"proposed\": [\"draft\"]}\n"
+      }
+    }
+  ],
+  "order": [
+    {
+      "round": 0,
+      "variant": "p89",
+      "arm": "skill",
+      "id": "p0001",
+      "inputHash": "7f7d3e15a1a2d0bd300e46d6e0ce9ec8fd7d7e88a1f6d6498703f0abe34be8c2",
+      "elapsedMs": 2067
+    },
+    {
+      "round": 0,
+      "variant": "p38",
+      "arm": "base",
+      "id": "p0002",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1864
+    },
+    {
+      "round": 0,
+      "variant": "p16",
+      "arm": "base",
+      "id": "p0003",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1997
+    },
+    {
+      "round": 0,
+      "variant": "p16",
+      "arm": "repeat",
+      "id": "p0004",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1974
+    },
+    {
+      "round": 0,
+      "variant": "p38",
+      "arm": "repeat",
+      "id": "p0005",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1987
+    },
+    {
+      "round": 0,
+      "variant": "p16",
+      "arm": "skill",
+      "id": "p0006",
+      "inputHash": "2aa531643bed0680e194efc4879c2c23c892f82eef02479d668f91a084a0928a",
+      "elapsedMs": 2014
+    },
+    {
+      "round": 0,
+      "variant": "p89",
+      "arm": "repeat",
+      "id": "p0007",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 1993
+    },
+    {
+      "round": 0,
+      "variant": "p89",
+      "arm": "base",
+      "id": "p0008",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 2011
+    },
+    {
+      "round": 0,
+      "variant": "p38",
+      "arm": "skill",
+      "id": "p0009",
+      "inputHash": "26caa2ca3f6c17518c814b11a7d399d9245ee04a34497140070bc477b999d329",
+      "elapsedMs": 1919
+    },
+    {
+      "round": 1,
+      "variant": "p89",
+      "arm": "skill",
+      "id": "p0010",
+      "inputHash": "7f7d3e15a1a2d0bd300e46d6e0ce9ec8fd7d7e88a1f6d6498703f0abe34be8c2",
+      "elapsedMs": 2008
+    },
+    {
+      "round": 1,
+      "variant": "p38",
+      "arm": "repeat",
+      "id": "p0011",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1978
+    },
+    {
+      "round": 1,
+      "variant": "p89",
+      "arm": "repeat",
+      "id": "p0012",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 2026
+    },
+    {
+      "round": 1,
+      "variant": "p89",
+      "arm": "base",
+      "id": "p0013",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 1980
+    },
+    {
+      "round": 1,
+      "variant": "p38",
+      "arm": "skill",
+      "id": "p0014",
+      "inputHash": "26caa2ca3f6c17518c814b11a7d399d9245ee04a34497140070bc477b999d329",
+      "elapsedMs": 1988
+    },
+    {
+      "round": 1,
+      "variant": "p38",
+      "arm": "base",
+      "id": "p0015",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1947
+    },
+    {
+      "round": 1,
+      "variant": "p16",
+      "arm": "repeat",
+      "id": "p0016",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1994
+    },
+    {
+      "round": 1,
+      "variant": "p16",
+      "arm": "base",
+      "id": "p0017",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 2050
+    },
+    {
+      "round": 1,
+      "variant": "p16",
+      "arm": "skill",
+      "id": "p0018",
+      "inputHash": "2aa531643bed0680e194efc4879c2c23c892f82eef02479d668f91a084a0928a",
+      "elapsedMs": 1945
+    },
+    {
+      "round": 2,
+      "variant": "p38",
+      "arm": "repeat",
+      "id": "p0019",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1948
+    },
+    {
+      "round": 2,
+      "variant": "p16",
+      "arm": "base",
+      "id": "p0020",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1789
+    },
+    {
+      "round": 2,
+      "variant": "p38",
+      "arm": "base",
+      "id": "p0021",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1922
+    },
+    {
+      "round": 2,
+      "variant": "p89",
+      "arm": "skill",
+      "id": "p0022",
+      "inputHash": "7f7d3e15a1a2d0bd300e46d6e0ce9ec8fd7d7e88a1f6d6498703f0abe34be8c2",
+      "elapsedMs": 2025
+    },
+    {
+      "round": 2,
+      "variant": "p16",
+      "arm": "repeat",
+      "id": "p0023",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1867
+    },
+    {
+      "round": 2,
+      "variant": "p89",
+      "arm": "base",
+      "id": "p0024",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 1986
+    },
+    {
+      "round": 2,
+      "variant": "p38",
+      "arm": "skill",
+      "id": "p0025",
+      "inputHash": "26caa2ca3f6c17518c814b11a7d399d9245ee04a34497140070bc477b999d329",
+      "elapsedMs": 1962
+    },
+    {
+      "round": 2,
+      "variant": "p16",
+      "arm": "skill",
+      "id": "p0026",
+      "inputHash": "2aa531643bed0680e194efc4879c2c23c892f82eef02479d668f91a084a0928a",
+      "elapsedMs": 2033
+    },
+    {
+      "round": 2,
+      "variant": "p89",
+      "arm": "repeat",
+      "id": "p0027",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 1966
+    },
+    {
+      "round": 3,
+      "variant": "p38",
+      "arm": "skill",
+      "id": "p0028",
+      "inputHash": "26caa2ca3f6c17518c814b11a7d399d9245ee04a34497140070bc477b999d329",
+      "elapsedMs": 1954
+    },
+    {
+      "round": 3,
+      "variant": "p16",
+      "arm": "base",
+      "id": "p0029",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1856
+    },
+    {
+      "round": 3,
+      "variant": "p38",
+      "arm": "repeat",
+      "id": "p0030",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1963
+    },
+    {
+      "round": 3,
+      "variant": "p89",
+      "arm": "repeat",
+      "id": "p0031",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 2014
+    },
+    {
+      "round": 3,
+      "variant": "p16",
+      "arm": "skill",
+      "id": "p0032",
+      "inputHash": "2aa531643bed0680e194efc4879c2c23c892f82eef02479d668f91a084a0928a",
+      "elapsedMs": 2019
+    },
+    {
+      "round": 3,
+      "variant": "p89",
+      "arm": "skill",
+      "id": "p0033",
+      "inputHash": "7f7d3e15a1a2d0bd300e46d6e0ce9ec8fd7d7e88a1f6d6498703f0abe34be8c2",
+      "elapsedMs": 1992
+    },
+    {
+      "round": 3,
+      "variant": "p16",
+      "arm": "repeat",
+      "id": "p0034",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1871
+    },
+    {
+      "round": 3,
+      "variant": "p38",
+      "arm": "base",
+      "id": "p0035",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1943
+    },
+    {
+      "round": 3,
+      "variant": "p89",
+      "arm": "base",
+      "id": "p0036",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 1989
+    },
+    {
+      "round": 4,
+      "variant": "p38",
+      "arm": "skill",
+      "id": "p0037",
+      "inputHash": "26caa2ca3f6c17518c814b11a7d399d9245ee04a34497140070bc477b999d329",
+      "elapsedMs": 1933
+    },
+    {
+      "round": 4,
+      "variant": "p16",
+      "arm": "skill",
+      "id": "p0038",
+      "inputHash": "2aa531643bed0680e194efc4879c2c23c892f82eef02479d668f91a084a0928a",
+      "elapsedMs": 2069
+    },
+    {
+      "round": 4,
+      "variant": "p89",
+      "arm": "base",
+      "id": "p0039",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 1981
+    },
+    {
+      "round": 4,
+      "variant": "p89",
+      "arm": "repeat",
+      "id": "p0040",
+      "inputHash": "63d672dc34759f4552464e4f24be6442dd39306800561c7e54936a645d11f166",
+      "elapsedMs": 2007
+    },
+    {
+      "round": 4,
+      "variant": "p16",
+      "arm": "base",
+      "id": "p0041",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 2010
+    },
+    {
+      "round": 4,
+      "variant": "p89",
+      "arm": "skill",
+      "id": "p0042",
+      "inputHash": "7f7d3e15a1a2d0bd300e46d6e0ce9ec8fd7d7e88a1f6d6498703f0abe34be8c2",
+      "elapsedMs": 1999
+    },
+    {
+      "round": 4,
+      "variant": "p16",
+      "arm": "repeat",
+      "id": "p0043",
+      "inputHash": "157c774a320c87d56bc128c50f6e040e4c0d91a090269fa873fc18c62e9fd679",
+      "elapsedMs": 1866
+    },
+    {
+      "round": 4,
+      "variant": "p38",
+      "arm": "repeat",
+      "id": "p0044",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1960
+    },
+    {
+      "round": 4,
+      "variant": "p38",
+      "arm": "base",
+      "id": "p0045",
+      "inputHash": "63166ce9733fb5d527c0f4ba461f3d107eb37d288b96ca67d993e6737e16b7bb",
+      "elapsedMs": 1979
+    }
+  ]
+}

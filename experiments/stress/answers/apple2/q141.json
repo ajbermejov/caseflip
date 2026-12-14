@@ -1,0 +1,1 @@
+{"packet":"q141","elapsedMs":2649.824208347127,"text":"{\"fields\":{\"gross\":{\"distinct_charges\":[\"t1 125\",\"t2 270\",\"t4 30\",\"t9 105\"],\"citations\":[\"A\",\"B\",\"F\"]},\"net\":{\"charges\":[\"t1 125\",\"t2 270\",\"t4 30\",\"t9 105\",\"t1 -125\"],\"refunds\":[\"f3 40\"]},\"approver\":\"[\"H]\"},\"proposed\":[],\"reported\":[\"C\",\"D\"]}"}

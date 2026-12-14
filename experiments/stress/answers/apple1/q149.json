@@ -1,0 +1,1 @@
+{"text":"{\"fields\":{\"example\":{\"value\":\"used: 1835 s, spare: -65 s, owner: Inez\", \"citations\":[\"[K]\"]}, \"proposed\":[], \"reported\":[\"[N] signed R docs r1 530 s, [Z] signed R docs r2 500 s, [W] signed R2 docs r1 40 s\"]}, \"cap\":{\"used\":1835,\"spare\":-65,\"owner\":\"Inez\"}}","elapsedMs":2756.3340833294205,"packet":"q149"}

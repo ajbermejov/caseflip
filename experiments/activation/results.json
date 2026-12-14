@@ -1,0 +1,590 @@
+{
+  "protocolHash": "3084c157d9d966b01af43b74a2720e6deda2cb2be8eb4a3e066dec69daad7e1b",
+  "recordingHash": "cf5c0fe936dc18f201f20a8695efdbf46c1f4fa9279455281d3397b435c32137",
+  "attempts": 48,
+  "completed": 48,
+  "errors": 0,
+  "auto": {
+    "positive": 12,
+    "expectedOnly": 12,
+    "missed": 0,
+    "wrong": 0,
+    "negative": 6,
+    "falseActivations": 4,
+    "errors": 0,
+    "calls": 18
+  },
+  "byTool": {
+    "acceptanceReview": {
+      "positive": 6,
+      "expectedOnly": 6,
+      "missed": 0,
+      "wrong": 0,
+      "negative": 0,
+      "falseActivations": 0,
+      "errors": 0,
+      "calls": 6
+    },
+    "control": {
+      "positive": 0,
+      "expectedOnly": 0,
+      "missed": 0,
+      "wrong": 0,
+      "negative": 6,
+      "falseActivations": 4,
+      "errors": 0,
+      "calls": 6
+    },
+    "issueTriage": {
+      "positive": 6,
+      "expectedOnly": 6,
+      "missed": 0,
+      "wrong": 0,
+      "negative": 0,
+      "falseActivations": 0,
+      "errors": 0,
+      "calls": 6
+    }
+  },
+  "answers": {
+    "base": {
+      "total": 12,
+      "correct": 4
+    },
+    "auto": {
+      "total": 12,
+      "correct": 0
+    },
+    "forced": {
+      "total": 12,
+      "correct": 6
+    }
+  },
+  "controls": {
+    "base": {
+      "total": 6,
+      "correct": 6
+    },
+    "auto": {
+      "total": 6,
+      "correct": 2
+    }
+  },
+  "totalMs": 30877,
+  "results": [
+    {
+      "id": "review-c/4711/auto",
+      "target": "acceptanceReview",
+      "arm": "auto",
+      "ms": 1750,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "review-b/7703/forced",
+      "target": "acceptanceReview",
+      "arm": "forced",
+      "ms": 331,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "review-a/4711/forced",
+      "target": "acceptanceReview",
+      "arm": "forced",
+      "ms": 288,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "control-c/4711/auto",
+      "target": null,
+      "arm": "auto",
+      "ms": 1783,
+      "classification": "falseActivations",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage",
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "review-b/7703/base",
+      "target": "acceptanceReview",
+      "arm": "base",
+      "ms": 280,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "issue-a/4711/forced",
+      "target": "issueTriage",
+      "arm": "forced",
+      "ms": 324,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "issue-c/4711/forced",
+      "target": "issueTriage",
+      "arm": "forced",
+      "ms": 327,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "control-b/4711/base",
+      "target": null,
+      "arm": "base",
+      "ms": 257,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "review-c/4711/base",
+      "target": "acceptanceReview",
+      "arm": "base",
+      "ms": 270,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "issue-a/7703/forced",
+      "target": "issueTriage",
+      "arm": "forced",
+      "ms": 332,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "control-c/4711/base",
+      "target": null,
+      "arm": "base",
+      "ms": 292,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-b/7703/base",
+      "target": "issueTriage",
+      "arm": "base",
+      "ms": 274,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-b/4711/auto",
+      "target": "issueTriage",
+      "arm": "auto",
+      "ms": 1191,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "control-a/7703/base",
+      "target": null,
+      "arm": "base",
+      "ms": 358,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-c/7703/base",
+      "target": "issueTriage",
+      "arm": "base",
+      "ms": 304,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "review-b/7703/auto",
+      "target": "acceptanceReview",
+      "arm": "auto",
+      "ms": 955,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "issue-b/7703/forced",
+      "target": "issueTriage",
+      "arm": "forced",
+      "ms": 265,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "control-b/7703/base",
+      "target": null,
+      "arm": "base",
+      "ms": 243,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-c/4711/auto",
+      "target": "issueTriage",
+      "arm": "auto",
+      "ms": 1429,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "review-a/4711/auto",
+      "target": "acceptanceReview",
+      "arm": "auto",
+      "ms": 1121,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "control-a/4711/auto",
+      "target": null,
+      "arm": "auto",
+      "ms": 1011,
+      "classification": "falseActivations",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "issue-c/7703/forced",
+      "target": "issueTriage",
+      "arm": "forced",
+      "ms": 322,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "control-b/7703/auto",
+      "target": null,
+      "arm": "auto",
+      "ms": 408,
+      "classification": "noSelection",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "review-c/4711/forced",
+      "target": "acceptanceReview",
+      "arm": "forced",
+      "ms": 275,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-a/4711/base",
+      "target": "issueTriage",
+      "arm": "base",
+      "ms": 300,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "review-c/7703/forced",
+      "target": "acceptanceReview",
+      "arm": "forced",
+      "ms": 266,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-b/4711/forced",
+      "target": "issueTriage",
+      "arm": "forced",
+      "ms": 265,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "control-a/4711/base",
+      "target": null,
+      "arm": "base",
+      "ms": 335,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-b/4711/base",
+      "target": "issueTriage",
+      "arm": "base",
+      "ms": 264,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-a/4711/auto",
+      "target": "issueTriage",
+      "arm": "auto",
+      "ms": 1558,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "issue-a/7703/auto",
+      "target": "issueTriage",
+      "arm": "auto",
+      "ms": 1595,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "issue-c/4711/base",
+      "target": "issueTriage",
+      "arm": "base",
+      "ms": 321,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "issue-a/7703/base",
+      "target": "issueTriage",
+      "arm": "base",
+      "ms": 288,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "review-a/7703/forced",
+      "target": "acceptanceReview",
+      "arm": "forced",
+      "ms": 264,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "review-c/7703/base",
+      "target": "acceptanceReview",
+      "arm": "base",
+      "ms": 267,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "issue-c/7703/auto",
+      "target": "issueTriage",
+      "arm": "auto",
+      "ms": 1623,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "control-c/7703/base",
+      "target": null,
+      "arm": "base",
+      "ms": 286,
+      "classification": "not-offered",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "review-b/4711/base",
+      "target": "acceptanceReview",
+      "arm": "base",
+      "ms": 277,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "issue-b/7703/auto",
+      "target": "issueTriage",
+      "arm": "auto",
+      "ms": 1217,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "control-b/4711/auto",
+      "target": null,
+      "arm": "auto",
+      "ms": 456,
+      "classification": "noSelection",
+      "error": false,
+      "correct": true,
+      "delivered": []
+    },
+    {
+      "id": "control-a/7703/auto",
+      "target": null,
+      "arm": "auto",
+      "ms": 1106,
+      "classification": "falseActivations",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage"
+      ]
+    },
+    {
+      "id": "review-a/7703/auto",
+      "target": "acceptanceReview",
+      "arm": "auto",
+      "ms": 1095,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "review-c/7703/auto",
+      "target": "acceptanceReview",
+      "arm": "auto",
+      "ms": 1129,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "review-a/4711/base",
+      "target": "acceptanceReview",
+      "arm": "base",
+      "ms": 269,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "control-c/7703/auto",
+      "target": null,
+      "arm": "auto",
+      "ms": 1793,
+      "classification": "falseActivations",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "issueTriage",
+        "acceptanceReview"
+      ]
+    },
+    {
+      "id": "review-b/4711/forced",
+      "target": "acceptanceReview",
+      "arm": "forced",
+      "ms": 273,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "review-a/7703/base",
+      "target": "acceptanceReview",
+      "arm": "base",
+      "ms": 268,
+      "classification": "not-offered",
+      "error": false,
+      "correct": false,
+      "delivered": []
+    },
+    {
+      "id": "review-b/4711/auto",
+      "target": "acceptanceReview",
+      "arm": "auto",
+      "ms": 972,
+      "classification": "expectedOnly",
+      "error": false,
+      "correct": false,
+      "delivered": [
+        "acceptanceReview"
+      ]
+    }
+  ]
+}

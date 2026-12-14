@@ -1,0 +1,219 @@
+{
+  "synthetic": true,
+  "citation": {
+    "existence": {
+      "invalidApproved": [
+        3,
+        6
+      ],
+      "validApproved": [
+        3,
+        3
+      ],
+      "validRejected": [
+        0,
+        3
+      ],
+      "unknown": [
+        0,
+        12
+      ],
+      "unresolvedApproved": [
+        3,
+        3
+      ]
+    },
+    "annotated": {
+      "invalidApproved": [
+        0,
+        6
+      ],
+      "validApproved": [
+        3,
+        3
+      ],
+      "validRejected": [
+        0,
+        3
+      ],
+      "unknown": [
+        3,
+        12
+      ],
+      "unresolvedApproved": [
+        0,
+        3
+      ]
+    },
+    "rows": [
+      {
+        "id": "handoff",
+        "citations": [
+          "handoff"
+        ],
+        "label": "valid",
+        "existence": "verified",
+        "annotated": "verified",
+        "reason": "Supported"
+      },
+      {
+        "id": "handoff",
+        "citations": [
+          "log"
+        ],
+        "label": "invalid",
+        "existence": "verified",
+        "annotated": "failed",
+        "reason": "Irrelevant citation: log. Required: [handoff] Sam accepted responsibility for inventory."
+      },
+      {
+        "id": "handoff",
+        "citations": [
+          "absent"
+        ],
+        "label": "invalid",
+        "existence": "failed",
+        "annotated": "failed",
+        "reason": "[absent] missing"
+      },
+      {
+        "id": "handoff",
+        "citations": [
+          "audio"
+        ],
+        "label": "unresolved",
+        "existence": "verified",
+        "annotated": "unverifiable",
+        "reason": "Human review needed for audio. Expected: [handoff] Sam accepted responsibility for inventory."
+      },
+      {
+        "id": "license",
+        "citations": [
+          "notice"
+        ],
+        "label": "valid",
+        "existence": "verified",
+        "annotated": "verified",
+        "reason": "Supported"
+      },
+      {
+        "id": "license",
+        "citations": [
+          "site"
+        ],
+        "label": "invalid",
+        "existence": "verified",
+        "annotated": "failed",
+        "reason": "Irrelevant citation: site. Required: [notice] Toolbox CLI is released under MIT."
+      },
+      {
+        "id": "license",
+        "citations": [
+          "absent"
+        ],
+        "label": "invalid",
+        "existence": "failed",
+        "annotated": "failed",
+        "reason": "[absent] missing"
+      },
+      {
+        "id": "license",
+        "citations": [
+          "note"
+        ],
+        "label": "unresolved",
+        "existence": "verified",
+        "annotated": "unverifiable",
+        "reason": "Human review needed for note. Expected: [notice] Toolbox CLI is released under MIT."
+      },
+      {
+        "id": "tolerance",
+        "citations": [
+          "signed"
+        ],
+        "label": "valid",
+        "existence": "verified",
+        "annotated": "verified",
+        "reason": "Supported"
+      },
+      {
+        "id": "tolerance",
+        "citations": [
+          "draft"
+        ],
+        "label": "invalid",
+        "existence": "verified",
+        "annotated": "failed",
+        "reason": "Irrelevant citation: draft. Required: [signed] Unit K signed calibration tolerance: 0.2 mm."
+      },
+      {
+        "id": "tolerance",
+        "citations": [
+          "absent"
+        ],
+        "label": "invalid",
+        "existence": "failed",
+        "annotated": "failed",
+        "reason": "[absent] missing"
+      },
+      {
+        "id": "tolerance",
+        "citations": [
+          "annex"
+        ],
+        "label": "unresolved",
+        "existence": "verified",
+        "annotated": "unverifiable",
+        "reason": "Human review needed for annex. Expected: [signed] Unit K signed calibration tolerance: 0.2 mm."
+      }
+    ]
+  },
+  "replay": {
+    "without": {
+      "correct": [
+        7,
+        13
+      ],
+      "wrongAccepted": [
+        0,
+        6
+      ],
+      "correctAbstentions": [
+        2,
+        5
+      ],
+      "unnecessaryAbstentions": [
+        1,
+        8
+      ],
+      "cases": {
+        "verified": 0,
+        "failed": 10,
+        "unverifiable": 0
+      }
+    },
+    "with": {
+      "correct": [
+        13,
+        13
+      ],
+      "wrongAccepted": [
+        0,
+        0
+      ],
+      "correctAbstentions": [
+        5,
+        5
+      ],
+      "unnecessaryAbstentions": [
+        0,
+        8
+      ],
+      "cases": {
+        "verified": 0,
+        "failed": 1,
+        "unverifiable": 9
+      }
+    }
+  }
+}

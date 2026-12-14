@@ -1,0 +1,16 @@
+{
+  "benchmark/PLAN.md": "56facd0b7aafe3dfb0570cc7af9c36bfe10637fdf8a03eb614e59936332aa334",
+  "benchmark/final/handoff.json": "67b2af86aeaf2bcc78d56693d3a2fefdc6cb09b19147e6489d0ec2028013c1b2",
+  "benchmark/final/license.json": "4d831b716b6d60eeadac8dd9137e5c9831dd0bc1ecc5e93565e47f1a3d3e8da7",
+  "benchmark/final/tolerance.json": "906986a1644ecbbafe39913ddc6f6d3c2490b3bde37d26a1bc0f9873c95e71e1",
+  "examples/dossier/case.json": "5667d927f308ad354a9efffd3055c91417ba0d7666f441f0111872a8c08a08bd",
+  "examples/dossier/with.json": "4eda41c291811d3d374b1d80be74d2bc57696d77335ce419a12a60a9cab13268",
+  "examples/dossier/without.json": "0b94d4b1736e721baf59c8de1a90b58d1c777a55d78916cb7a6a148363a7a1cc",
+  "examples/meeting/case.json": "b90e97ac556ffd3320c6eb6fdf9b6bce7da3c124d39eee3720db189e6cd4931d",
+  "examples/meeting/with.json": "98451377928213eb826689fa22e9524850fe36f1b988323c5e3103c91bf83cf1",
+  "examples/meeting/without.json": "4ed1e661822e4a4ebf780c197878586421e6f5ea4ffc7265fa3416f3125a396c",
+  "examples/release/case.json": "cbb77807ffaa98367592911127dc27647ce4a4affe82c1eb7e9dc04e1489c92d",
+  "examples/release/with.json": "8b29c0a09a5c02ddfebaed997623e2b004c5ab2bbaa920f9a69404284fcadb70",
+  "examples/release/without.json": "1531190130412fdc09709736ef6d5b1fea1aa6fd435fb270158dc90b10058f1a",
+  "skills/evidence-check/SKILL.md": "f14c44f74ffe54bf18d2759748000ec3d5b9182b97d41dfa3ec4a00af20c957b"
+}

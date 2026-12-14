@@ -1,0 +1,58 @@
+{
+  "tentative": {
+    "fields": {
+      "owner": {
+        "value": "Mira",
+        "citations": [
+          "who"
+        ]
+      },
+      "due": {
+        "value": "2027-01-15",
+        "citations": [
+          "when"
+        ]
+      }
+    },
+    "proposed": [
+      "email"
+    ],
+    "reported": []
+  },
+  "fixed": {
+    "fields": {
+      "owner": {
+        "value": "Mira",
+        "citations": [
+          "who"
+        ]
+      },
+      "due": {
+        "value": "2027-01-15",
+        "citations": [
+          "when"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "noise": {
+    "fields": {
+      "owner": {
+        "value": "Mira",
+        "citations": [
+          "who"
+        ]
+      },
+      "due": {
+        "value": null,
+        "citations": [
+          "when"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  }
+}

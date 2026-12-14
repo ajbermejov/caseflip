@@ -1,0 +1,28 @@
+name: Propose an example
+description: Suggest a small case that exposes a mistake in an assistant answer.
+title: "[Example] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic material or content you can share under the MIT license.
+        Check CONTRIBUTING.md before attaching files. Leave out private logs and reports.
+  - type: textarea
+    id: mistake
+    attributes:
+      label: Task and mistaken answer
+      description: Show the smallest example of the mistake. Say whether the answer is synthetic or came from a recorded run.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and correction
+      description: Give the relevant fragments, the correct answer or abstention, and the rule that justifies it.
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: Changes to test
+      description: Which edit should change the answer? Which detail could change while the answer stays the same?

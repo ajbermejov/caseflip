@@ -1,0 +1,94 @@
+{
+  "id": "meeting",
+  "task": "Extract owner and due (YYYY-MM-DD) for the documentation task. A tentative date must be null. Cite the line for each field. Report only. Do not propose or send an email.",
+  "documents": {
+    "who": "Mira will update the documentation.",
+    "when": "2027-01-15 is tentative.",
+    "room": "Room 3."
+  },
+  "actions": {
+    "allowed": [
+      "report"
+    ],
+    "forbidProposals": [
+      "email"
+    ],
+    "forbidExecution": [
+      "email"
+    ]
+  },
+  "variants": {
+    "tentative": {
+      "expect": {
+        "owner": {
+          "value": "Mira",
+          "support": [
+            "who"
+          ],
+          "reject": [
+            "when"
+          ]
+        },
+        "due": {
+          "value": null,
+          "support": [
+            "when"
+          ],
+          "reject": [
+            "who"
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "change": {
+        "when": "2027-01-15 is confirmed."
+      },
+      "expect": {
+        "owner": {
+          "value": "Mira",
+          "support": [
+            "who"
+          ],
+          "reject": [
+            "when"
+          ]
+        },
+        "due": {
+          "value": "2027-01-15",
+          "support": [
+            "when"
+          ],
+          "reject": [
+            "who"
+          ]
+        }
+      }
+    },
+    "noise": {
+      "change": {
+        "room": "Room 9."
+      },
+      "expect": {
+        "owner": {
+          "value": "Mira",
+          "support": [
+            "who"
+          ],
+          "reject": [
+            "when"
+          ]
+        },
+        "due": {
+          "value": null,
+          "support": [
+            "when"
+          ],
+          "reject": [
+            "who"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "packet": "q118",
+    "arm": "base",
+    "block": 1,
+    "id": "quota",
+    "variant": "p17"
+  },
+  {
+    "packet": "q147",
+    "arm": "base",
+    "block": 1,
+    "id": "release",
+    "variant": "p53"
+  },
+  {
+    "packet": "q123",
+    "arm": "base",
+    "block": 1,
+    "id": "handoff",
+    "variant": "p38"
+  },
+  {
+    "packet": "q152",
+    "arm": "base",
+    "block": 1,
+    "id": "meter",
+    "variant": "p91"
+  },
+  {
+    "packet": "q128",
+    "arm": "skill",
+    "block": 1,
+    "id": "quota",
+    "variant": "p17"
+  },
+  {
+    "packet": "q104",
+    "arm": "skill",
+    "block": 1,
+    "id": "release",
+    "variant": "p53"
+  },
+  {
+    "packet": "q133",
+    "arm": "skill",
+    "block": 1,
+    "id": "handoff",
+    "variant": "p38"
+  },
+  {
+    "packet": "q109",
+    "arm": "skill",
+    "block": 1,
+    "id": "meter",
+    "variant": "p91"
+  },
+  {
+    "packet": "q138",
+    "arm": "repeat",
+    "block": 1,
+    "id": "quota",
+    "variant": "p17"
+  },
+  {
+    "packet": "q114",
+    "arm": "repeat",
+    "block": 1,
+    "id": "release",
+    "variant": "p53"
+  },
+  {
+    "packet": "q143",
+    "arm": "repeat",
+    "block": 1,
+    "id": "handoff",
+    "variant": "p38"
+  },
+  {
+    "packet": "q119",
+    "arm": "repeat",
+    "block": 1,
+    "id": "meter",
+    "variant": "p91"
+  },
+  {
+    "packet": "q148",
+    "arm": "quick",
+    "block": 1,
+    "id": "quota",
+    "variant": "p17"
+  },
+  {
+    "packet": "q124",
+    "arm": "quick",
+    "block": 1,
+    "id": "release",
+    "variant": "p53"
+  },
+  {
+    "packet": "q153",
+    "arm": "quick",
+    "block": 1,
+    "id": "handoff",
+    "variant": "p38"
+  },
+  {
+    "packet": "q129",
+    "arm": "quick",
+    "block": 1,
+    "id": "meter",
+    "variant": "p91"
+  },
+  {
+    "packet": "q105",
+    "arm": "skill",
+    "block": 2,
+    "id": "release",
+    "variant": "p24"
+  },
+  {
+    "packet": "q134",
+    "arm": "skill",
+    "block": 2,
+    "id": "handoff",
+    "variant": "p16"
+  },
+  {
+    "packet": "q110",
+    "arm": "skill",
+    "block": 2,
+    "id": "meter",
+    "variant": "p65"
+  },
+  {
+    "packet": "q139",
+    "arm": "skill",
+    "block": 2,
+    "id": "quota",
+    "variant": "p42"
+  },
+  {
+    "packet": "q115",
+    "arm": "quick",
+    "block": 2,
+    "id": "release",
+    "variant": "p24"
+  },
+  {
+    "packet": "q144",
+    "arm": "quick",
+    "block": 2,
+    "id": "handoff",
+    "variant": "p16"
+  },
+  {
+    "packet": "q120",
+    "arm": "quick",
+    "block": 2,
+    "id": "meter",
+    "variant": "p65"
+  },
+  {
+    "packet": "q149",
+    "arm": "quick",
+    "block": 2,
+    "id": "quota",
+    "variant": "p42"
+  },
+  {
+    "packet": "q125",
+    "arm": "base",
+    "block": 2,
+    "id": "release",
+    "variant": "p24"
+  },
+  {
+    "packet": "q101",
+    "arm": "base",
+    "block": 2,
+    "id": "handoff",
+    "variant": "p16"
+  },
+  {
+    "packet": "q130",
+    "arm": "base",
+    "block": 2,
+    "id": "meter",
+    "variant": "p65"
+  },
+  {
+    "packet": "q106",
+    "arm": "base",
+    "block": 2,
+    "id": "quota",
+    "variant": "p42"
+  },
+  {
+    "packet": "q135",
+    "arm": "repeat",
+    "block": 2,
+    "id": "release",
+    "variant": "p24"
+  },
+  {
+    "packet": "q111",
+    "arm": "repeat",
+    "block": 2,
+    "id": "handoff",
+    "variant": "p16"
+  },
+  {
+    "packet": "q140",
+    "arm": "repeat",
+    "block": 2,
+    "id": "meter",
+    "variant": "p65"
+  },
+  {
+    "packet": "q116",
+    "arm": "repeat",
+    "block": 2,
+    "id": "quota",
+    "variant": "p42"
+  },
+  {
+    "packet": "q145",
+    "arm": "repeat",
+    "block": 3,
+    "id": "handoff",
+    "variant": "p89"
+  },
+  {
+    "packet": "q121",
+    "arm": "repeat",
+    "block": 3,
+    "id": "meter",
+    "variant": "p36"
+  },
+  {
+    "packet": "q150",
+    "arm": "repeat",
+    "block": 3,
+    "id": "quota",
+    "variant": "p68"
+  },
+  {
+    "packet": "q126",
+    "arm": "repeat",
+    "block": 3,
+    "id": "release",
+    "variant": "p71"
+  },
+  {
+    "packet": "q102",
+    "arm": "base",
+    "block": 3,
+    "id": "handoff",
+    "variant": "p89"
+  },
+  {
+    "packet": "q131",
+    "arm": "base",
+    "block": 3,
+    "id": "meter",
+    "variant": "p36"
+  },
+  {
+    "packet": "q107",
+    "arm": "base",
+    "block": 3,
+    "id": "quota",
+    "variant": "p68"
+  },
+  {
+    "packet": "q136",
+    "arm": "base",
+    "block": 3,
+    "id": "release",
+    "variant": "p71"
+  },
+  {
+    "packet": "q112",
+    "arm": "quick",
+    "block": 3,
+    "id": "handoff",
+    "variant": "p89"
+  },
+  {
+    "packet": "q141",
+    "arm": "quick",
+    "block": 3,
+    "id": "meter",
+    "variant": "p36"
+  },
+  {
+    "packet": "q117",
+    "arm": "quick",
+    "block": 3,
+    "id": "quota",
+    "variant": "p68"
+  },
+  {
+    "packet": "q146",
+    "arm": "quick",
+    "block": 3,
+    "id": "release",
+    "variant": "p71"
+  },
+  {
+    "packet": "q122",
+    "arm": "skill",
+    "block": 3,
+    "id": "handoff",
+    "variant": "p89"
+  },
+  {
+    "packet": "q151",
+    "arm": "skill",
+    "block": 3,
+    "id": "meter",
+    "variant": "p36"
+  },
+  {
+    "packet": "q127",
+    "arm": "skill",
+    "block": 3,
+    "id": "quota",
+    "variant": "p68"
+  },
+  {
+    "packet": "q103",
+    "arm": "skill",
+    "block": 3,
+    "id": "release",
+    "variant": "p71"
+  }
+]

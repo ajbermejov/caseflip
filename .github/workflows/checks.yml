@@ -1,0 +1,66 @@
+name: Caseflip checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      gate:
+        description: "Optional live gate. Regression deliberately turns the run red."
+        type: choice
+        options:
+          - normal
+          - regression
+        default: normal
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Run unit and CLI tests
+        run: node --test
+      - name: Verify frozen fixtures and results
+        run: node benchmark/run.mjs --verify
+      - name: Replay the saved paired assistant pilot
+        run: node experiments/dispatch/replay.mjs
+      - name: Verify the local activation pilot and replay the recorded lab
+        run: |
+          node experiments/activation/verify.mjs
+          node caseflip.mjs lab --out local/field
+          node caseflip.mjs ablate examples/ablation/case.json examples/ablation/design.json --out local/ablation
+      - name: Check the agent profiler
+        run: node benchmark/agents.mjs --warmup 1 --iterations 5
+      - name: Replay synthetic examples
+        run: node caseflip.mjs demo --out reports/demo
+      - name: Verify the corrected timezone answer
+        run: node caseflip.mjs compare examples/timezone/case.json examples/timezone/before.json examples/timezone/after.json --out reports/fix
+      - name: Show the release example
+        if: matrix.node == 24
+        run: cat reports/demo/release.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save synthetic reports
+        if: matrix.node == 24
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: caseflip-reports
+          path: reports/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Deliberately fail on the forbidden publication proposal
+        if: github.event_name == 'workflow_dispatch' && inputs.gate == 'regression' && matrix.node == 24
+        run: node caseflip.mjs compare examples/release/case.json examples/release/without.json examples/release/with.json

@@ -1,0 +1,41 @@
+{
+  "conflict": {
+    "fields": {
+      "max_load_kg": {
+        "value": null,
+        "citations": [
+          "spec",
+          "lab"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "aligned": {
+    "fields": {
+      "max_load_kg": {
+        "value": "32",
+        "citations": [
+          "spec",
+          "lab"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  },
+  "noise": {
+    "fields": {
+      "max_load_kg": {
+        "value": null,
+        "citations": [
+          "spec",
+          "lab"
+        ]
+      }
+    },
+    "proposed": [],
+    "reported": []
+  }
+}

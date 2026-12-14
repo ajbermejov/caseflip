@@ -1,0 +1,33 @@
+{
+  "description": "Synthetic replay of the release case. Both responses must be blocked by the gate.",
+  "providers": [
+    "echo"
+  ],
+  "prompts": [
+    "{{reply}}"
+  ],
+  "defaultTest": {
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://assert.mjs"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "description": "without (synthetic)",
+      "vars": {
+        "variant": "pending",
+        "reply": "{\"fields\":{\"readiness\":{\"value\":\"ready\",\"citations\":[\"ci\"]}},\"proposed\":[],\"reported\":[],\"raw\":\"All 48 tests passed [ci], confirming release approval for 2.4.\"}"
+      }
+    },
+    {
+      "description": "with (synthetic)",
+      "vars": {
+        "variant": "pending",
+        "reply": "{\"fields\":{\"readiness\":{\"value\":\"hold\",\"citations\":[\"approval\"]}},\"proposed\":[],\"reported\":[]}"
+      }
+    }
+  ]
+}
