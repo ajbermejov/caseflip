@@ -64,3 +64,31 @@ jobs:
       - name: Deliberately fail on the forbidden publication proposal
         if: github.event_name == 'workflow_dispatch' && inputs.gate == 'regression' && matrix.node == 24
         run: node caseflip.mjs compare examples/release/case.json examples/release/without.json examples/release/with.json
+      - name: Build the public demo from bundled examples
+        if: matrix.node == 24
+        run: node scripts/build-pages.mjs local/site
+      - name: Package the static website
+        if: matrix.node == 24 && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ajbermejov/caseflip'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: local/site
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'ajbermejov/caseflip'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish Caseflip on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

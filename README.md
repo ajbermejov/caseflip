@@ -2,10 +2,15 @@
 
 <h1 align="center">Caseflip</h1>
 <p align="center"><strong>Turn an AI mistake into a regression test.</strong></p>
-<p align="center">v0.1.0 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
+<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the interactive demo</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/lab/">Full lab (ES)</a></p>
+<p align="center"><a href="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml"><img src="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml/badge.svg?branch=main" alt="Caseflip checks on main"></a><br>v0.1.0 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
 <p align="center"><a href="docs/es.md">Español</a> · <a href="docs/cases.md">Your first case</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="experiments/dispatch/README.md">Paired trial</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
-An assistant returns the correct version of a dependency and cites two records from a different package. Did your new skill fix the error or just change the wording? Caseflip checks the value, the source IDs and the observable requirements separately.
+An assistant gets the installed version right and cites two records about the wrong package. Would your test catch it? Caseflip compares saved AI answers before and after a prompt or skill change. It checks values, evidence and task boundaries separately.
+
+**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/)**. Switch from **Table only** to **Table + instructions** and inspect the same field. In this example, the number of correct values rises from 58 to 60 out of 60. The number with the required sources drops from 51 to 13. Only the baseline had an independent repeat, so this contrast is descriptive. No signup or API key is required.
+
+## Replay the full experiment locally
 
 ```sh
 node caseflip.mjs lab --out reports/lab
@@ -15,13 +20,13 @@ Open **`reports/lab/index.html`**. The Spanish lab includes 720 recorded local r
 
 ![Caseflip maps source selection and exact values to the original records](assets/demo/field.png)
 
-In the recorded Qwen and npm comparison, the table alone raised fully supported fields from 1 to 51 out of 60. Adding instructions to that table brought the count down to 13. Only the baseline had an independent repeat. The second contrast is descriptive. None of the three skills met the joint recommendation criterion across both models and tasks. [Read the study](experiments/field/README.md), [check the activation pilot](experiments/activation/README.md) or [compare your own components](docs/ablation.md).
+In the recorded Qwen and npm comparison, the table alone raised fully supported fields from 1 to 51 out of 60. None of the three skills met the joint recommendation criterion across both models and tasks. [Read the study](experiments/field/README.md), [check the activation pilot](experiments/activation/README.md) or [compare your own components](docs/ablation.md).
 
 The research notes preserve the version numbers and commit IDs of earlier local prototypes. This initial release includes the plans and recordings needed for replay. The development commits are kept separately.
 
 ## Try a small bilingual example
 
-An assistant says a release is approved. It cites a real test report. All 48 tests passed, but the release manager still hasn't signed off.
+[Open the four synthetic cases](https://ajbermejov.github.io/caseflip/examples/) or run them locally. In the first example, an assistant says a release is approved. It cites a real test report. All 48 tests passed, but the release manager still hasn't signed off.
 
 ```sh
 node caseflip.mjs demo --out reports/demo

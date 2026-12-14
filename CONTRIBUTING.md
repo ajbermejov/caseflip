@@ -13,4 +13,6 @@ For bugs, include the Node version, operating system, a minimal synthetic exampl
 
 ## Report interface
 
+To reproduce the public demo, run `node scripts/build-pages.mjs local/site` with a fresh destination. Serve that directory with a static HTTP server. The builder reads the bundled recordings and synthetic examples. Never include your own reports in the Pages directory. To run the optional browser checks, use `node scripts/pages-smoke.cjs local/site`. To regenerate the social card, use `node scripts/preview.cjs local/site/lab`.
+
 With a separate developer environment providing Playwright and a Chromium browser, generate `reports/demo` using the command in the README, then run `node scripts/browser-smoke.cjs reports/demo/index.html`. Set `CHROME_BIN` to an installed Chrome executable when needed. The smoke check runs offline. It exercises both languages, narrow and wide layouts, all 22 saved demo answers, eight stage buttons, the review queue, replay and JSON exports. The optional second argument is an existing screenshot directory. Neither the CLI nor the normal test suite requires Playwright.

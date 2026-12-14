@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caseflip · Test AI answers and their sources</title>
+<meta name="description" content="Inspect real AI answers, compare instructions and check citations. A hands-on Caseflip demo using recorded responses, with no signup or API key.">
+<link rel="canonical" href="https://ajbermejov.github.io/caseflip/">
+<link rel="alternate" hreflang="es" href="https://ajbermejov.github.io/caseflip/?lang=es">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ajbermejov.github.io/caseflip/">
+<meta property="og:title" content="Caseflip · Right answer. Wrong sources.">
+<meta property="og:description" content="60 correct values. Only 13 backed by the required sources. Explore the recorded experiment in your browser.">
+<meta property="og:image" content="https://ajbermejov.github.io/caseflip/preview.png">
+<meta property="og:image:alt" content="Caseflip compares two results from a recorded npm dependency lookup.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f0">
+<link rel="stylesheet" href="./demo.css">
+<script src="./demo.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="./mark.svg" width="38" height="36" alt="">Caseflip</a>
+  <nav>
+    <a class="manual" href="https://github.com/ajbermejov/caseflip/blob/main/docs/cases.md" data-es="Crea un caso">Build a case</a>
+    <button id="lang" lang="es" aria-label="Español">ES</button>
+    <a class="github" href="https://github.com/ajbermejov/caseflip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.1 7L12 18l-6.1 3.4 1.1-7-5-5 7-1z"/></svg>GitHub ↗</a>
+  </nav>
+</header>
+<main>
+<section class="intro">
+  <div class="overline" data-es="Ensayo con respuestas guardadas   /   npm">Recorded experiment   /   npm</div>
+  <h1><span data-es="Dato correcto.">Right answer.</span> <em data-es="Citas equivocadas.">Wrong sources.</em></h1>
+  <p data-es="Caseflip compara respuestas de IA antes y después de cambiar las instrucciones. Explora qué acertó el modelo y qué consiguió justificar.">Caseflip tests AI answers before and after a change in instructions. See what the model got right and what it could back up.</p>
+</section>
+<div class="work">
+  <section class="study">
+    <div class="section"><h2 data-es="Dependencias de npm">npm dependencies</h2><span id="model"></span></div>
+    <div id="arms">
+      <button data-es="Solo tabla">Table only</button>
+      <button data-es="Tabla + instrucciones">Table + instructions</button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div><strong id="correct"></strong><small> / 60</small><span data-es="Valores correctos">Correct values</span></div>
+      <div><strong id="supported"></strong><small> / 60</small><span data-es="Con respaldo">Correct with evidence</span></div>
+    </div>
+    <div id="grid" role="group" aria-label="Recorded fields"></div>
+    <div class="legend">
+      <span><i class="ok"></i><b data-es="Verificado">Verified</b></span>
+      <span><i class="part"></i><b data-es="Sin respaldo">Unsupported</b></span>
+      <span><i class="miss"></i><b data-es="Incorrecto">Incorrect</b></span>
+    </div>
+    <p class="hint" data-es="Selecciona una marca para ver sus fuentes. Cada bloque reúne dos campos de un paquete en cinco rondas.">Pick a mark to inspect its sources. Each block shows two fields for one package across five rounds.</p>
+    <div class="links"><a class="primary" href="./lab/" data-es="Abrir laboratorio completo →">Explore full lab (ES) →</a><a href="./examples/" data-es="Ver casos sintéticos →">Try synthetic cases →</a></div>
+  </section>
+  <aside id="inspector">
+    <div class="eyebrow"><span id="place"></span><div><button id="prev" aria-label="Previous field">←</button><button id="next" aria-label="Next field">→</button></div></div>
+    <div id="record" aria-live="polite" aria-atomic="true"></div>
+  </aside>
+</div>
+<noscript>Enable JavaScript for the demo or <a href="./lab/results.md">read the results</a>.</noscript>
+<section class="note"><h2 data-es="Qué nos dicen estos resultados">What the comparison shows</h2>
+<p data-es="Con la tabla sola, 51 de 60 valores eran correctos y tenían las citas exigidas. Con instrucciones adicionales, los 60 valores eran correctos y solo 13 cumplían también el criterio de citas. Falta repetir el control de la tabla sola para saber si la diferencia se mantiene.">With the table alone, 51 of 60 values were correct and had the required citations. With added instructions, all 60 values were correct but only 13 had the required citations. The table-only condition needs an independent repeat to see if the difference holds.</p>
+<a href="https://github.com/ajbermejov/caseflip/tree/main/experiments/field" data-es="Método y datos ↗">Methods and data ↗</a>
+</section>
+</main>
+<footer><span>Caseflip v@VERSION@ · MIT</span><a href="https://github.com/ajbermejov">Alejandro Bermejo ↗</a><a href="https://github.com/ajbermejov/caseflip/issues/new?template=example.yml" data-es="Proponer un caso ↗">Suggest a case ↗</a></footer>
+<script id="sample" type="application/json">@SAMPLE@</script>
+</body></html>

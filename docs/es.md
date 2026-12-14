@@ -2,7 +2,9 @@
 
 Una respuesta puede citar un informe real y sacar de él una conclusión equivocada. Caseflip permite guardar el error y comprobar si vuelve a aparecer en otra respuesta.
 
-Necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
+[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Alterna entre **Solo tabla** y **Tabla + instrucciones**. La selección se mantiene para que puedas comparar las fuentes del mismo campo. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/).
+
+Para reproducir el ensayo en tu equipo necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
 
 ## Abre el laboratorio
 
