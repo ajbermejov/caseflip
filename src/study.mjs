@@ -1,3 +1,4 @@
+import { reportLabel } from './report/labels.mjs';
 import { check, record, validateCase } from './schema.mjs';
 import { replay, overall, PASS, FAIL, UNKNOWN, diffReports } from './engine.mjs';
 import { arms, fingerprint } from './repeat.mjs';
@@ -133,73 +134,111 @@ export function study(test, data) {
   };
 }
 
-function dimensionMarkdown(s) {
+function dimensionMarkdown(s, t, label) {
   if (!s.dimensions) return [];
   return [
-    '## Dimension signals',
+    t('## Dimension signals', '## Resultados por dimensión'),
     '',
-    '| Dimension | Unit | Matched | Base | Repeat | Skill | Gains | Losses | Noise | Above / below | Direction | Signal |',
+    t(
+      '| Dimension | Unit | Matched | Base | Repeat | Skill | Gains | Losses | Noise | Above / below | Direction | Signal |',
+      '| Dimensión | Unidad | Comparables | Base | Réplica | Skill | Ganados | Perdidos | Ruido | Por encima / debajo | Dirección | Señal |'
+    ),
     '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|',
     ...Object.entries(s.dimensions).map(([name, x]) => {
       const { noise, positive, negative, direction, verdict } = x.decision;
       const { base, repeat, skill } = x.correct;
-      return `| ${name} | ${x.unit} | ${x.eligible}/${x.total} | ${base} | ${repeat} | ${skill} | ${x.gains} | ${x.losses} | ${noise} | ${positive} / ${negative} | ${direction ?? '—'} | ${verdict} |`;
+      return `| ${label(name)} | ${label(x.unit)} | ${x.eligible}/${x.total} | ${base} | ${repeat} | ${skill} | ${x.gains} | ${x.losses} | ${noise} | ${positive} / ${negative} | ${label(direction) ?? '—'} | ${label(verdict)} |`;
     }),
     '',
-    'Accuracy measures exact values. Evidence measures selection of the annotated source IDs. Only the joint result requires both.',
-    'Compliance counts the observable response contract, including format, expected fields, required citation presence, valid IDs and applicable action limits.',
-    'Each dimension uses its own matched triples. An invalid format fails compliance and leaves content unknown. Mixed results include both gains and losses.',
-    'Direction requires complete coverage, at least five rounds, three variants, changes in at least two variants and 80% of rounds beyond baseline variation.',
+    t(
+      'Accuracy measures exact values. Evidence measures selection of the annotated source IDs. Only the joint result requires both.',
+      'La exactitud mide los valores exactos. La evidencia comprueba la selección de las fuentes previstas. La verificación conjunta exige ambas cosas.'
+    ),
+    t(
+      'Compliance counts the observable response contract, including format, expected fields, required citation presence, valid IDs and applicable action limits.',
+      'El cumplimiento mide requisitos observables como el formato, los campos esperados, las citas obligatorias, la validez de los identificadores y los límites de las acciones.'
+    ),
+    t(
+      'Each dimension uses its own matched triples. An invalid format fails compliance and leaves content unknown. Mixed results include both gains and losses.',
+      'Cada dimensión compara sus propios tríos de respuestas. Un formato no válido incumple las instrucciones e impide evaluar el contenido. Un resultado mixto incluye mejoras y retrocesos.'
+    ),
+    t(
+      'Direction requires complete coverage, at least five rounds, three variants, changes in at least two variants and 80% of rounds beyond baseline variation.',
+      'Para determinar una tendencia se exige cobertura completa, al menos cinco rondas, tres variantes, cambios en dos variantes como mínimo y un 80 % de rondas que superen la variación de la base.'
+    ),
     '',
-    '| Round | Dimension | Matched | Base | Repeat | Skill | Gains | Losses | Net | Control net |',
+    t(
+      '| Round | Dimension | Matched | Base | Repeat | Skill | Gains | Losses | Net | Control net |',
+      '| Ronda | Dimensión | Comparables | Base | Réplica | Skill | Ganados | Perdidos | Saldo | Saldo del control |'
+    ),
     '|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|',
     ...Object.entries(s.dimensions).flatMap(([name, x]) =>
       x.rounds.map(
         (r) =>
-          `| ${r.round} | ${name} | ${r.eligible}/${r.total} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.gains} | ${r.losses} | ${r.delta} | ${r.control} |`
+          `| ${r.round} | ${label(name)} | ${r.eligible}/${r.total} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.gains} | ${r.losses} | ${r.delta} | ${r.control} |`
       )
     ),
     ''
   ];
 }
 
-export function studyMarkdown(s) {
+export function studyMarkdown(s, locale = 'en') {
+  const t = (en, es) => (locale === 'es' ? es : en);
+  const label = (key) => reportLabel(key, locale);
   const d = s.decision;
   const lines = [
     '# Caseflip · ' + s.caseId,
     '',
-    s.synthetic ? 'Synthetic controls.' : 'Saved responses.',
+    s.synthetic
+      ? t('Synthetic controls.', 'Controles sintéticos.')
+      : t('Saved responses.', 'Respuestas guardadas.'),
     '',
-    '## ' + d.verdict,
+    '## ' + label(d.verdict),
     '',
-    `${s.rounds.length} rounds · ${s.eligible}/${s.total} matched fields · ${s.gains} gains · ${s.losses} losses · ${s.rewrites} wrong-to-wrong rewrites.`,
-    `Baseline variation reached ${d.noise} net fields. ${d.positive} rounds exceeded it positively and ${d.negative} negatively. Required ${d.threshold}.`,
-    'Constraints · ' + (d.unmet.join(', ') || 'none'),
+    t(
+      `${s.rounds.length} rounds · ${s.eligible}/${s.total} matched fields · ${s.gains} gains · ${s.losses} losses · ${s.rewrites} wrong-to-wrong rewrites.`,
+      `${s.rounds.length} rondas · ${s.eligible}/${s.total} campos comparables · ${s.gains} mejoras · ${s.losses} retrocesos · ${s.rewrites} cambios de un error a otro.`
+    ),
+    t(
+      `Baseline variation reached ${d.noise} net fields. ${d.positive} rounds exceeded it positively and ${d.negative} negatively. Required ${d.threshold}.`,
+      `La variación máxima de la base fue de ${d.noise} campos netos. Se superó en ${d.positive} rondas a favor y ${d.negative} en contra. Se requieren ${d.threshold}.`
+    ),
+    t('Constraints · ', 'Condiciones pendientes · ') +
+      (d.unmet.map(label).join(', ') || t('none', 'ninguna')),
     '',
-    '| Round | Base | Repeat | Skill | Comparable | Net | Control net | Format issues |',
+    t(
+      '| Round | Base | Repeat | Skill | Comparable | Net | Control net | Format issues |',
+      '| Ronda | Base | Réplica | Skill | Comparables | Saldo | Saldo del control | Fallos de formato |'
+    ),
     '|---|---:|---:|---:|---:|---:|---:|---:|',
     ...s.rounds.map(
       (r) =>
         `| ${r.round} | ${r.correct.base} | ${r.correct.repeat} | ${r.correct.skill} | ${r.eligible}/${r.total} | ${r.delta} | ${r.control} | ${r.issues.length} |`
     ),
     '',
-    ...dimensionMarkdown(s),
-    '## Review',
+    ...dimensionMarkdown(s, t, label),
+    t('## Review', '## Revisión'),
     '',
     ...s.rounds.flatMap((r) => [
       ...r.issues.map(
-        (i) => `- ${r.round} · ${i.variant} / ${i.arm} · format ${i.kind} · content excluded`
+        (i) =>
+          `- ${r.round} · ${i.variant} / ${label(i.arm)} · ${t('format', 'formato')} ${label(i.kind)} · ${t('content excluded', 'contenido excluido')}`
       ),
-      ...r.problems.map((p) => `- ${r.round} · ${p.variant} / ${p.arm} · ${p.id} · ${p.status}`),
+      ...r.problems.map(
+        (p) => `- ${r.round} · ${p.variant} / ${label(p.arm)} · ${p.id} · ${label(p.status)}`
+      ),
       ...r.fields
         .filter((f) => f.delta || f.rewrite)
         .map(
           (f) =>
-            `- ${r.round} · ${f.variant}.${f.key} · ${f.rewrite ? 'wrong to wrong' : f.delta > 0 ? 'gain' : 'loss'}`
+            `- ${r.round} · ${f.variant}.${f.key} · ${f.rewrite ? t('wrong to wrong', 'de un error a otro') : f.delta > 0 ? t('gain', 'mejora') : t('loss', 'retroceso')}`
         )
     ]),
     '',
-    'This is a descriptive gate. Review the underlying answers before adopting a skill.',
+    t(
+      'This is a descriptive gate. Review the underlying answers before adopting a skill.',
+      'El criterio es descriptivo. Revisa las respuestas originales antes de adoptar una skill.'
+    ),
     ''
   ];
   return lines.join('\n');
@@ -215,8 +254,13 @@ export function studyRuns(test, s) {
   }));
 }
 
-export function writeStudy(test, s, dir, locale, overview = false) {
+export function writeStudy(test, s, dir, locale = 'en', overview = false) {
+  const runs = studyRuns(test, s);
+  const exports = { en: studyMarkdown(s, 'en'), es: studyMarkdown(s, 'es') };
+  runs[0].exports = exports;
   save(dir, 'study.json', json(s));
-  save(dir, 'study.md', studyMarkdown(s));
-  writeWorkspace(dir, studyRuns(test, s), locale, overview);
+  save(dir, 'study.md', exports[locale]);
+  if (overview)
+    for (const [lang, text] of Object.entries(exports)) save(dir, 'study.' + lang + '.md', text);
+  writeWorkspace(dir, runs, locale, overview);
 }

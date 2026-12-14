@@ -2,17 +2,19 @@
 
 Una respuesta puede citar un informe real y sacar de él una conclusión equivocada. Caseflip permite guardar el error y comprobar si vuelve a aparecer en otra respuesta.
 
-[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Alterna entre **Solo tabla** y **Tabla + instrucciones**. La selección se mantiene para que puedas comparar las fuentes del mismo campo. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/).
+[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Alterna entre **Solo tabla** y **Tabla + instrucciones**. La selección se mantiene para que puedas comparar las fuentes del mismo campo. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
 
 Para reproducir el ensayo en tu equipo necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
 
 ## Abre el laboratorio
 
 ```sh
-node caseflip.mjs lab --out reports/caseflip
+node caseflip.mjs lab --out reports/caseflip --lang es
 ```
 
 Abre `reports/caseflip/index.html`. Elige un caso de npm o de IANA y cambia de modelo. Cada marca representa la respuesta a un campo en una ronda. Al pulsarla verás el valor, las citas recibidas y las fuentes necesarias. **Respuesta original** conserva el texto sin corregir.
+
+Puedes cambiar entre **ES** y **EN** sin perder la selección. Los informes Markdown y las descargas CSV usan el idioma elegido. Los documentos, las respuestas originales y los identificadores de los archivos JSON se conservan para que puedas reproducir cada resultado.
 
 En **Dimensiones** puedes revisar la exactitud del valor y la selección de fuentes de cada campo. El cumplimiento cuenta respuestas completas y solo incluye los requisitos que se pueden observar. Las flechas junto a un resultado mixto indican una tendencia que superó el ruido con cambios en ambos sentidos.
 

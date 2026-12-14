@@ -63,6 +63,11 @@ const assert = require('node:assert/strict');
       for (let i = 0; i < 2; i++) {
         await p.click('#lang');
         assert.equal(await p.locator('html').getAttribute('lang'), i ? 'en' : 'es');
+        assert.deepEqual(
+          await p.locator('.links a').evaluateAll((as) => as.map((a) => a.search)),
+          Array(2).fill(i ? '?lang=en' : '?lang=es')
+        );
+        assert.equal(await version(), '7.1.2');
         assert.ok(
           await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           'overflow ' + w
@@ -86,10 +91,58 @@ const assert = require('node:assert/strict');
     await p.goto(base + '?lang=es');
     assert.equal(await p.locator('html').getAttribute('lang'), 'es');
     assert.match(await text('#record'), /Citas equivocadas/);
-    await p.goto(pathToFileURL(resolve(dir, 'lab', 'index.html')).href);
-    assert.equal(await p.locator('.square').count(), 360);
-    await p.goto(pathToFileURL(resolve(dir, 'examples', 'index.html')).href);
-    assert.equal(await p.locator('.agent').count(), 8);
+    const open = (sub, lang) =>
+      p.goto(pathToFileURL(resolve(dir, sub, 'index.html')).href + '?lang=' + lang);
+    const checkLanguage = async (lang, selector) => {
+      assert.equal(await p.locator('html').getAttribute('lang'), lang);
+      assert.equal(
+        await p.locator(selector).evaluate((a) => a.href),
+        new URL('../index.html?lang=' + lang, p.url()).href
+      );
+    };
+    for (const lang of ['es', 'en']) {
+      await open('lab', lang);
+      await checkLanguage(lang, '.brand');
+      assert.equal(await p.locator('.square').count(), 360);
+      const [summary] = await Promise.all([p.waitForEvent('download'), p.click('#summary')]);
+      assert.equal(
+        require('node:fs').readFileSync(await summary.path(), 'utf8'),
+        require('node:fs').readFileSync(resolve(dir, 'lab', 'results.' + lang + '.md'), 'utf8')
+      );
+      await p.click('#components');
+      const target = await p.locator('aside a').getAttribute('href');
+      await p.goto(new URL(target, p.url()).href);
+      await checkLanguage(lang, 'header nav a:first-child');
+      for (const width of [1440, 390, 320]) {
+        await p.setViewportSize({ width, height: 900 });
+        assert.ok(
+          await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          'components ' + width
+        );
+      }
+      await p.click('header nav a[lang]');
+      await checkLanguage(lang === 'es' ? 'en' : 'es', 'header nav a:first-child');
+      await p.setViewportSize({ width: 1280, height: 940 });
+      for (const [sub, name] of [
+        ['examples', 'release'],
+        ['lab/q-npm-index-only', 'study']
+      ]) {
+        await open(sub, lang);
+        await checkLanguage(lang, '.brand a');
+        if (sub === 'examples') assert.equal(await p.locator('.agent').count(), 8);
+        await p.click('[data-do="export"]');
+        const link = p.locator('[data-do="markdown"]');
+        const [file] = await Promise.all([p.waitForEvent('download'), link.click()]);
+        assert.equal(file.suggestedFilename(), name + '.' + lang + '.md');
+        assert.equal(
+          require('node:fs').readFileSync(await file.path(), 'utf8'),
+          require('node:fs').readFileSync(resolve(dir, sub, name + '.' + lang + '.md'), 'utf8')
+        );
+        await p.keyboard.press('Escape');
+        await p.click('[data-do="lang"]');
+        await checkLanguage(lang === 'es' ? 'en' : 'es', '.brand a');
+      }
+    }
     assert.deepEqual(errors, []);
     console.log(
       'Verified both languages at 11 widths, field scores, keyboard navigation, source inspection and both demo reports.'

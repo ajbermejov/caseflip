@@ -27,7 +27,8 @@ const { pathToFileURL } = require('node:url');
     p.on('request', (req) => {
       if (/^https?:/.test(req.url())) errs.push('network');
     });
-    await p.goto(pathToFileURL(resolve(site, 'index.html')).href);
+    const base = pathToFileURL(resolve(site, 'index.html')).href;
+    await p.goto(base + '?lang=en');
     await p.evaluate(() => document.fonts.ready);
     const snap = async (name, fullPage = true) => {
       if (!shots) return;
@@ -47,6 +48,21 @@ const { pathToFileURL } = require('node:url');
       );
     };
     assert.deepEqual(errs, []);
+    const language = () => p.locator('html').getAttribute('lang');
+    const chosen = () => p.locator('.picked').getAttribute('data-cell');
+    assert.equal(await language(), 'en');
+    await snap('compare-en');
+    const start = await chosen();
+    assert.equal(await p.locator('#compare').innerText(), 'Compare');
+    const [csv] = await Promise.all([p.waitForEvent('download'), p.click('#save')]);
+    assert.match(
+      require('node:fs').readFileSync(await csv.path(), 'utf8'),
+      /"model","collection","case"/
+    );
+    await p.click('#lang');
+    assert.equal(await language(), 'es');
+    assert.equal(await chosen(), start);
+    assert.equal(await p.locator('#summary').getAttribute('href'), 'results.es.md');
     await snap('comparativa');
     assert.equal(await p.locator('.square').count(), 360);
     assert.equal(await p.locator('.picked').count(), 1);
@@ -86,10 +102,15 @@ const { pathToFileURL } = require('node:url');
     await snap('dimensiones');
     await p.click('[data-metric="compliance"]');
     assert.equal(await p.locator('.casetitle').innerText(), 'Cumplimiento');
+    await p.click('#lang');
+    assert.equal(await p.locator('.casetitle').innerText(), 'Compliance');
+    assert.match(await p.locator('aside a').getAttribute('href'), /index\.html\?lang=en$/);
+    await p.click('#lang');
     await p.click('#components');
     await p.click('[data-part="3"]');
     await snap('componentes');
     assert.match(await p.locator('aside').innerText(), /Solo descriptivo/);
+    assert.match(await p.locator('aside a').getAttribute('href'), /index\.es\.html$/);
     await p.click('#pilot');
     await snap('activacion');
     const task = await p.locator('.casetitle').innerText();
@@ -107,18 +128,20 @@ const { pathToFileURL } = require('node:url');
       await p.click('[data-var="5"]');
       assert.equal(await p.locator('.casetitle').innerText(), 'America/St_Johns');
       await resize(w);
-      for (const id of ['dimensions', 'components', 'pilot']) {
+      for (const id of ['compare', 'dimensions', 'components', 'pilot', 'path']) {
         await p.click('#' + id);
         await resize(w);
+        await p.click('#lang');
+        assert.equal(await language(), 'en');
+        await resize(w);
+        await p.click('#lang');
       }
-      await p.click('#path');
-      await resize(w);
       await p.click('#compare');
       await p.selectOption('#suite', 'npm');
       await p.selectOption('#model', 'q');
     }
     await resize(390);
-    await p.reload();
+    await p.goto(base + '?lang=es');
     await p.evaluate(() => document.fonts.ready);
     await snap('movil');
     await p.click('#path');

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { explainCheck } from './src/report/explain.mjs';
+import { reportLabel } from './src/report/labels.mjs';
 import { prepareChallenge } from './src/challenge.mjs';
 import { parseArgs } from 'node:util';
 import { readFileSync, statSync } from 'node:fs';
@@ -13,7 +15,7 @@ import { demoCases, load } from './src/examples.mjs';
 import { json, markdown, plain, freshDir, save, writeReport, writeWorkspace } from './src/reports.mjs';
 
 const help = `Caseflip · replay evidence checks locally
-  node caseflip.mjs lab [--out NEW_DIR]
+  node caseflip.mjs lab [--out NEW_DIR] [--lang en|es]
   node caseflip.mjs ablate CASE DESIGN.json [--out NEW_DIR] [--lang en|es]
   node caseflip.mjs demo [--out NEW_DIR] [--lang en|es]
   node caseflip.mjs repeat CASE SKILL [--rounds 5] [--runner ABSOLUTE_EXECUTABLE] [--out NEW_DIR] [--lang en|es]
@@ -26,28 +28,43 @@ const help = `Caseflip · replay evidence checks locally
 Use - for a pasted answer. Compare takes two JSON bundles keyed by variant.
 Check/compare exit 0 verified, 1 failed, 2 unverifiable, 3 invalid input or I/O.`;
 
+const translate = (locale) => (en, es) => (locale === 'es' ? es : en);
+
 function demo(out, locale) {
+  const t = translate(locale);
   const dir = freshDir(out);
   const runs = demoCases();
-  console.log('CASEFLIP   /   SYNTHETIC REPLAY   ·   No assistant was run.\n');
+  console.log(
+    t(
+      'CASEFLIP   /   SYNTHETIC REPLAY   ·   No assistant was run.\n',
+      'CASEFLIP   /   EJEMPLOS SINTÉTICOS   ·   No se ejecutó ningún asistente.\n'
+    )
+  );
   const r = runs[0].report.before[0];
   console.log('  ' + r.answer.raw);
   for (const check of r.checks.filter((c) => !['actions.proposed', 'actions.reported'].includes(c.id))) {
-    console.log(`  ${check.status.padEnd(13)} ${check.reason}`);
+    console.log(`  ${reportLabel(check.status, locale).padEnd(13)} ${explainCheck(check, locale)}`);
   }
-  console.log('\n  Checks by case  Improved    Regressed    Coverage gained / lost');
+  console.log(
+    t(
+      '\n  Checks by case  Improved    Regressed    Coverage gained / lost',
+      '\n  Caso            Mejoras     Retrocesos   Cobertura ganada / perdida'
+    )
+  );
   for (const { report } of runs) {
     const count = (kind) => String(report.changes.filter((x) => x.kind === kind).length);
     console.log(
       `  ${report.caseId.padEnd(16)}${count('improvement').padEnd(12)}${count('regression').padEnd(13)}${count('coverage gained')} / ${count('coverage lost')}`
     );
-    writeReport(dir, report);
+    writeReport(dir, report, locale);
   }
   writeWorkspace(dir, runs, locale);
   for (const change of runs[0].report.changes.filter((x) => x.kind === 'regression')) {
-    console.log(`\n  Regression · ${change.variant} / ${change.id} · ${change.from} → ${change.to}`);
+    console.log(
+      `\n  ${t('Regression', 'Retroceso')} · ${change.variant} / ${change.id} · ${reportLabel(change.from, locale)} → ${reportLabel(change.to, locale)}`
+    );
   }
-  console.log(`\n  Interactive report  →  ${plain(dir)}/index.html`);
+  console.log(`\n  ${t('Interactive report', 'Informe interactivo')}  →  ${plain(dir)}/index.html`);
 }
 
 function capture(dir) {
@@ -102,7 +119,7 @@ async function main() {
     return console.log('Caseflip ' + load(new URL('./package.json', import.meta.url)).version);
   if (opts.help || !cmd) return console.log(help);
   const usage = {
-    lab: [0, 'out'],
+    lab: [0, 'out', 'lang'],
     ablate: [2, 'lang', 'out'],
     demo: [0, 'out', 'lang'],
     repeat: [2, 'rounds', 'runner', 'out', 'lang'],
@@ -121,10 +138,12 @@ async function main() {
   );
   const locale = opts.lang ?? 'en';
   check(['en', 'es'].includes(locale), 'Use --lang en or --lang es');
+  const t = translate(locale);
+  const label = (key) => reportLabel(key, locale);
   if (cmd === 'demo') return demo(opts.out, locale);
   if (cmd === 'lab') {
     const { renderLab } = await import('./experiments/field/lab.mjs');
-    return renderLab(opts.out);
+    return renderLab(opts.out, undefined, locale);
   }
   if (cmd === 'capture') return capture(args[0]);
   const [file, a, b] = args;
@@ -134,9 +153,9 @@ async function main() {
     const dir = freshDir(opts.out);
     writeAblation(test, result, dir, locale);
     console.log(
-      `${result.contrasts.length} component comparisons · ${result.unisolated.length} missing controls`
+      `${result.contrasts.length} ${t('component comparisons', 'comparaciones de componentes')} · ${result.unisolated.length} ${t('missing controls', 'controles pendientes')}`
     );
-    console.log('Report → ' + plain(dir) + '/index.html');
+    console.log(t('Report → ', 'Informe → ') + plain(dir) + '/index.html');
     return;
   }
   if (cmd === 'repeat' || cmd === 'study') {
@@ -144,9 +163,16 @@ async function main() {
       target = opts.out;
     if (cmd === 'repeat') {
       const task = prepare(test, readFileSync(a, 'utf8'), Number(opts.rounds ?? 5), target);
-      console.log('Packets → ' + plain(task.folder) + '/inputs · ' + task.plan.jobs.length);
+      console.log(
+        t('Packets → ', 'Paquetes → ') + plain(task.folder) + '/inputs · ' + task.plan.jobs.length
+      );
       if (!opts.runner) {
-        console.log('Save each matching response in answers/ then run study on this folder.');
+        console.log(
+          t(
+            'Save each matching response in answers/ then run study on this folder.',
+            'Guarda cada respuesta en answers/ y ejecuta study sobre esta carpeta.'
+          )
+        );
         return;
       }
       execute(task, opts.runner);
@@ -157,14 +183,14 @@ async function main() {
     const root = freshDir(target);
     writeStudy(test, summary, root, locale);
     console.log(
-      `${summary.decision.verdict} · ${summary.eligible}/${summary.total} matched · +${summary.gains} / −${summary.losses}`
+      `${label(summary.decision.verdict)} · ${summary.eligible}/${summary.total} ${t('matched', 'comparables')} · +${summary.gains} / −${summary.losses}`
     );
     for (const [dimension, row] of Object.entries(summary.dimensions)) {
       console.log(
-        `${dimension} · ${row.decision.verdict} · ${row.correct.base} → ${row.correct.skill} / ${row.eligible} · +${row.gains} / −${row.losses}`
+        `${label(dimension)} · ${label(row.decision.verdict)} · ${row.correct.base} → ${row.correct.skill} / ${row.eligible} · +${row.gains} / −${row.losses}`
       );
     }
-    console.log('Report → ' + plain(root) + '/index.html');
+    console.log(t('Report → ', 'Informe → ') + plain(root) + '/index.html');
     return;
   }
   if (cmd === 'challenge') {
@@ -188,10 +214,10 @@ async function main() {
     });
   }
   const dir = freshDir(opts.out);
-  writeReport(dir, report);
+  writeReport(dir, report, locale);
   writeWorkspace(dir, [{ test, report }], locale);
-  console.log(markdown(report));
-  console.log('Reports → ' + plain(dir) + '/index.html');
+  console.log(markdown(report, locale));
+  console.log(t('Reports → ', 'Informes → ') + plain(dir) + '/index.html');
   const invalid = (report.after ? [...report.before, ...report.after] : [report]).some(
     (r) => !['valid', 'text'].includes(r.format.kind)
   );

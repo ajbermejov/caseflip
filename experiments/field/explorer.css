@@ -96,7 +96,7 @@ header {
 }
 button.row:hover,
 .measure:hover {
-  background: #e8ebe4;
+  background: #e7edf3;
 }
 button.row[aria-pressed='true'],
 .measure[aria-pressed='true'] {
@@ -328,5 +328,43 @@ button.row[aria-pressed='true'],
   }
   .row.three {
     grid-template-columns: 1.6fr 1fr 1fr;
+  }
+}
+#lang {
+  padding: 6px;
+  min-width: 34px;
+  font: 600 15px var(--sans);
+  color: var(--pine);
+}
+#lang:hover,
+#summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#summary {
+  color: var(--pine);
+  text-decoration: none;
+}
+.actions {
+  gap: clamp(8px, 1.2vw, 20px);
+}
+@media (max-width: 520px) {
+  #summary {
+    order: 3;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  #saveLabel {
+    display: none;
+  }
+  .actions #save svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .actions #save {
+    width: 36px;
+    justify-content: center;
   }
 }

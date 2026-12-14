@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="@LANG@"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@JSHASH@'; style-src 'sha256-@CSSHASH@'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caseflip — Laboratorio local</title>
+<title>Caseflip</title>
 <style>@STYLE@</style></head>
 <body>
 <header class="wrap">
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 39" width="38" height="36">
+<a class="brand" @HOME@><svg aria-hidden="true" viewBox="0 0 42 39" width="38" height="36">
 <path fill="currentColor" d="M1 12 13 0h28L24 17H1zM1 20h19L5 35H1z"/>
 <path fill="var(--hot)" d="m41 26-12 12H1l17-17h23zM41 18H22L37 3h4z"/>
-</svg>Caseflip</div>
+</svg>Caseflip</a>
 <nav aria-label="Vistas"><button id="compare">Comparativa</button><button id="dimensions">Dimensiones</button><button id="components">Componentes</button><button id="path">Agentes</button><button id="pilot">Activación</button></nav>
-<div class="actions"><span class="local"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="11" rx="1"/><path d="M6 17h8m-4-3v3"/></svg>Local</span>
-<button id="save" aria-label="Exportar datos de esta vista en CSV"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v11m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Exportar CSV</button></div>
+<div class="actions"><button id="lang" type="button" aria-label="Español">ES</button>
+<button id="save" aria-label="Exportar datos de esta vista en CSV"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 1v11m-4-4 4 4 4-4M3 12v5h14v-5"/></svg><span id="saveLabel">Exportar CSV</span></button></div>
 </header>
 <main class="wrap">
 <div class="lead">
-<div class="heading"><div class="eyebrow"><span id="order"></span><span class="hair"></span>@DATE@</div>
+<div class="heading"><div class="eyebrow"><span id="order"></span><span class="hair"></span><span id="date"></span></div>
 <h1><label><span id="suiteLabel"></span><svg class="down" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m1 1 9 9 9-9"/></svg>
 <select aria-label="Colección de casos" id="suite"><option value="npm">Dependencias de npm</option><option value="iana">Zonas horarias de IANA</option></select></label></h1></div>
-<label class="model"><span class="eyebrow">Modelo local</span><span class="underline"><span id="modelLabel"></span><svg class="down" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1 9 9 9-9"/></svg></span>
+<label class="model"><span class="eyebrow" id="modelTitle">Modelo local</span><span class="underline"><span id="modelLabel"></span><svg class="down" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m1 1 9 9 9-9"/></svg></span>
 <select id="model" aria-label="Modelo local"><option value="q">Qwen2.5 1.5B</option><option value="s">SmolLM2 1.7B</option></select></label>
 </div>
 <div class="sheet">
 <div class="left" id="canvas"></div>
 <aside id="inspector" aria-label="Detalles de la selección"></aside>
 </div>
-<footer><span>Caseflip <small>@VERSION@</small></span><span>Ensayo con respuestas guardadas</span><button id="meta">Método y criterios ↗</button></footer>
+<footer><span>Caseflip <small>@VERSION@</small></span><a id="summary" href="results.md">Markdown ↓</a><button id="meta">Método y criterios ↗</button></footer>
 </main>
 <dialog id="modal"><div class="dialogbar"><span class="eyebrow">Caseflip &nbsp; / &nbsp; @VERSION@</span><button id="close" aria-label="Cerrar ventana">×</button></div><div id="body"></div></dialog>
 <script id="data" type="application/json">@DATA@</script><script>@SCRIPT@</script>

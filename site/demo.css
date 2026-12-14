@@ -11,11 +11,11 @@
   font-display: swap;
 }
 :root {
-  --paper: #f7f6f0;
-  --ink: #142d2a;
+  --paper: #ffffff;
+  --ink: #102531;
   --pine: #064e44;
-  --dim: #53615b;
-  --line: #c8cec5;
+  --dim: #455664;
+  --line: #ccd5de;
   --hot: #ef522d;
   --serif: Charter, 'Iowan Old Style', Georgia, serif;
   --mono: GeistMono, Menlo, monospace;
@@ -241,7 +241,7 @@ h1 em {
   background: var(--pine);
 }
 .miss {
-  background: #d2d7ce;
+  background: #d2dbe4;
 }
 .part {
   background: repeating-linear-gradient(123deg, #ffded0, #ffded0 3px, #d54118 3px, #d54118 5px);

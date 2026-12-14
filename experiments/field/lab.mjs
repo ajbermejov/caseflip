@@ -130,49 +130,72 @@ function pack({ trials, summary: s, recordings }, groups, activation) {
     activation
   };
 }
-const labels = { accuracy: 'Exactitud', evidence: 'Selección de fuentes', compliance: 'Cumplimiento' };
-const display = {
-  recommend: 'Recomendar',
-  deterioration: 'Deterioro',
-  improvement: 'Mejora',
-  regression: 'Regresión',
-  mixed: 'Mixto',
-  inconclusive: 'Sin conclusión',
-  insufficient: 'Evidencia insuficiente',
-  blocked: 'Bloqueado',
-  descriptive: 'Descriptivo'
-};
-function markdown(s, groups) {
+function markdown(s, groups, lang, base) {
+  const t = (en, es) => (lang === 'es' ? es : en);
+  const labels = {
+    accuracy: t('Accuracy', 'Exactitud'),
+    evidence: t('Source selection', 'Selección de fuentes'),
+    compliance: t('Compliance', 'Cumplimiento')
+  };
+  const display = {
+    recommend: t('Recommend', 'Recomendar'),
+    deterioration: t('Deterioration', 'Deterioro'),
+    improvement: t('Improvement', 'Mejora'),
+    regression: t('Regression', 'Regresión'),
+    mixed: t('Mixed', 'Mixto'),
+    inconclusive: t('Inconclusive', 'Sin conclusión'),
+    insufficient: t('Insufficient evidence', 'Evidencia insuficiente'),
+    blocked: t('Blocked', 'Bloqueado'),
+    descriptive: t('Descriptive', 'Descriptivo')
+  };
+
   const signed = (n) => (n > 0 ? '+' + n : String(n));
   const format = (r) => r.correct.base + ' → ' + r.correct.skill + ' / ' + r.eligible;
   return [
-    '# Caseflip ' + version + ' · ' + (s.archived ? 'Respuestas locales archivadas' : 'Nueva recogida'),
+    '# Caseflip ' +
+      version +
+      ' · ' +
+      (s.archived
+        ? t('Archived local answers', 'Respuestas locales archivadas')
+        : t('New collection', 'Nueva recogida')),
     '',
     s.totals.answers +
-      ' respuestas · ' +
+      t(' answers · ', ' respuestas · ') +
       s.totals.valid +
-      ' válidas · ' +
+      t(' valid · ', ' válidas · ') +
       s.totals.omitted +
-      ' campos sin citas · ' +
+      t(' fields without citations · ', ' campos sin citas · ') +
       s.discrepancies.length +
-      ' discrepancias con la comprobación auxiliar.',
+      t(' discrepancies with the reference check.', ' discrepancias con la comprobación auxiliar.'),
     '',
-    '## Verificación conjunta',
+    t('## Joint verification', '## Verificación conjunta'),
     '',
-    'El criterio global exige el valor correcto y el respaldo exacto. Los casos 04–06 se reservaron para el final. Las tres skills y el control adicional comparten la ejecución sin skill y su réplica.',
+    t(
+      'The joint rule requires the exact value and the required sources. Cases 04–06 were held out. The three skills and the additional control share the same baseline run and repeat.',
+      'El criterio global exige el valor correcto y el respaldo exacto. Los casos 04–06 se reservaron para el final. Las tres skills y el control adicional comparten la ejecución sin skill y su réplica.'
+    ),
     '',
-    '| Estudio | Base → condición / campos | Ganados | Perdidos | Reserva Δ | Decisión |',
+    t(
+      '| Study | Baseline → condition / fields | Gains | Losses | Held-out Δ | Decision |',
+      '| Estudio | Base → condición / campos | Ganados | Perdidos | Reserva Δ | Decisión |'
+    ),
     '|---|---:|---:|---:|---:|---|',
     ...s.comparisons.map(
       (c) =>
-        `| [${c.id}](${c.id}/index.html) | ${format(c.full)} | ${c.full.gains} | ${c.full.losses} | ${signed(c.reserved.net)} | ${display[c.full.decision.verdict]} |`
+        `| [${c.id}](${base}${c.id}/index.html?lang=${lang}) | ${format(c.full)} | ${c.full.gains} | ${c.full.losses} | ${signed(c.reserved.net)} | ${display[c.full.decision.verdict]} |`
     ),
     '',
-    '## Resultados parciales',
+    t('## Results by dimension', '## Resultados parciales'),
     '',
-    'Exactitud y selección de fuentes cuentan campos. Cumplimiento cuenta respuestas y solo cubre requisitos observables. La selección mide si se eligieron las referencias previstas, aunque el valor sea incorrecto. Ninguna de estas medidas por separado aprueba una skill.',
+    t(
+      'Accuracy and source selection count fields. Compliance counts answers and only covers observable requirements. Source selection checks the references independently of the field value. No single dimension is sufficient to recommend a skill.',
+      'Exactitud y selección de fuentes cuentan campos. Cumplimiento cuenta respuestas y solo cubre requisitos observables. La selección mide si se eligieron las referencias previstas, aunque el valor sea incorrecto. Ninguna de estas medidas por separado aprueba una skill.'
+    ),
     '',
-    '| Estudio | Dimensión | Base → condición / comparables | Ganados | Perdidos | Rondas sobre el ruido (+ / −) | Señal |',
+    t(
+      '| Study | Dimension | Baseline → condition / matched | Gains | Losses | Rounds beyond noise (+ / −) | Signal |',
+      '| Estudio | Dimensión | Base → condición / comparables | Ganados | Perdidos | Rondas sobre el ruido (+ / −) | Señal |'
+    ),
     '|---|---|---:|---:|---:|---:|---|',
     ...s.comparisons.flatMap((c) =>
       dimensions.map((k) => {
@@ -181,45 +204,66 @@ function markdown(s, groups) {
       })
     ),
     '',
-    '## Componentes',
+    t('## Components', '## Componentes'),
     '',
-    'Cada fila compara dos condiciones que difieren en un único componente. Sin una segunda ejecución del control exacto se informa de la diferencia observada sin estimar el ruido. Falta la condición con instrucciones de index-joins sin tabla, así que no se puede aislar la aportación de la tabla en presencia de ese texto.',
+    t(
+      'Each row compares conditions differing in one component. Without a repeat of that exact control we report the difference but cannot estimate noise. A run with the index-joins instructions alone is missing, so we cannot isolate the contribution of the table when the instructions are present.',
+      'Cada fila compara dos condiciones que difieren en un único componente. Sin una segunda ejecución del control exacto se informa de la diferencia observada sin estimar el ruido. Falta la condición con instrucciones de index-joins sin tabla, así que no se puede aislar la aportación de la tabla en presencia de ese texto.'
+    ),
     '',
-    '| Grupo | Cambio | Exactitud Δ | Fuentes Δ | Cumplimiento Δ | Conjunto Δ | Decisión |',
+    t(
+      '| Group | Change | Accuracy Δ | Sources Δ | Compliance Δ | Joint Δ | Decision |',
+      '| Grupo | Cambio | Exactitud Δ | Fuentes Δ | Cumplimiento Δ | Conjunto Δ | Decisión |'
+    ),
     '|---|---|---:|---:|---:|---:|---|',
     ...Object.entries(groups).flatMap(([id, g]) =>
       g.analysis.contrasts.map(
         (c) =>
-          `| [${id}](${id}/index.html) | ${c.from} → ${c.to} | ${dimensions.map((k) => signed(c.dimensions[k].delta)).join(' | ')} | ${signed(c.overall.delta)} | ${display[c.decision.verdict]} |`
+          `| [${id}](${base}${id}/index.${lang}.html) | ${c.from} → ${c.to} | ${dimensions.map((k) => signed(c.dimensions[k].delta)).join(' | ')} | ${signed(c.overall.delta)} | ${display[c.decision.verdict]} |`
       )
     ),
     '',
-    'Los modelos pequeños respondieron en inglés con salida JSON restringida, en tareas de cruce de datos públicos. La prueba principal usa instrucciones insertadas. Los casos, campos y rondas relacionados no son observaciones independientes. Las reglas son descriptivas.',
+    t(
+      'Small models answered in English with constrained JSON output on public data lookup tasks. The main trial supplied instructions directly. Related cases, fields and rounds are dependent observations. The rules are descriptive.',
+      'Los modelos pequeños respondieron en inglés con salida JSON restringida, en tareas de cruce de datos públicos. La prueba principal usa instrucciones insertadas. Los casos, campos y rondas relacionados no son observaciones independientes. Las reglas son descriptivas.'
+    ),
     '',
-    '## Piloto independiente de selección de herramientas',
+    t('## Separate tool selection pilot', '## Piloto independiente de selección de herramientas'),
     '',
-    'Apple SystemLanguageModel seleccionó la política adecuada en ' +
+    t(
+      'Apple SystemLanguageModel selected the correct policy in ',
+      'Apple SystemLanguageModel seleccionó la política adecuada en '
+    ) +
       s.activation.auto.expectedOnly +
       '/' +
       s.activation.auto.positive +
-      ' intentos positivos. Activaciones innecesarias en controles negativos · ' +
+      t(
+        ' positive attempts. Unnecessary activations on negative controls · ',
+        ' intentos positivos. Activaciones innecesarias en controles negativos · '
+      ) +
       s.activation.auto.falseActivations +
       '/' +
       s.activation.auto.negative +
-      '. Aciertos de etiqueta exacta sobre 12 intentos por condición · base ' +
+      t(
+        '. Exact labels out of 12 attempts per condition · baseline ',
+        '. Aciertos de etiqueta exacta sobre 12 intentos por condición · base '
+      ) +
       s.activation.answers.base.correct +
-      ', automática ' +
+      t(', automatic ', ', automática ') +
       s.activation.answers.auto.correct +
-      ', forzada ' +
+      t(', forced ', ', forzada ') +
       s.activation.answers.forced.correct +
-      '. El adaptador registró las invocaciones. Este piloto no acredita la detección nativa de archivos SKILL.md.',
+      t(
+        '. The adapter recorded the calls. This pilot does not establish native discovery of SKILL.md files.',
+        '. El adaptador registró las invocaciones. Este piloto no acredita la detección nativa de archivos SKILL.md.'
+      ),
     '',
-    '[Mapa interactivo](index.html) · [Resultados legibles por máquina](results.json) · [Protocolo previo](PLAN.md)',
+    `[${t('Interactive map', 'Mapa interactivo')}](${base}index.html?lang=${lang}) · [${t('Machine-readable results', 'Resultados en JSON')}](${base}results.json) · [${t('Original protocol', 'Protocolo previo')}](${base}PLAN.md)`,
     ''
   ].join('\n');
 }
 
-export function renderLab(path, source) {
+export function renderLab(path, source, locale = 'en', publicBase = '') {
   const results = evaluate(source);
   const { trials, summary: s } = results;
   assert.deepEqual(s.discrepancies, []);
@@ -236,30 +280,36 @@ export function renderLab(path, source) {
     .split('\n')
     .map((line) => JSON.parse(line));
   const data = pack(results, groups, { ...s.activation, tests: pilotPlan.cases, records });
-  const page = html(data);
+  data.summaries = map(['en', 'es'], (lang) => markdown(s, groups, lang, publicBase));
+  const page = html(data, locale, Boolean(publicBase));
   const dir = freshDir(path);
   save(dir, 'index.html', page);
   save(dir, 'results.json', json(s));
-  save(dir, 'results.md', markdown(s, groups));
+  for (const lang of ['en', 'es']) {
+    const content = data.summaries[lang];
+    save(dir, 'results.' + lang + '.md', content);
+    if (lang === locale) save(dir, 'results.md', content);
+  }
   for (const name of ['PLAN.md', 'plan.json', 'facts.json']) save(dir, name, read(name));
-  for (const { id, test, study } of trials) writeStudy(test, study, freshDir(join(dir, id)), 'es', true);
+  for (const { id, test, study } of trials)
+    writeStudy(test, study, freshDir(join(dir, id)), locale, true);
   for (const [id, g] of Object.entries(groups)) {
     const d = freshDir(join(dir, id));
     save(d, 'case.json', json(cases[g.analysis.caseId]));
     save(d, 'design.json', json(g.design));
-    writeAblation(cases[g.analysis.caseId], g.analysis, d, 'es');
+    writeAblation(cases[g.analysis.caseId], g.analysis, d, locale, true);
   }
   console.log(
     'Caseflip ' +
       version +
       ' · ' +
       s.totals.answers +
-      ' recorded answers · ' +
+      (locale === 'es' ? ' respuestas grabadas · ' : ' recorded answers · ') +
       s.comparisons.length +
-      ' comparisons · ' +
+      (locale === 'es' ? ' comparaciones · ' : ' comparisons · ') +
       Object.values(groups).reduce((n, g) => n + g.analysis.contrasts.length, 0) +
-      ' component contrasts'
+      (locale === 'es' ? ' contrastes de componentes' : ' component contrasts')
   );
-  console.log('Report → ' + plain(dir) + '/index.html');
+  console.log((locale === 'es' ? 'Informe → ' : 'Report → ') + plain(dir) + '/index.html');
   return dir;
 }

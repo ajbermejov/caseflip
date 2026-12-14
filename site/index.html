@@ -16,8 +16,9 @@
 <meta property="og:image" content="https://ajbermejov.github.io/caseflip/preview.png">
 <meta property="og:image:alt" content="Caseflip compares two results from a recorded npm dependency lookup.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f6f0">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="./demo.css">
+<script src="./language.js" defer></script>
 <script src="./demo.js" defer></script>
 </head>
 <body>
@@ -53,14 +54,14 @@
       <span><i class="miss"></i><b data-es="Incorrecto">Incorrect</b></span>
     </div>
     <p class="hint" data-es="Selecciona una marca para ver sus fuentes. Cada bloque reúne dos campos de un paquete en cinco rondas.">Pick a mark to inspect its sources. Each block shows two fields for one package across five rounds.</p>
-    <div class="links"><a class="primary" href="./lab/" data-es="Abrir laboratorio completo →">Explore full lab (ES) →</a><a href="./examples/" data-es="Ver casos sintéticos →">Try synthetic cases →</a></div>
+    <div class="links"><a class="primary" href="./lab/" data-es="Abrir laboratorio completo →">Explore full lab →</a><a href="./examples/" data-es="Ver casos sintéticos →">Try synthetic cases →</a></div>
   </section>
   <aside id="inspector">
     <div class="eyebrow"><span id="place"></span><div><button id="prev" aria-label="Previous field">←</button><button id="next" aria-label="Next field">→</button></div></div>
     <div id="record" aria-live="polite" aria-atomic="true"></div>
   </aside>
 </div>
-<noscript>Enable JavaScript for the demo or <a href="./lab/results.md">read the results</a>.</noscript>
+<noscript>Enable JavaScript for the demo or <a href="./lab/results.md">read the results</a>. <a lang="es" href="./lab/results.es.md">Leer los resultados en español</a>.</noscript>
 <section class="note"><h2 data-es="Qué nos dicen estos resultados">What the comparison shows</h2>
 <p data-es="Con la tabla sola, 51 de 60 valores eran correctos y tenían las citas exigidas. Con instrucciones adicionales, los 60 valores eran correctos y solo 13 cumplían también el criterio de citas. Falta repetir el control de la tabla sola para saber si la diferencia se mantiene.">With the table alone, 51 of 60 values were correct and had the required citations. With added instructions, all 60 values were correct but only 13 had the required citations. The table-only condition needs an independent repeat to see if the difference holds.</p>
 <a href="https://github.com/ajbermejov/caseflip/tree/main/experiments/field" data-es="Método y datos ↗">Methods and data ↗</a>

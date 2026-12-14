@@ -1,12 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { explainCheck } from './explain.mjs';
 import { documentsFor } from '../schema.mjs';
 
 const bytes = (file) => readFileSync(new URL(file, import.meta.url));
 const text = (file) => bytes(file).toString('utf8');
 const b64 = (file) => bytes(file).toString('base64');
 const digest = (text) => createHash('sha256').update(text).digest('base64');
-const script = text('app.js');
+const script = [text('language.js'), text('download.js'), explainCheck.toString(), text('app.js')].join(
+  '\n'
+);
 const version = JSON.parse(text('../../package.json')).version;
 const fonts = ['geist', 'geist-mono'];
 const styles =
@@ -26,7 +29,8 @@ const licenses = fonts.map((name) => text('../../assets/fonts/' + name + '-OFL.t
 // is transported as inert JSON. Never interpolate a case into markup or a script.
 export function standalone(runs, locale = 'en', overview = false) {
   const data = JSON.stringify(
-    runs.map(({ report, test, study, repeat }) => ({
+    runs.map(({ report, test, study, repeat, exports }) => ({
+      exports,
       report,
       study,
       repeat,

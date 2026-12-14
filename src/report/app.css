@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --bg: #f7f6f0;
+  --bg: #f3f6f9;
   --paper: #fff;
-  --fg: #142d2a;
-  --muted: #53615b;
-  --edge: #cdd1c8;
-  --soft: #eef1e8;
+  --fg: #102531;
+  --muted: #455664;
+  --edge: #c7d1dc;
+  --soft: #eff3f7;
   --dot: #d7deec;
   --wire: #b7c1d6;
   --primary: #064e44;
-  --tint: #e1e9de;
+  --tint: #e4f2f1;
   --focus: #ef522d;
   --good: #066350;
   --green: #137360;
@@ -22,7 +22,7 @@
   color-scheme: dark;
   --bg: #0e2421;
   --paper: #15312b;
-  --fg: #f9f8ef;
+  --fg: #f5f9ff;
   --muted: #b6c8c0;
   --edge: #34524b;
   --soft: #1f3a34;

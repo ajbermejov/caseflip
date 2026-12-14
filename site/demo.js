@@ -1,8 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const { series, cases, model } = JSON.parse($('sample').textContent);
-  const opts = new URLSearchParams(location.search);
-  let es = (opts.get('lang') || navigator.language).toLowerCase().startsWith('es');
+  let es = caseflipLanguage.initial('') === 'es';
   const t = (en, spanish) => (es ? spanish : en);
   const labels = [...document.querySelectorAll('[data-es]')].map((e) => [e, e.textContent]);
   const tabs = [...$('arms').children];
@@ -86,7 +85,13 @@
     inspect();
   }
   function render() {
-    document.documentElement.lang = t('en', 'es');
+    const lang = t('en', 'es');
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.brand, .links a').forEach((link) => {
+      link.search = '?lang=' + lang;
+    });
+    document.querySelector('.manual').href =
+      'https://github.com/ajbermejov/caseflip/blob/main/docs/' + t('cases.md', 'es.md');
     document.title = t(
       'Caseflip · Test AI answers and their sources',
       'Caseflip · Evalúa respuestas de IA y sus fuentes'
@@ -130,7 +135,7 @@
   $('lang').onclick = () => {
     es = !es;
     render();
-    if (location.protocol !== 'file:') history.replaceState(null, '', '?lang=' + t('en', 'es'));
+    caseflipLanguage.select(t('en', 'es'));
   };
   render();
 })();

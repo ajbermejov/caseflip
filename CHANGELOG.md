@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased
+
+- Switch between English and Spanish in the demo, lab and report views. Keep the current selection and export results in the chosen language.
+- Use white surfaces and cool grays across the demo, reports and repository previews.
+
 ## 0.1.0 · 2026-12-14
 
 First public release candidate. Numbers in earlier research notes refer to internal prototypes.

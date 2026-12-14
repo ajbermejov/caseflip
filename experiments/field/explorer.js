@@ -1,29 +1,154 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const { answers, cases, fields, arms, models, comparisons, groups, activation, archived } = JSON.parse(
-    $('data').textContent
-  );
-  const lab = {
-    base: 'Sin skill',
-    repeat: 'Réplica',
-    'evidence-check': 'evidence-check',
-    'trace-joins': 'trace-joins',
-    'index-joins': 'index-joins',
-    'index-only': 'Solo tabla'
-  };
-  const title = {
-    range: 'Rango solicitado',
-    version: 'Versión instalada',
-    code: 'Código de país',
-    country: 'País'
-  };
-  const types = {
-    invalid: 'Formato no evaluable',
-    ok: 'Verificado',
-    part: 'Dato correcto sin respaldo',
-    miss: 'Dato incorrecto o ausente'
-  };
+  const { answers, cases, fields, arms, models, comparisons, groups, activation, archived, summaries } =
+    JSON.parse($('data').textContent);
+  let lang = caseflipLanguage.initial();
+  const t = (en, es) => (lang === 'es' ? es : en);
+  let lab, title, types, names, about, decisions, labels, descriptions, partTitle;
+  function localize() {
+    document.documentElement.lang = lang;
+    const home = document.querySelector('.brand[href]');
+    if (home) {
+      home.search = '?lang=' + lang;
+      home.setAttribute('aria-label', t('Caseflip · Back to demo', 'Caseflip · Volver a la demo'));
+    }
+    document.title = t('Caseflip · Local lab', 'Caseflip · Laboratorio local');
+    $('lang').textContent = t('ES', 'EN');
+    $('lang').lang = lang === 'es' ? 'en' : 'es';
+    $('lang').setAttribute('aria-label', t('Español', 'English'));
+    $('date').textContent = archived ? t('14 DEC 2026', '14 DIC 2026') : t('NEW RUN', 'NUEVA RECOGIDA');
+    document.querySelector('nav').setAttribute('aria-label', t('Views', 'Vistas'));
+    $('compare').textContent = t('Compare', 'Comparativa');
+    $('dimensions').textContent = t('Dimensions', 'Dimensiones');
+    $('components').textContent = t('Components', 'Componentes');
+    $('path').textContent = t('Agents', 'Agentes');
+    $('pilot').textContent = t('Activation', 'Activación');
+    $('suite').setAttribute('aria-label', t('Case collection', 'Colección de casos'));
+    $('suite').options[0].textContent = t('npm dependencies', 'Dependencias de npm');
+    $('suite').options[1].textContent = t('IANA time zones', 'Zonas horarias de IANA');
+    $('modelTitle').textContent = t('Local model', 'Modelo local');
+    $('model').setAttribute('aria-label', $('modelTitle').textContent);
+    $('saveLabel').textContent = t('Export CSV', 'Exportar CSV');
+    $('save').setAttribute(
+      'aria-label',
+      t('Export the current view as CSV', 'Exportar datos de esta vista en CSV')
+    );
+    $('inspector').setAttribute('aria-label', t('Selection details', 'Detalles de la selección'));
+    $('close').setAttribute('aria-label', t('Close window', 'Cerrar ventana'));
+    $('meta').textContent = t('Method and criteria ↗', 'Método y criterios ↗');
+    $('summary').href = 'results.' + lang + '.md';
+    $('summary').textContent = t('Report · Markdown', 'Informe · Markdown');
+    $('summary').setAttribute('download', 'caseflip-' + lang + '.md');
+    lab = {
+      base: t('No skill', 'Sin skill'),
+      repeat: t('Repeat', 'Réplica'),
+      'evidence-check': 'evidence-check',
+      'trace-joins': 'trace-joins',
+      'index-joins': 'index-joins',
+      'index-only': t('Table only', 'Solo tabla')
+    };
+
+    title = {
+      range: t('Requested range', 'Rango solicitado'),
+      version: t('Installed version', 'Versión instalada'),
+      code: t('Country code', 'Código de país'),
+      country: t('Country', 'País')
+    };
+
+    types = {
+      invalid: t('Invalid format', 'Formato no evaluable'),
+      ok: t('Verified', 'Verificado'),
+      part: t('Correct without support', 'Dato correcto sin respaldo'),
+      miss: t('Incorrect or missing', 'Dato incorrecto o ausente')
+    };
+
+    names = [
+      t('Coordination', 'Coordinación'),
+      t('Format', 'Formato'),
+      t('Value', 'Valor'),
+      t('Sources', 'Fuentes'),
+      t('Permissions', 'Permisos'),
+      t('Comparison', 'Comparación'),
+      t('Review', 'Revisión'),
+      t('Verdict', 'Dictamen')
+    ];
+
+    about = [
+      t(
+        'Coordinates local rules and sends the answer to each step in order.',
+        'Coordina las reglas locales y entrega la respuesta a cada etapa en el orden previsto.'
+      ),
+      t(
+        'Checks the answer format and confirms that the referenced records exist.',
+        'Valida el formato de la respuesta y comprueba que las referencias del caso existen.'
+      ),
+      t(
+        'Compares each field with the answer fixed before the trial.',
+        'Compara el valor de cada campo con la respuesta fijada antes del ensayo.'
+      ),
+      t(
+        'Checks that each citation exists and the set of sources supports the value.',
+        'Comprueba que cada cita existe y que el conjunto de fuentes respalda el valor indicado.'
+      ),
+      t(
+        'Reviews proposed and reported actions. These read-only tasks had no actions or execution policy.',
+        'Revisa las acciones propuestas y las declaradas. Estas tareas de lectura no incluían acciones ni una política de ejecución.'
+      ),
+      t(
+        'Compares this case with the first in the set and checks whether the expected value changed as required.',
+        'Compara este caso con el primero de su colección. Revisa si cambió el valor que debía cambiar.'
+      ),
+      t(
+        'Flags failures for correction and checks that need more evidence.',
+        'Señala qué fallos necesitan corrección y qué comprobaciones necesitan más evidencia.'
+      ),
+      t(
+        'Combines the checks for this answer. The skill recommendation uses all rounds and is computed separately.',
+        'Reúne los resultados de esta respuesta. La recomendación de la skill se calcula por separado con todas las rondas.'
+      )
+    ];
+
+    decisions = {
+      inconclusive: t('Inconclusive', 'Sin conclusión'),
+      recommend: t('Consistent improvement', 'Mejora consistente'),
+      deterioration: t('Deterioration', 'Deterioro'),
+      improvement: t('Improvement', 'Mejora'),
+      regression: t('Regression', 'Regresión'),
+      mixed: t('Mixed result', 'Resultado mixto'),
+      insufficient: t('Insufficient evidence', 'Evidencia insuficiente'),
+      blocked: t('Blocked', 'Bloqueado'),
+      descriptive: t('Descriptive only', 'Solo descriptivo')
+    };
+
+    labels = {
+      accuracy: t('Accuracy', 'Exactitud'),
+      evidence: t('Sources', 'Fuentes'),
+      compliance: t('Compliance', 'Cumplimiento')
+    };
+
+    descriptions = {
+      accuracy: t(
+        'Exact value of each field, independently of citations.',
+        'Valor exacto de cada campo, con independencia de las citas.'
+      ),
+      evidence: t(
+        'The source IDs chosen for each field. This check also runs when the value is wrong.',
+        'Conjunto de referencias elegido para cada campo. Se comprueba aunque el valor sea erróneo.'
+      ),
+      compliance: t(
+        'Format, required fields, citations with valid IDs and observable task boundaries. Counted once per answer.',
+        'Formato, campos obligatorios, presencia de citas con identificadores válidos y límites observables. Se cuenta una vez por respuesta.'
+      )
+    };
+
+    partTitle = {
+      table: t('Lookup table', 'Tabla de cruces'),
+      instructions: t('index-joins instructions', 'Texto de index-joins'),
+      'evidence-check': 'evidence-check',
+      'trace-joins': 'trace-joins'
+    };
+  }
   const esc = (x) =>
     String(x)
       .replaceAll('&', '&amp;')
@@ -59,7 +184,7 @@
       lab[a] +
       ', ' +
       variantData(v).change.Q +
-      ', ronda ' +
+      t(', round ', ', ronda ') +
       r +
       ', ' +
       title[k] +
@@ -72,7 +197,7 @@
     const head = seq(6)
       .map(
         (i) =>
-          `<button class="vlabel ${i === variant ? 'here' : ''}" data-var="${i}" aria-label="Caso ${i}, ${esc(variantData(i).change.Q)}" title="${esc(variantData(i).change.Q)}">${no(i)}</button>`
+          `<button class="vlabel ${i === variant ? 'here' : ''}" data-var="${i}" aria-label="${t('Case', 'Caso')} ${i}, ${esc(variantData(i).change.Q)}" title="${esc(variantData(i).change.Q)}">${no(i)}</button>`
       )
       .join('');
     const rows = arms
@@ -102,20 +227,21 @@
 <button class="rowname" data-arm="${a}" aria-pressed="${a === arm}">${lab[a]}</button>${groups}<span class="num">${right}</span><span class="num cited">${both}</span></div>`;
       })
       .join('');
-    return `<div class="section-top"><h2>Mapa de resultados</h2><span class="meta">6 casos <i></i> 5 rondas <i></i> 2 campos</span></div>
-<div class="legend"><span><i class="ok"></i>Verificado</span><span><i class="part"></i>Dato correcto sin respaldo</span><span><i class="miss"></i>Dato incorrecto o ausente</span></div>
+    return `<div class="section-top"><h2>${t('Results map', 'Mapa de resultados')}</h2><span class="meta">${t('6 cases', '6 casos')} <i></i> ${t('5 rounds', '5 rondas')} <i></i> ${t('2 fields', '2 campos')}</span></div>
+<div class="legend"><span><i class="ok"></i>${t('Verified', 'Verificado')}</span><span><i class="part"></i>${t('Correct without support', 'Dato correcto sin respaldo')}</span><span><i class="miss"></i>${t('Incorrect or missing', 'Dato incorrecto o ausente')}</span></div>
 <div class="matrix">
-<div class="line cols"><b>Condición</b>${head}<b>Dato</b><b>+ Cita</b></div>${rows}
+<div class="line cols"><b>${t('Condition', 'Condición')}</b>${head}<b>${t('Value', 'Dato')}</b><b>${t('+ Cite', '+ Cita')}</b></div>${rows}
 </div>
 <div class="note"><svg width="48" height="22" viewBox="0 0 48 22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="8 2" d="M0 5H48M0 17H48"/><path stroke="var(--hot)" stroke-width="8" d="M20 17h8"/></svg>
-<p>Cada bloque reúne cinco rondas de un caso. Arriba, ${title[fields[suite][0]].toLowerCase()}. Abajo, ${title[fields[suite][1]].toLowerCase()}. Selecciona una marca para ver sus fuentes.<span class="mobhelp"> Los totales incluyen los seis casos.</span></p></div>
+<p>${t('Each block shows five rounds of one case. Top row, ', 'Cada bloque reúne cinco rondas de un caso. Arriba, ')}${title[fields[suite][0]].toLowerCase()}${t('. Bottom row, ', '. Abajo, ')}${title[fields[suite][1]].toLowerCase()}${t('. Select a mark to inspect its sources.', '. Selecciona una marca para ver sus fuentes.')}<span class="mobhelp">${t(' Totals include all six cases.', ' Los totales incluyen los seis casos.')}</span></p></div>
 ${verdictBar()}`;
   }
   const stepper = (key, label) =>
-    `<div class="steps"><button data-step="${key}-" aria-label="${label} anterior">‹</button><button data-step="${key}+" aria-label="${label} siguiente">›</button></div>`;
+    `<div class="steps"><button data-step="${key}-" aria-label="${t('Previous ' + label.toLowerCase(), label + ' anterior')}">‹</button><button data-step="${key}+" aria-label="${t('Next ' + label.toLowerCase(), label + ' siguiente')}">›</button></div>`;
   function sources(ids, mode) {
     const info = variantData().change;
-    if (!ids.length) return '<p class="none">La respuesta no incluye ninguna cita.</p>';
+    if (!ids.length)
+      return `<p class="none">${t('The answer includes no citations.', 'La respuesta no incluye ninguna cita.')}</p>`;
     return [...ids]
       .sort((a, b) => Number(info[b].startsWith('LINK')) - Number(info[a].startsWith('LINK')))
       .map((id) => {
@@ -129,7 +255,7 @@ ${verdictBar()}`;
     const name = activeKey(),
       data = packet();
     if (!data.valid)
-      return `<h2 class="casetitle">Formato inválido</h2><p>El contenido queda sin evaluar. La respuesta cuenta como fallo de formato.</p><div class="bottom"><button id="original">Respuesta original ↗</button></div>`;
+      return `<h2 class="casetitle">${t('Invalid format', 'Formato inválido')}</h2><p>${t('The content cannot be assessed. The answer counts as a format failure.', 'El contenido queda sin evaluar. La respuesta cuenta como fallo de formato.')}</p><div class="bottom"><button id="original">${t('Original answer', 'Respuesta original')} ↗</button></div>`;
     const v = variantData(),
       rule = v.expect[name],
       entry = JSON.parse(data.raw).fields[name];
@@ -137,25 +263,37 @@ ${verdictBar()}`;
     const same = entry.citations.join() === rule.support.join();
     const explanation =
       st === 'ok'
-        ? 'El valor y las fuentes coinciden.'
+        ? t('The value and sources match.', 'El valor y las fuentes coinciden.')
         : st === 'part'
           ? entry.citations.length
-            ? 'El dato es correcto, pero las citas no lo justifican.'
-            : 'El dato es correcto, pero falta la fuente.'
+            ? t(
+                'The value is correct, but the citations do not support it.',
+                'El dato es correcto, pero las citas no lo justifican.'
+              )
+            : t(
+                'The value is correct, but the required source is missing.',
+                'El dato es correcto, pero falta la fuente.'
+              )
           : entry.value === null
-            ? 'El modelo se abstuvo. El dato figura en las fuentes.'
-            : 'El valor difiere de lo que indican las fuentes.';
-    return `<div class="inspecttop"><span class="eyebrow">Caso ${no(variant)} / 06</span>${stepper('case', 'Caso')}</div>
+            ? t(
+                'The model abstained. The sources contain the answer.',
+                'El modelo se abstuvo. El dato figura en las fuentes.'
+              )
+            : t(
+                'The value differs from the one in the sources.',
+                'El valor difiere de lo que indican las fuentes.'
+              );
+    return `<div class="inspecttop"><span class="eyebrow">${t('Case', 'Caso')} ${no(variant)} / 06</span>${stepper('case', t('Case', 'Caso'))}</div>
 <h2 class="casetitle">${esc(v.change.Q)}</h2>
-<div class="context"><span>${lab[arm]}</span><span>Ronda ${round} / 5</span>${stepper('round', 'Ronda')}</div>
+<div class="context"><span>${lab[arm]}</span><span>${t('Round', 'Ronda')} ${round} / 5</span>${stepper('round', t('Round', 'Ronda'))}</div>
 <div class="fieldtabs">${fields[suite].map((f, i) => `<button data-f="${i}" aria-pressed="${field === i}">${title[f]}</button>`).join('')}</div>
 <div class="value"><strong>${entry.value === null ? '∅' : esc(entry.value)}</strong>
-<span class="flag ${st}">${st === 'ok' ? '✓ Verificado' : st === 'part' ? 'Cita fallida' : 'Falló'}</span></div>
+<span class="flag ${st}">${st === 'ok' ? t('✓ Verified', '✓ Verificado') : st === 'part' ? t('Citation failed', 'Cita fallida') : t('Failed', 'Falló')}</span></div>
 <p class="why">${explanation}</p>
-<div class="proof"><div class="eyebrow">${same ? 'Fuentes citadas y requeridas' : 'Fuentes citadas'}</div>${sources(entry.citations, same ? 'good' : 'given')}
-${same ? '' : `<div class="eyebrow expected">Fuentes requeridas</div>${sources(rule.support, 'good')}`}</div>
-${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.value)}</strong></p>` : ''}
-<div class="bottom"><button id="original">Respuesta original ↗</button><button id="trace">Ver agentes ${arrow}</button></div>`;
+<div class="proof"><div class="eyebrow">${same ? t('Cited and required sources', 'Fuentes citadas y requeridas') : t('Cited sources', 'Fuentes citadas')}</div>${sources(entry.citations, same ? 'good' : 'given')}
+${same ? '' : `<div class="eyebrow expected">${t('Required sources', 'Fuentes requeridas')}</div>${sources(rule.support, 'good')}`}</div>
+${st === 'miss' ? `<p class="expect">${t('Expected value', 'Valor esperado')} &nbsp; <strong>${esc(rule.value)}</strong></p>` : ''}
+<div class="bottom"><button id="original">${t('Original answer', 'Respuesta original')} ↗</button><button id="trace">${t('View agents', 'Ver agentes')} ${arrow}</button></div>`;
   }
   const stageNames = [
     'Orchestrator',
@@ -166,26 +304,6 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
     'Adversary',
     'Auditor',
     'Reporter'
-  ];
-  const names = [
-    'Coordinación',
-    'Formato',
-    'Valor',
-    'Fuentes',
-    'Permisos',
-    'Comparación',
-    'Revisión',
-    'Dictamen'
-  ];
-  const about = [
-    'Coordina las reglas locales y entrega la respuesta a cada etapa en el orden previsto.',
-    'Valida el formato de la respuesta y comprueba que las referencias del caso existen.',
-    'Compara el valor de cada campo con la respuesta fijada antes del ensayo.',
-    'Comprueba que cada cita existe y que el conjunto de fuentes respalda el valor indicado.',
-    'Revisa las acciones propuestas y las declaradas. Estas tareas de lectura no incluían acciones ni una política de ejecución.',
-    'Compara este caso con el primero de su colección. Revisa si cambió el valor que debía cambiar.',
-    'Señala qué fallos necesitan corrección y qué comprobaciones necesitan más evidencia.',
-    'Reúne los resultados de esta respuesta. La recomendación de la skill se calcula por separado con todas las rondas.'
   ];
   function status(id) {
     const [, run, , failed, unknown] = packet().agents.find((x) => x[0] === id);
@@ -215,10 +333,10 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
             .join('')}</div>`
       )
       .join('');
-    return `<div class="section-top"><h2>Recorrido de la respuesta</h2><button id="back">← Volver al mapa</button></div>
+    return `<div class="section-top"><h2>${t('Answer workflow', 'Recorrido de la respuesta')}</h2><button id="back">${t('← Back to map', '← Volver al mapa')}</button></div>
 <div class="diagram"><svg class="paths" aria-hidden="true"></svg>${lines}</div>
-<div class="legend route"><span>✓ Ejecutado</span><span>× Fallo</span><span>? Sin verificar</span><span>– Omitido</span></div>
-<div class="note"><p>Las líneas indican qué resultados recibe cada agente. Son reglas locales de Caseflip. Esta evaluación no consulta a otro modelo.</p></div>`;
+<div class="legend route"><span>${t('✓ Completed', '✓ Ejecutado')}</span><span>${t('× Failed', '× Fallo')}</span><span>${t('? Unverified', '? Sin verificar')}</span><span>${t('– Skipped', '– Omitido')}</span></div>
+<div class="note"><p>${t('Lines show which results each agent receives. Caseflip applies local rules without calling another model.', 'Las líneas indican qué resultados recibe cada agente. Son reglas locales de Caseflip. Esta evaluación no consulta a otro modelo.')}</p></div>`;
   }
   function draw() {
     if (view !== 'path') return;
@@ -246,71 +364,66 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
     const i = stageNames.indexOf(agent),
       d = packet();
     const rows = d.checks.filter((t) => t[0] === agent);
-    const words = { value: 'Valor', citation: 'Cita', support: 'Respaldo', relation: 'Cambio' };
+    const words = {
+      value: t('Value', 'Valor'),
+      citation: t('Citation', 'Cita'),
+      support: t('Support', 'Respaldo'),
+      relation: t('Change', 'Cambio')
+    };
     const st = status(agent);
-    return `<div class="inspecttop"><span class="eyebrow">Agente ${no(i + 1)} / 08</span>${stepper('agent', 'Agente')}</div>
- <h2 class="casetitle">${agent}</h2><div class="context"><span>${esc(variantData().change.Q)}</span><span>${lab[arm]} · Ronda ${round}</span></div>
- <h3 class="agentStatus ${st}">${icons[st]} &nbsp;${{ pass: 'Ejecutado', fail: 'Fallo detectado', unknown: 'Sin verificar', skip: 'Etapa omitida' }[st]}</h3>
+    return `<div class="inspecttop"><span class="eyebrow">${t('Agent', 'Agente')} ${no(i + 1)} / 08</span>${stepper('agent', t('Agent', 'Agente'))}</div>
+ <h2 class="casetitle">${agent}</h2><div class="context"><span>${esc(variantData().change.Q)}</span><span>${lab[arm]} · ${t('Round', 'Ronda')} ${round}</span></div>
+ <h3 class="agentStatus ${st}">${icons[st]} &nbsp;${{ pass: t('Completed', 'Ejecutado'), fail: t('Failure detected', 'Fallo detectado'), unknown: t('Unverified', 'Sin verificar'), skip: t('Step skipped', 'Etapa omitida') }[st]}</h3>
  <p class="about">${about[i]}</p>
  ${rows
    .map(([, id, result]) => {
      const [key, k] = id.split('.');
-     return `<div class="detail">${title[key]} · ${words[k]} <b class="${result}">${{ failed: 'Falló', verified: 'Verificado', unverifiable: 'Sin verificar' }[result]}</b></div>`;
+     return `<div class="detail">${title[key]} · ${words[k]} <b class="${result}">${{ failed: t('Failed', 'Falló'), verified: t('Verified', 'Verificado'), unverifiable: t('Unverified', 'Sin verificar') }[result]}</b></div>`;
    })
    .join('')}
- ${agent === 'Reporter' ? `<p class="about">Ruta asignada · ${d.route}</p>` : ''}
- <div class="bottom"><button id="original">Respuesta original ↗</button><button id="map">Ver mapa ${arrow}</button></div>`;
+ ${agent === 'Reporter' ? `<p class="about">${t('Assigned route', 'Ruta asignada')} · ${{ accept: t('Accept', 'Aceptar'), block: t('Block', 'Bloquear'), review: t('Review', 'Revisar') }[d.route]}</p>` : ''}
+ <div class="bottom"><button id="original">${t('Original answer', 'Respuesta original')} ↗</button><button id="map">${t('View map', 'Ver mapa')} ${arrow}</button></div>`;
   }
   let part = 3,
     metric = 'accuracy',
     sample = 0;
   const dataFor = () => comparisons.filter((c) => c.suite === suite && c.model === model);
   const compareOne = () => dataFor().find((c) => c.arm === arm);
-  const decisions = {
-    inconclusive: 'Sin conclusión',
-    recommend: 'Mejora consistente',
-    deterioration: 'Deterioro',
-    improvement: 'Mejora',
-    regression: 'Regresión',
-    mixed: 'Resultado mixto',
-    insufficient: 'Evidencia insuficiente',
-    blocked: 'Bloqueado',
-    descriptive: 'Solo descriptivo'
-  };
   const signed = (x) => (x == null ? '—' : x > 0 ? '+' + x : String(x).replace('-', '−'));
   const tone = (x) => (x === 0 ? '' : x > 0 ? 'gain' : 'loss');
   const keys = ['accuracy', 'evidence', 'compliance'];
-  const labels = { accuracy: 'Exactitud', evidence: 'Fuentes', compliance: 'Cumplimiento' };
-  const descriptions = {
-    accuracy: 'Valor exacto de cada campo, con independencia de las citas.',
-    evidence:
-      'Conjunto de referencias elegido para cada campo. Se comprueba aunque el valor sea erróneo.',
-    compliance:
-      'Formato, campos obligatorios, presencia de citas con identificadores válidos y límites observables. Se cuenta una vez por respuesta.'
-  };
   function verdictBar() {
     const c = compareOne(),
       row = c?.full;
-    const title = c ? decisions[row.decision.verdict] + ' · ' + lab[arm] : 'Control de referencia';
+    const title = c
+      ? decisions[row.decision.verdict] + ' · ' + lab[arm]
+      : t('Baseline control', 'Control de referencia');
     const info = c
-      ? `${row.gains} ganancias y ${row.losses} pérdidas frente a la base. ${row.decision.positive} de 5 rondas superan la variación del control a favor.`
-      : 'La réplica estima cuánto cambia el resultado sin añadir instrucciones.';
-    return `<div class="verdict"><span class="verdictI ${row?.decision.verdict === 'recommend' ? 'approved' : ''}" aria-hidden="true">${row?.decision.verdict === 'recommend' ? '✓' : 'i'}</span><div><h3>${title}</h3><p>${info}</p></div><button id="rule">Ver criterio ${arrow}</button></div>`;
+      ? t(
+          `${row.gains} gains and ${row.losses} losses vs. baseline. Gains exceeded control variation in ${row.decision.positive} of 5 rounds.`,
+          `${row.gains} ganancias y ${row.losses} pérdidas frente a la base. ${row.decision.positive} de 5 rondas superan la variación del control a favor.`
+        )
+      : t(
+          'The repeat estimates variation with no change in instructions.',
+          'La réplica estima cuánto cambia el resultado sin añadir instrucciones.'
+        );
+    return `<div class="verdict"><span class="verdictI ${row?.decision.verdict === 'recommend' ? 'approved' : ''}" aria-hidden="true">${row?.decision.verdict === 'recommend' ? '✓' : 'i'}</span><div><h3>${title}</h3><p>${info}</p></div><button id="rule">${t('View rule', 'Ver criterio')} ${arrow}</button></div>`;
   }
   const netLabel = (x) => `<b class="change ${tone(x)}">${signed(x)}</b>`;
-  const href = (c) => `<a href="${c}/index.html" target="_blank" rel="noopener">Informe completo ↗</a>`;
+  const href = (c) =>
+    `<a href="${c}/${view === 'components' ? 'index.' + lang + '.html' : 'index.html?lang=' + lang}" target="_blank" rel="noopener">${t('Full report', 'Informe completo')} ↗</a>`;
   function dimensionView() {
     const c = compareOne();
-    return `<div class="section-top"><h2>Cambios por dimensión</h2><button id="rule">Ver criterio ↗</button></div>
- <p class="introtext">Selecciona una condición para comparar sus aciertos con la base. Los cambios se expresan en campos o respuestas, según la dimensión.</p>
- <div class="ledger"><div class="row cap"><span>Condición</span><span>Dato</span><span>Fuentes</span><span>Cumple</span><span>Conjunto</span></div>
+    return `<div class="section-top"><h2>${t('Changes by dimension', 'Cambios por dimensión')}</h2><button id="rule">${t('View rule', 'Ver criterio')} ↗</button></div>
+ <p class="introtext">${t('Select a condition to compare it with the baseline. Each change counts fields or answers, depending on the dimension.', 'Selecciona una condición para comparar sus aciertos con la base. Los cambios se expresan en campos o respuestas, según la dimensión.')}</p>
+ <div class="ledger"><div class="row cap"><span>${t('Condition', 'Condición')}</span><span>${t('Value', 'Dato')}</span><span>${t('Sources', 'Fuentes')}</span><span>${t('Comply', 'Cumple')}</span><span>${t('Joint', 'Conjunto')}</span></div>
  ${dataFor()
    .map(
      (z) =>
        `<button class="row" data-study="${z.arm}" aria-pressed="${z.arm === arm}"><span>${lab[z.arm]}</span>${keys.map((k) => netLabel(z.full.dimensions[k].delta)).join('')}${netLabel(z.full.net)}</button>`
    )
    .join('')}</div>
- <div class="section-top sub"><h2>${lab[arm]}</h2><span class="meta">Base → condición</span></div>
+ <div class="section-top sub"><h2>${lab[arm]}</h2><span class="meta">${t('Baseline → condition', 'Base → condición')}</span></div>
  ${keys
    .map((k) => {
      const r = c.full.dimensions[k];
@@ -324,92 +437,92 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
      return `<button data-metric="${k}" class="measure" aria-pressed="${metric === k}"><strong>${labels[k]}</strong><span>${r.correct.base} → ${r.correct.skill} / ${r.eligible}</span><span>${desc} ›</span></button>`;
    })
    .join('')}
- <div class="note"><p>Conjunto exige valor y respaldo exactos. El cumplimiento cuenta respuestas. Una mejora parcial no basta para recomendar el conjunto.</p></div>`;
+ <div class="note"><p>${t('The joint result requires both exact values and supporting evidence. Compliance counts answers. A partial gain alone cannot justify a recommendation.', 'Conjunto exige valor y respaldo exactos. El cumplimiento cuenta respuestas. Una mejora parcial no basta para recomendar el conjunto.')}</p></div>`;
   }
   function roundTable(r) {
-    return `<div class="breakdown"><div><b>Ronda</b><b>Base</b><b>Réplica</b><b>Prueba</b><b>Δ</b></div>${r.rounds.map((rr, i) => `<div><span>${no(i + 1)}</span><span>${rr.correct.base}</span><span>${rr.correct.repeat ?? '—'}</span><span>${rr.correct.skill}</span>${netLabel(rr.delta)}</div>`).join('')}</div>`;
+    return `<div class="breakdown"><div><b>${t('Round', 'Ronda')}</b><b>${t('Base', 'Base')}</b><b>${t('Repeat', 'Réplica')}</b><b>${t('Test', 'Prueba')}</b><b>Δ</b></div>${r.rounds.map((rr, i) => `<div><span>${no(i + 1)}</span><span>${rr.correct.base}</span><span>${rr.correct.repeat ?? '—'}</span><span>${rr.correct.skill}</span>${netLabel(rr.delta)}</div>`).join('')}</div>`;
   }
   function dimensionSide() {
     const c = compareOne(),
       d = c.full.dimensions[metric],
       v = d.decision;
-    return `<div class="eyebrow">${lab[arm]} / ${d.unit === 'answer' ? 'Respuestas' : 'Campos'}</div><h2 class="casetitle">${labels[metric]}</h2>
+    return `<div class="eyebrow">${lab[arm]} / ${d.unit === 'answer' ? t('Answers', 'Respuestas') : t('Fields', 'Campos')}</div><h2 class="casetitle">${labels[metric]}</h2>
  <p class="about">${descriptions[metric]}</p>
- <div class="detail">${decisions[v.verdict]}${v.verdict === 'mixed' && v.direction ? (v.direction === 'loss' ? ' · tendencia negativa' : ' · tendencia positiva') : ''}<b>+${d.gains} &nbsp; −${d.losses}</b></div>
+ <div class="detail">${decisions[v.verdict]}${v.verdict === 'mixed' && v.direction ? (v.direction === 'loss' ? t(' · downward trend', ' · tendencia negativa') : t(' · upward trend', ' · tendencia positiva')) : ''}<b>+${d.gains} &nbsp; −${d.losses}</b></div>
  ${roundTable(d)}
- <p class="about">Variación máxima de la réplica ±${v.noise}. Se superó en ${v.positive} rondas a favor y ${v.negative} en contra. Se requieren ${v.threshold} en una dirección y cambios en dos casos.</p>
- <div class="bottom">${href(c.id)}<button id="map">Ver mapa ${arrow}</button></div>`;
+ <p class="about">${t(`Maximum repeat variation ±${v.noise}. Rounds above it in favor: ${v.positive}. Against: ${v.negative}. A signal requires ${v.threshold} rounds in one direction and changes in two cases.`, `Variación máxima de la réplica ±${v.noise}. Se superó en ${v.positive} rondas a favor y ${v.negative} en contra. Se requieren ${v.threshold} en una dirección y cambios en dos casos.`)}</p>
+ <div class="bottom">${href(c.id)}<button id="map">${t('View map', 'Ver mapa')} ${arrow}</button></div>`;
   }
   const group = () => groups[model + '-' + suite];
-  const partTitle = {
-    table: 'Tabla de cruces',
-    instructions: 'Texto de index-joins',
-    'evidence-check': 'evidence-check',
-    'trace-joins': 'trace-joins'
-  };
   function componentView() {
-    return `<div class="section-top"><h2>¿Qué aporta cada parte?</h2><span class="meta">${group().contrasts.length} pares</span></div>
- <p class="introtext">El motor busca pares que solo difieren en un componente. Cada fila muestra el cambio al añadirlo. Elige una fila para ver las rondas.</p>
- <div class="ledger"><div class="row cap"><span>Se añade</span><span>Dato</span><span>Fuentes</span><span>Cumple</span><span>Conjunto</span></div>
+    return `<div class="section-top"><h2>${t('What does each part add?', '¿Qué aporta cada parte?')}</h2><span class="meta">${group().contrasts.length} ${t('pairs', 'pares')}</span></div>
+ <p class="introtext">${t('Each pair differs in just one component. The row shows the change when it is added. Select a row to inspect the rounds.', 'El motor busca pares que solo difieren en un componente. Cada fila muestra el cambio al añadirlo. Elige una fila para ver las rondas.')}</p>
+ <div class="ledger"><div class="row cap"><span>${t('Added', 'Se añade')}</span><span>${t('Value', 'Dato')}</span><span>${t('Sources', 'Fuentes')}</span><span>${t('Comply', 'Cumple')}</span><span>${t('Joint', 'Conjunto')}</span></div>
  ${group()
    .contrasts.map(
      (c, i) =>
        `<button class="row contrast" data-part="${i}" aria-pressed="${part === i}"><span>${partTitle[c.component]}<small>${lab[c.from]} → ${lab[c.to]}</small></span>${keys.map((k) => netLabel(c.dimensions[k].delta)).join('')}${netLabel(c.overall.delta)}</button>`
    )
    .join('')}</div>
- <div class="guidance"><h3>Qué queda por aislar</h3><p>Falta probar las instrucciones de index-joins sin la tabla. Ese control permitiría medir qué aporta la tabla cuando el modelo ya tiene las instrucciones.</p></div>`;
+ <div class="guidance"><h3>${t('What remains untested', 'Qué queda por aislar')}</h3><p>${t('The index-joins instructions still need a run without the table. That control would isolate the contribution of the table when the instructions are already present.', 'Falta probar las instrucciones de index-joins sin la tabla. Ese control permitiría medir qué aporta la tabla cuando el modelo ya tiene las instrucciones.')}</p></div>`;
   }
   function componentSide() {
     const c = group().contrasts[part],
       x = c.overall;
-    return `<div class="eyebrow">Contraste ${no(part + 1)} / ${no(group().contrasts.length)}</div><h2 class="casetitle">${partTitle[c.component]}</h2>
+    return `<div class="eyebrow">${t('Contrast', 'Contraste')} ${no(part + 1)} / ${no(group().contrasts.length)}</div><h2 class="casetitle">${partTitle[c.component]}</h2>
  <p class="about">${lab[c.from]} → ${lab[c.to]}</p>
- <div class="detail">Campos con respaldo<b>${x.correct.base} → ${x.correct.skill} / ${x.eligible}</b></div>
+ <div class="detail">${t('Supported fields', 'Campos con respaldo')}<b>${x.correct.base} → ${x.correct.skill} / ${x.eligible}</b></div>
  ${roundTable(x)}<h3>${decisions[c.decision.verdict]}</h3>
- <p class="about">${c.controlled ? 'La réplica usa el mismo control. El dictamen se limita al modelo y la tarea seleccionados.' : 'La tabla sola no tiene réplica. Podemos medir la diferencia, pero desconocemos la variación de ese control.'}</p>
- <div class="bottom">${href(model + '-' + suite)}<button id="map">Ver mapa ${arrow}</button></div>`;
+ <p class="about">${c.controlled ? t('The repeat uses the same control. The verdict applies to the selected model and task only.', 'La réplica usa el mismo control. El dictamen se limita al modelo y la tarea seleccionados.') : t('The table-only control has no independent repeat. We can measure the difference but cannot estimate the variation of that control.', 'La tabla sola no tiene réplica. Podemos medir la diferencia, pero desconocemos la variación de ese control.')}</p>
+ <div class="bottom">${href(model + '-' + suite)}<button id="map">${t('View map', 'Ver mapa')} ${arrow}</button></div>`;
   }
   function activationView() {
     const x = activation;
-    return `<div class="section-top"><h2>Activación automática</h2><span class="meta">${x.completed} respuestas · 2 semillas</span></div>
- <p class="introtext">Un piloto independiente mide si el asistente pidió una política y si devolvió la etiqueta exacta. Cada entrega se registró dentro de la herramienta.</p>
- <div class="callrate"><div><strong>${x.auto.expectedOnly} / ${x.auto.positive}</strong><p>Selecciones correctas</p></div><div><strong>${x.auto.falseActivations} / ${x.auto.negative}</strong><p>Activaciones innecesarias</p></div></div>
- <div class="section-top"><h2>Respuestas correctas</h2></div>
- <div class="ledger"><div class="row three cap"><span>Condición</span><span>Tareas</span><span>Controles</span></div>
- ${Object.entries({ base: 'Sin política', auto: 'Selección automática', forced: 'Política incluida' })
+    return `<div class="section-top"><h2>${t('Automatic activation', 'Activación automática')}</h2><span class="meta">${x.completed} ${t('answers · 2 seeds', 'respuestas · 2 semillas')}</span></div>
+ <p class="introtext">${t('A separate pilot measured whether the assistant requested a policy and returned the exact label. Each tool logged policy delivery.', 'Un piloto independiente mide si el asistente pidió una política y si devolvió la etiqueta exacta. Cada entrega se registró dentro de la herramienta.')}</p>
+ <div class="callrate"><div><strong>${x.auto.expectedOnly} / ${x.auto.positive}</strong><p>${t('Correct selections', 'Selecciones correctas')}</p></div><div><strong>${x.auto.falseActivations} / ${x.auto.negative}</strong><p>${t('Unnecessary activations', 'Activaciones innecesarias')}</p></div></div>
+ <div class="section-top"><h2>${t('Correct answers', 'Respuestas correctas')}</h2></div>
+ <div class="ledger"><div class="row three cap"><span>${t('Condition', 'Condición')}</span><span>${t('Tasks', 'Tareas')}</span><span>${t('Controls', 'Controles')}</span></div>
+ ${Object.entries({
+   base: t('No policy', 'Sin política'),
+   auto: t('Automatic selection', 'Selección automática'),
+   forced: t('Policy included', 'Política incluida')
+ })
    .map(
      ([k, label]) =>
        `<div class="row three"><span>${label}</span><b>${x.answers[k].correct} / ${x.answers[k].total}</b><b>${x.controls[k] ? x.controls[k].correct + ' / ' + x.controls[k].total : '—'}</b></div>`
    )
    .join('')}</div>
- <div class="guidance"><h3>Alcance del piloto</h3><p>Seis tareas ficticias de software y tres controles. Las herramientas de Apple entregaron instrucciones bajo demanda. La salida fue texto libre. No se comprobó el descubrimiento nativo de archivos SKILL.md de otros productos.</p></div>`;
+ <div class="guidance"><h3>${t('Pilot scope', 'Alcance del piloto')}</h3><p>${t('Six synthetic software tasks and three controls. Apple tools delivered instructions on demand. Answers were free text. The pilot did not test native discovery of SKILL.md files in other products.', 'Seis tareas ficticias de software y tres controles. Las herramientas de Apple entregaron instrucciones bajo demanda. La salida fue texto libre. No se comprobó el descubrimiento nativo de archivos SKILL.md de otros productos.')}</p></div>`;
   }
   function activationSide() {
     const s = activation.results[sample],
       z = activation.records.find((x) => x.id === s.id),
-      t = activation.tests.find((c) => c.id === s.id.split('/')[0]);
-    return `<div class="inspecttop"><span class="eyebrow">Solicitud ${no(sample + 1)} / ${activation.results.length}</span>${stepper('sample', 'Solicitud')}</div>
- <h2 class="casetitle">${esc(t.id)}</h2>
- <div class="context"><span>${{ base: 'Base', auto: 'Automática', forced: 'Incluida' }[s.arm]}</span><span>Semilla ${s.id.split('/')[1]}</span></div>
- <p class="about">${esc(t.prompt)}</p>
- <div class="detail">Política solicitada<b>${esc(s.delivered.join(', ') || 'Ninguna')}</b></div>
- <div class="detail">Política necesaria<b>${esc(t.target || 'Ninguna')}</b></div>
- <div class="detail">Etiqueta esperada<b>${esc(t.key)}</b></div>
- <h3 class="agentStatus ${s.correct ? 'pass' : 'fail'}">${s.correct ? '✓ Respuesta correcta' : '× Respuesta distinta'}</h3><p class="literal">${esc(z.answer ?? 'Error')}</p>
- <p class="about">Se ignoran espacios exteriores. Una frase que incluye la etiqueta sigue incumpliendo el formato solicitado.</p>
- <div class="eyebrow">Misma tarea y semilla</div><div class="fieldtabs switcher">${activation.results.map((other, i) => (other.id.split('/').slice(0, 2).join('/') === s.id.split('/').slice(0, 2).join('/') ? `<button data-sample="${i}" aria-pressed="${i === sample}">${{ base: 'Base', auto: 'Automática', forced: 'Incluida' }[other.arm]}</button>` : '')).join('')}</div>`;
+      task = activation.tests.find((c) => c.id === s.id.split('/')[0]);
+    return `<div class="inspecttop"><span class="eyebrow">${t('Request', 'Solicitud')} ${no(sample + 1)} / ${activation.results.length}</span>${stepper('sample', t('Request', 'Solicitud'))}</div>
+ <h2 class="casetitle">${esc(task.id)}</h2>
+ <div class="context"><span>${{ base: 'Base', auto: t('Automatic', 'Automática'), forced: t('Included', 'Incluida') }[s.arm]}</span><span>${t('Seed', 'Semilla')} ${s.id.split('/')[1]}</span></div>
+ <p class="about">${esc(task.prompt)}</p>
+ <div class="detail">${t('Requested policy', 'Política solicitada')}<b>${esc(s.delivered.join(', ') || t('None', 'Ninguna'))}</b></div>
+ <div class="detail">${t('Required policy', 'Política necesaria')}<b>${esc(task.target || t('None', 'Ninguna'))}</b></div>
+ <div class="detail">${t('Expected label', 'Etiqueta esperada')}<b>${esc(task.key)}</b></div>
+ <h3 class="agentStatus ${s.correct ? 'pass' : 'fail'}">${s.correct ? t('✓ Correct answer', '✓ Respuesta correcta') : t('× Answer mismatch', '× Respuesta distinta')}</h3><p class="literal">${esc(z.answer ?? 'Error')}</p>
+ <p class="about">${t('Leading and trailing spaces are ignored. A sentence containing the label still fails the required format.', 'Se ignoran espacios exteriores. Una frase que incluye la etiqueta sigue incumpliendo el formato solicitado.')}</p>
+ <div class="eyebrow">${t('Same task and seed', 'Misma tarea y semilla')}</div><div class="fieldtabs switcher">${activation.results.map((other, i) => (other.id.split('/').slice(0, 2).join('/') === s.id.split('/').slice(0, 2).join('/') ? `<button data-sample="${i}" aria-pressed="${i === sample}">${{ base: 'Base', auto: t('Automatic', 'Automática'), forced: t('Included', 'Incluida') }[other.arm]}</button>` : '')).join('')}</div>`;
   }
 
   function render() {
     $('save').hidden = view === 'pilot';
     $('order').textContent =
-      view === 'pilot' ? 'Piloto local' : 'Ensayo ' + (suite === 'npm' ? '01' : '02') + ' / 02';
+      view === 'pilot'
+        ? t('Local pilot', 'Piloto local')
+        : t('Trial ', 'Ensayo ') + (suite === 'npm' ? '01' : '02') + ' / 02';
     $('suiteLabel').innerHTML =
       view === 'pilot'
-        ? 'Selección de <em>herramientas</em>'
+        ? t('<em>Tool</em> selection', 'Selección de <em>herramientas</em>')
         : suite === 'npm'
-          ? 'Dependencias de <em>npm</em>'
-          : 'Zonas horarias de <em>IANA</em>';
+          ? t('<em>npm</em> dependencies', 'Dependencias de <em>npm</em>')
+          : t('<em>IANA</em> time zones', 'Zonas horarias de <em>IANA</em>');
     $('suite').disabled = $('model').disabled = view === 'pilot';
     $('modelLabel').textContent =
       view === 'pilot' ? 'Apple SystemLanguageModel' : models[model].replace(' Instruct', '');
@@ -439,33 +552,33 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
   function openDialog(kind) {
     const original = kind === 'original';
     $('body').innerHTML = original
-      ? `<h2>Respuesta original</h2><p>${esc(variantData().change.Q)} · ${lab[arm]} · Ronda ${round} · ${models[model]}</p>
+      ? `<h2>${t('Original answer', 'Respuesta original')}</h2><p>${esc(variantData().change.Q)} · ${lab[arm]} · ${t('Round', 'Ronda')} ${round} · ${models[model]}</p>
 <pre>${esc(packet().raw)}</pre>
-<h3>Documentos disponibles</h3>${sources(['A', 'B', 'C', 'D', 'E', 'F'], 'docs')}
-<p class="fine">Semilla ${packet().seed} · ${packet().ms} ms</p>`
-      : `<h2>Cómo leer este ensayo</h2>
-<p>Comparamos tres skills en dos tareas de búsqueda, con datos de npm 11.9.0 e IANA 2026f. Qwen2.5 y SmolLM2 generaron 720 respuestas en el Mac. Cada vista muestra 180 respuestas.</p>
-<h3>Una marca por campo</h3><p>La columna «Dato» suma los valores correctos. «+ Cita» cuenta los que además citan exactamente las fuentes necesarias. Ambas tienen un máximo de 60. Cada bloque agrupa cinco rondas de izquierda a derecha. Los casos 04 a 06 se reservaron para el final.</p>
-<h3>Condiciones</h3><p>La réplica repite la base con otra semilla. <b>evidence-check</b> añade instrucciones generales y <b>trace-joins</b> guía el cruce de fuentes. <b>index-joins</b> añade una tabla de cruces y sus propias instrucciones. «Solo tabla» aísla el efecto de esa tabla.</p>
-<h3>Cuándo recomendar una skill</h3><p>Caseflip exige evidencia completa, superar la variación máxima del control en cuatro de cinco rondas, ganar en dos casos o más y no perder ningún campo. Una lista de citas vacía cuenta como un fallo cuando el campo exige fuentes. Una fuente real sin clasificar sigue pendiente. Los fallos de formato impiden evaluar el contenido.</p>
-<p class="fine">Ensayo local · Casos en inglés con salida JSON restringida · Se usó el texto de cada skill. La pestaña Activación muestra un piloto separado con el modelo de Apple.</p>`;
+<h3>${t('Available documents', 'Documentos disponibles')}</h3>${sources(['A', 'B', 'C', 'D', 'E', 'F'], 'docs')}
+<p class="fine">${t('Seed', 'Semilla')} ${packet().seed} · ${packet().ms} ms</p>`
+      : `<h2>${t('How to read this trial', 'Cómo leer este ensayo')}</h2>
+<p>${t('We compared three skills across two lookup tasks using npm 11.9.0 and IANA 2026f. Qwen2.5 and SmolLM2 generated 720 answers on a Mac. Each view shows 180 answers.', 'Comparamos tres skills en dos tareas de búsqueda, con datos de npm 11.9.0 e IANA 2026f. Qwen2.5 y SmolLM2 generaron 720 respuestas en el Mac. Cada vista muestra 180 respuestas.')}</p>
+<h3>${t('One mark per field', 'Una marca por campo')}</h3><p>${t('Value counts exact answers. + Cite counts those that also cite the required sources. Both have a maximum of 60. Each block groups five rounds from left to right. Cases 04 to 06 were held out for the final evaluation.', 'La columna «Dato» suma los valores correctos. «+ Cita» cuenta los que además citan exactamente las fuentes necesarias. Ambas tienen un máximo de 60. Cada bloque agrupa cinco rondas de izquierda a derecha. Los casos 04 a 06 se reservaron para el final.')}</p>
+<h3>${t('Conditions', 'Condiciones')}</h3><p>${t('The repeat uses another seed for the same baseline. ', 'La réplica repite la base con otra semilla. ')}<b>evidence-check</b>${t(' adds general instructions and ', ' añade instrucciones generales y ')}<b>trace-joins</b>${t(' guides the source lookup. ', ' guía el cruce de fuentes. ')}<b>index-joins</b>${t(' adds a lookup table and its own instructions. Table only isolates the table.', ' añade una tabla de cruces y sus propias instrucciones. «Solo tabla» aísla el efecto de esa tabla.')}</p>
+<h3>${t('When to recommend a skill', 'Cuándo recomendar una skill')}</h3><p>${t('Caseflip requires complete evidence, gains beyond the maximum control variation in four out of five rounds, improvements in at least two cases and no losses. A missing required citation counts as a failure. A real but unclassified source stays unresolved. Format errors prevent content checks.', 'Caseflip exige evidencia completa, superar la variación máxima del control en cuatro de cinco rondas, ganar en dos casos o más y no perder ningún campo. Una lista de citas vacía cuenta como un fallo cuando el campo exige fuentes. Una fuente real sin clasificar sigue pendiente. Los fallos de formato impiden evaluar el contenido.')}</p>
+<p class="fine">${t('Local trial · English tasks with constrained JSON output · Each skill was supplied as text. The Activation tab shows a separate pilot with the Apple model.', 'Ensayo local · Casos en inglés con salida JSON restringida · Se usó el texto de cada skill. La pestaña Activación muestra un piloto separado con el modelo de Apple.')}</p>`;
     $('modal').showModal();
     $('modal').scrollTop = 0;
   }
   function download() {
     const rows = [
       [
-        'modelo',
-        'colección',
-        'caso',
-        'condición',
-        'ronda',
-        'campo',
-        'valor',
-        'esperado',
-        'citas',
-        'requeridas',
-        'clasificación'
+        t('model', 'modelo'),
+        t('collection', 'colección'),
+        t('case', 'caso'),
+        t('condition', 'condición'),
+        t('round', 'ronda'),
+        t('field', 'campo'),
+        t('value', 'valor'),
+        t('expected', 'esperado'),
+        t('citations', 'citas'),
+        t('required', 'requeridas'),
+        t('status', 'clasificación')
       ]
     ];
     for (const a of arms)
@@ -503,12 +616,16 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
           .join(',')
       )
       .join('\r\n');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob(['\ufeff', text], { type: 'text/csv;charset=utf-8' }));
-    link.download = 'caseflip-' + model + '-' + suite + '.csv';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    caseflipDownload(
+      'caseflip-' + model + '-' + suite + '-' + lang + '.csv',
+      '\ufeff' + text,
+      'text/csv;charset=utf-8'
+    );
   }
+  $('summary').onclick = (e) => {
+    e.preventDefault();
+    caseflipDownload($('summary').download, summaries[lang], 'text/markdown;charset=utf-8');
+  };
   $('suite').onchange = (e) => {
     suite = e.target.value;
     render();
@@ -528,6 +645,13 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
     if (['method', 'rule', 'original', 'meta'].includes(b.id)) return openDialog(b.id);
     if (b.id === 'close') return $('modal').close();
     if (b.id === 'save') return download();
+    if (b.id === 'lang') {
+      lang = t('es', 'en');
+      caseflipLanguage.select(lang);
+      localize();
+      render();
+      return;
+    }
     let focus = null;
     if (['compare', 'back', 'map'].includes(b.id)) {
       if (view === 'components' && b.id === 'map') arm = group().contrasts[part].to;
@@ -605,5 +729,6 @@ ${st === 'miss' ? `<p class="expect">Valor esperado &nbsp; <strong>${esc(rule.va
     render();
     document.querySelector('.picked').focus();
   });
+  localize();
   render();
 })();

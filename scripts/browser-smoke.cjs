@@ -35,6 +35,7 @@ async function inspect(browser, path, capture) {
   );
   assert.equal(reports.length, 4);
   const lang = await page.getAttribute('html', 'lang');
+  if (lang === 'en') await snap('english');
   if (lang !== 'es') await click('lang');
   await snap('caseflip');
   await click('theme');

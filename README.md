@@ -2,13 +2,13 @@
 
 <h1 align="center">Caseflip</h1>
 <p align="center"><strong>Turn an AI mistake into a regression test.</strong></p>
-<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the interactive demo</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/lab/">Full lab (ES)</a></p>
+<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the interactive demo</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/lab/?lang=en">Full lab</a></p>
 <p align="center"><a href="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml"><img src="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml/badge.svg?branch=main" alt="Caseflip checks on main"></a><br>v0.1.0 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
 <p align="center"><a href="docs/es.md">Español</a> · <a href="docs/cases.md">Your first case</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="experiments/dispatch/README.md">Paired trial</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
 An assistant gets the installed version right and cites two records about the wrong package. Would your test catch it? Caseflip compares saved AI answers before and after a prompt or skill change. It checks values, evidence and task boundaries separately.
 
-**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/)**. Switch from **Table only** to **Table + instructions** and inspect the same field. In this example, the number of correct values rises from 58 to 60 out of 60. The number with the required sources drops from 51 to 13. Only the baseline had an independent repeat, so this contrast is descriptive. No signup or API key is required.
+**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Switch from **Table only** to **Table + instructions** and inspect the same field. In this example, the number of correct values rises from 58 to 60 out of 60. The number with the required sources drops from 51 to 13. Only the baseline had an independent repeat, so this contrast is descriptive. No signup or API key is required.
 
 ## Replay the full experiment locally
 
@@ -16,7 +16,7 @@ An assistant gets the installed version right and cites two records about the wr
 node caseflip.mjs lab --out reports/lab
 ```
 
-Open **`reports/lab/index.html`**. The Spanish lab includes 720 recorded local responses, three skills, two assistant models and a table-only control. Pick a mark to trace a result to the evidence. Switch models or data sets and inspect the five rounds. **Activación** opens a separate 48-response on-device tool-selection pilot. Both replays work offline with Node.js 22+ and no installation, API keys or model downloads.
+Open **`reports/lab/index.html`**. The lab is available in English and Spanish. It includes 720 recorded local responses, three skills, two assistant models and a table-only control. Pick a mark to trace a result to the evidence. Switch models or data sets and inspect the five rounds. **Activation** opens a separate 48-response on-device tool-selection pilot. The language switch keeps the selected case, and the CSV and Markdown exports use the selected language. Source material and recorded answers stay in their original language. Both replays work offline with Node.js 22+ and no installation, API keys or model downloads.
 
 ![Caseflip maps source selection and exact values to the original records](assets/demo/field.png)
 
@@ -26,7 +26,7 @@ The research notes preserve the version numbers and commit IDs of earlier local 
 
 ## Try a small bilingual example
 
-[Open the four synthetic cases](https://ajbermejov.github.io/caseflip/examples/) or run them locally. In the first example, an assistant says a release is approved. It cites a real test report. All 48 tests passed, but the release manager still hasn't signed off.
+[Open the four synthetic cases](https://ajbermejov.github.io/caseflip/examples/?lang=en) or run them locally. In the first example, an assistant says a release is approved. It cites a real test report. All 48 tests passed, but the release manager still hasn't signed off.
 
 ```sh
 node caseflip.mjs demo --out reports/demo

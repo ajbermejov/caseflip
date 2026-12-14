@@ -3,7 +3,7 @@
   --accent: #0b6155;
   --wire: #8e9f95;
   --dot: #c5d3c9;
-  --ink: #142d2a;
+  --ink: #102531;
 }
 :root[data-theme='dark'] {
   --accent: #ace4c5;
@@ -174,7 +174,7 @@ h1:has(select:focus-visible) {
 }
 .agent[data-id='Orchestrator'] .agentIcon {
   background: #ffffff18;
-  color: #f7f6f0;
+  color: #ffffff;
 }
 .agent[data-id='Orchestrator'] small {
   color: #c1d5ca;

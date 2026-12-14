@@ -2,16 +2,17 @@
 import { readFileSync, readdirSync, copyFileSync, chmodSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { demoCases } from '../src/examples.mjs';
 import assert from 'node:assert/strict';
-import { freshDir, save } from '../src/reports.mjs';
+import { freshDir, save, writeReport, writeWorkspace } from '../src/reports.mjs';
 import { renderLab } from '../experiments/field/lab.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = freshDir(process.argv[2]);
 const read = (file) => readFileSync(file, 'utf8');
 const readAsset = (file) => read(join(root, file));
-const lab = renderLab(join(dir, 'lab'));
+const lab = renderLab(join(dir, 'lab'), undefined, 'en', 'https://ajbermejov.github.io/caseflip/lab/');
 const labPage = read(join(lab, 'index.html'));
 const embedded = labPage.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);
 const { archived, answers, fields, cases, models } = JSON.parse(embedded[1]);
@@ -56,7 +57,13 @@ save(
   readAsset('site/index.html')
     .replace('@SAMPLE@', () => data)
     .replaceAll('@VERSION@', version)
+    .replace(/\.\/(demo\.css|demo\.js|language\.js)"/g, (_, file) => {
+      const source = readAsset(file === 'language.js' ? 'src/report/language.js' : 'site/' + file);
+      const hash = createHash('sha256').update(source).digest('hex').slice(0, 12);
+      return './' + file + '?v=' + hash + '"';
+    })
 );
+copyFileSync(join(root, 'src/report/language.js'), join(dir, 'language.js'));
 for (const file of ['demo.css', 'demo.js']) copyFileSync(join(root, 'site', file), join(dir, file));
 for (const file of [
   'brand/mark.svg',
@@ -68,7 +75,10 @@ for (const file of [
   copyFileSync(join(root, 'assets', file), join(dir, file.split('/')[1]));
 }
 copyFileSync(join(root, 'assets/brand/preview.png'), join(dir, 'preview.png'));
-execFileSync(process.execPath, [join(root, 'caseflip.mjs'), 'demo', '--out', join(dir, 'examples')]);
+const examples = freshDir(join(dir, 'examples'));
+const runs = demoCases();
+for (const { report } of runs) writeReport(examples, report);
+writeWorkspace(examples, runs, 'en', true);
 save(
   dir,
   'robots.txt',

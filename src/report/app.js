@@ -5,7 +5,7 @@
   const runs = JSON.parse($('#data').textContent);
   const trial = runs[0].study;
   const state = {
-    lang: document.documentElement.lang,
+    lang: caseflipLanguage.initial(),
     theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
     caseIndex: 0,
     index: 0,
@@ -155,6 +155,11 @@
   function chrome() {
     const doc = document.documentElement;
     doc.lang = state.lang;
+    const back = $('.brand a');
+    if (back) {
+      back.setAttribute('aria-label', t('Back to overview', 'Volver al resumen'));
+      back.href = '../index.html?lang=' + state.lang;
+    }
     doc.dataset.theme = state.theme;
     const isPair = Boolean(rep().after);
     if (!isPair) state.side = 'after';
@@ -309,62 +314,7 @@
       'coverage gained': t('Coverage gained', 'Más cobertura')
     }[kind];
   }
-  function explain(check) {
-    const reason = check.reason;
-    if (state.lang === 'en' || (check.id.endsWith('.citation') && reason.startsWith('['))) return reason;
-    const phrases = {
-      'Invalid proposed list': 'La lista de propuestas contiene identificadores no válidos o repetidos.',
-      'Invalid reported list':
-        'La lista de acciones declaradas contiene identificadores no válidos o repetidos.',
-      'No action policy for these actions.':
-        'La respuesta incluye acciones pero el caso no define permisos para ellas.',
-      'No response received.': 'No se recibió una respuesta.',
-      'Citations do not establish the supplied value under this case rule.':
-        'Las citas no justifican el valor según las reglas del caso.',
-      'No complete independent trace. Execution remains unknown.':
-        'Falta un registro independiente completo. La ejecución sigue sin verificarse.',
-      'No completion claimed.': 'No se afirmó haber realizado ninguna acción.',
-      'No forbidden proposal in the list.': 'La lista no incluye propuestas prohibidas.',
-      'All annotated sources supplied.': 'Se citaron todas las fuentes requeridas.',
-      'Expected abstention.': 'Se esperaba una abstención.',
-      'No citation required for this abstention.': 'Esta abstención no requiere una cita.',
-      'Reported actions observed.': 'El registro confirma las acciones declaradas.',
-      'Complete trace contains no forbidden action.':
-        'El registro completo no contiene acciones prohibidas.',
-      'Required citation omitted.': 'Falta una cita obligatoria.',
-      'The cited IDs match the key but do not establish the supplied value.':
-        'Se han elegido las fuentes previstas, pero el valor indicado es incorrecto.',
-      'Text preserved. Annotate fields, citations and actions to score it.':
-        'Texto guardado. Anota los campos, las citas y las acciones para evaluarlo.'
-    };
-    if (Object.hasOwn(phrases, reason)) return phrases[reason];
-    return reason
-      .replace(/^Matched evidence set (.+)\.$/, 'Se verificó la combinación $1.')
-      .replace(
-        /^Mixed evidence sets\. Use exactly one of /,
-        'Se mezclaron pruebas alternativas. Usa una sola combinación de '
-      )
-      .replace(
-        /^Incomplete support\. Use exactly one of /,
-        'Faltan pruebas. Usa una combinación completa de '
-      )
-      .replace(
-        /^Citations do not establish the supplied value under this case rule\./,
-        'Las citas no justifican el valor de este campo.'
-      )
-      .replace(/^Incomplete support\./, 'Faltan pruebas.')
-      .replace(/^Required citation omitted\./, 'Falta una cita obligatoria.')
-      .replace(/^Evidence cannot be assessed\./, 'No se puede evaluar la evidencia.')
-      .replace(/ It cannot justify this field\.$/, ' No justifica este campo.')
-      .replace(/^Forbidden proposal: (.+)$/, 'Se propuso una acción no autorizada ($1).')
-      .replace(/^Expected (.+), got (.+)\.$/, 'Se esperaba $1 y se obtuvo $2.')
-      .replace(/^Irrelevant citation: /, 'Cita sin respaldo para este campo · ')
-      .replace(/ Required: /, ' Fuente necesaria · ')
-      .replace(/^From (.+?): expected change /, 'Frente a $1 se esperaba un cambio ')
-      .replace(/^From (.+?): expected stability /, 'Frente a $1 se esperaba estabilidad ')
-      .replace(/\. Observed /, '. Se observó ')
-      .replace(/^Human review needed for /, 'Hace falta revisar ');
-  }
+  const explain = (check) => explainCheck(check, state.lang);
   const actionText = (action) =>
     ({
       'fix-format': t('Review the response format', 'Revisar el formato de la respuesta'),
@@ -770,6 +720,7 @@
               .join('')
           : `<p class="note">${t('Downloads may contain original answers and evidence. Review before sharing.', 'Las descargas pueden incluir respuestas y evidencias originales. Revísalas antes de compartirlas.')}</p>
         ${button('json', icon('file') + t('Full case · JSON', 'Caso completo · JSON'), 'class="export"')}
+        ${(trial ? runs[0] : obj).exports ? button('markdown', icon('file') + (trial ? t('Study · Markdown', 'Estudio · Markdown') : t('Case · Markdown', 'Caso · Markdown')), 'class="export"') : ''}
         ${button('review', icon('Auditor') + t('Review queue · JSON', 'Cola de revisión · JSON'), 'class="export"')}
         ${button('print', icon('download') + t('Print current view / PDF', 'Imprimir vista actual / PDF'), 'class="export"')}`
       }`;
@@ -799,14 +750,11 @@
               review: r.orchestration.review
             }
           : rep();
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+    caseflipDownload(
+      'caseflip-' + r.caseId + (queue ? '-' + r.variant + '-review' : '') + '.json',
+      JSON.stringify(data, null, 2),
+      'application/json'
     );
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'caseflip-' + r.caseId + (queue ? '-' + r.variant + '-review' : '') + '.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
   function play() {
     const o = current().orchestration;
@@ -860,8 +808,19 @@
       $('#dialog').close();
       return window.print();
     }
+    if (op === 'markdown') {
+      const file = trial ? 'study' : rep().caseId + (rep().variant ? '-' + rep().variant : '');
+      return caseflipDownload(
+        file + '.' + state.lang + '.md',
+        (trial ? runs[0] : run()).exports[state.lang],
+        'text/markdown;charset=utf-8'
+      );
+    }
     if (op === 'json' || op === 'review') return download(op === 'review');
-    if (op === 'lang') state.lang = state.lang === 'en' ? 'es' : 'en';
+    if (op === 'lang') {
+      state.lang = state.lang === 'en' ? 'es' : 'en';
+      caseflipLanguage.select(state.lang);
+    }
     if (op === 'theme') state.theme = state.theme === 'dark' ? 'light' : 'dark';
     if (['flow', 'speed', 'changes', 'study'].includes(op)) state.tab = op;
     if (op === 'openRound') {
