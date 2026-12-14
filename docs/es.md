@@ -4,17 +4,28 @@ Una respuesta puede citar un informe real y sacar de él una conclusión equivoc
 
 [Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) desde el navegador. Compara **Solo tabla** y **Con instrucciones**. Selecciona un campo y alterna entre **Fuentes citadas** y **Fuentes exigidas** para ver qué documentos respaldan cada respuesta. También puedes abrir el [laboratorio completo](https://ajbermejov.github.io/caseflip/lab/?lang=es) y los [cuatro ejemplos sintéticos](https://ajbermejov.github.io/caseflip/examples/?lang=es).
 
-Para reproducir el ensayo en tu equipo necesitas Node.js 22 o posterior. Abre una terminal en la carpeta del proyecto. La demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
+| Los mismos 60 campos de dependencias de npm con Qwen2.5 1.5B | Solo tabla | Con instrucciones |
+|---|---:|---:|
+| Dato correcto | 58 | 60 |
+| Dato correcto **y** fuentes exigidas | 51 | 13 |
+
+Con las instrucciones hubo dos aciertos más en el dato y 38 campos menos con el dato correcto y las fuentes exigidas. Solo se repitió de forma independiente la condición de referencia. La comparación describe este ensayo.
+
+**¿Es tu primera contribución?** [Elige una tarea abierta](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [propón un ejemplo](https://github.com/ajbermejov/caseflip/issues/new?template=ejemplo.yml) o consulta la [guía de colaboración](../CONTRIBUTING.md#primera-contribución). Puedes participar en español o en inglés.
 
 En la portada, el color menta identifica la referencia y el coral identifica la variante con instrucciones. La forma de las marcas distingue los aciertos con respaldo, los aciertos sin respaldo y los errores. Caseflip usa IBM Plex Sans para los textos y la marca, IBM Plex Mono para los datos y Barlow Condensed para los titulares. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
 
 ## Abre el laboratorio
 
+Necesitas Git y Node.js 22 o posterior. Si ya tienes el código, ejecuta solo la última línea desde la carpeta del proyecto. Elige una carpeta de salida nueva para cada ejecución. Una vez descargado el proyecto, la demo y las pruebas funcionan sin instalar dependencias, sin claves y sin conexión.
+
 ```sh
+git clone https://github.com/ajbermejov/caseflip.git
+cd caseflip
 node caseflip.mjs lab --out reports/caseflip --lang es
 ```
 
-Abre `reports/caseflip/index.html`. Elige un caso de npm o de IANA y cambia de modelo. Cada marca representa la respuesta a un campo en una ronda. Al pulsarla verás el valor, las citas recibidas y las fuentes necesarias. **Respuesta original** conserva el texto sin corregir.
+Abre `reports/caseflip/index.html`. Para reproducir la tabla anterior, elige **Qwen2.5 1.5B** y **Dependencias de npm**. En **Componentes**, selecciona **Solo tabla → index-joins**. El laboratorio reúne 720 respuestas guardadas de dos modelos. Cada marca representa la respuesta a un campo en una ronda. Al pulsarla verás el valor, las citas recibidas y las fuentes necesarias. **Respuesta original** conserva el texto sin corregir.
 
 Puedes cambiar entre **ES** y **EN** sin perder la selección. Los informes Markdown y las descargas CSV usan el idioma elegido. Los documentos, las respuestas originales y los identificadores de los archivos JSON se conservan para que puedas reproducir cada resultado.
 

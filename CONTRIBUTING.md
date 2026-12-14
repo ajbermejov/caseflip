@@ -1,5 +1,35 @@
 # Contributing to Caseflip
 
+[Español](#primera-contribución) · [Open first issues](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+
+## First contribution
+
+Pick an issue and check its status and recent comments. Each issue describes a single change and includes a way to test it. Link the issue in your pull request and tell us what you checked. You can write in English or Spanish.
+
+| Area / Área | English | Español |
+|---|---|---|
+| Tests / Pruebas | [#1 Test abstention when the CSV specification is missing](https://github.com/ajbermejov/caseflip/issues/1) | [#1 Probar la abstención cuando falta la especificación del CSV](https://github.com/ajbermejov/caseflip/issues/1) |
+| Docs / Guías | [#2 Explain the citations in field 36](https://github.com/ajbermejov/caseflip/issues/2) | [#2 Explicar las citas del campo 36](https://github.com/ajbermejov/caseflip/issues/2) |
+| Accessibility / Accesibilidad | [#3 Give each answer control a distinct accessible name](https://github.com/ajbermejov/caseflip/issues/3) | [#3 Distinguir los nombres accesibles de los dos controles de detalle](https://github.com/ajbermejov/caseflip/issues/3) |
+
+You can also [propose an example](https://github.com/ajbermejov/caseflip/issues/new?template=example.yml) or [report a bug](https://github.com/ajbermejov/caseflip/issues/new?template=bug_report.yml). Follow [SECURITY.md](SECURITY.md) for private reports.
+
+## Primera contribución
+
+Elige una de las tareas de la tabla o [consulta las que siguen abiertas](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Lee los últimos comentarios y comprueba los criterios de aceptación. En tu propuesta de cambio, enlaza la incidencia y explica cómo la probaste. Puedes escribir en español o en inglés.
+
+Para comprobar el proyecto, usa Node.js 22 o posterior y ejecuta los comandos desde la carpeta del repositorio. No necesitas instalar paquetes ni configurar claves.
+
+```sh
+node --test
+node benchmark/run.mjs --verify
+node caseflip.mjs demo --lang es
+```
+
+También puedes [proponer un ejemplo](https://github.com/ajbermejov/caseflip/issues/new?template=ejemplo.yml) o [comunicar un error](https://github.com/ajbermejov/caseflip/issues/new?template=error.yml). Usa material sintético que puedas compartir bajo la licencia MIT. Excluye credenciales, datos personales e informes privados. Si detectas una posible vulnerabilidad, sigue [las instrucciones para comunicarla en privado](SECURITY.md).
+
+## Add a case
+
 Start with [the case guide](docs/cases.md). The smallest useful contribution is a synthetic failure, its evidence, the expected decision and a corrected response.
 
 1. Copy the three files from `examples/timezone/` into a new example directory. Choose short, stable fragment IDs.

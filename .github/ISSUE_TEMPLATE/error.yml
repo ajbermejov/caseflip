@@ -1,0 +1,37 @@
+name: Comunicar un error
+description: Describe cómo reproducir un resultado inesperado con un caso sintético breve.
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Si sospechas que hay una vulnerabilidad, sigue [las instrucciones de seguridad](https://github.com/ajbermejov/caseflip/blob/main/SECURITY.md) y mantén los detalles en privado.
+        Usa datos sintéticos. Los informes pueden contener respuestas originales y documentos privados.
+  - type: input
+    id: environment
+    attributes:
+      label: Entorno
+      description: Indica la versión de Caseflip o el identificador del commit, la versión de Node.js y el sistema operativo.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Pasos para reproducir el error
+      description: Incluye el comando exacto y los datos sintéticos mínimos, o indica qué ejemplo del repositorio usaste.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+      description: ¿Qué regla o comportamiento documentado te hizo esperar ese resultado?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado observado
+      description: Incluye el identificador de la comprobación, el estado, el código de salida o el mensaje de error. Elimina las rutas privadas.
+    validations:
+      required: true

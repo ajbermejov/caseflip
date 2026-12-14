@@ -1,0 +1,28 @@
+name: Proponer un ejemplo
+description: Propón un caso breve que muestre un error en la respuesta de un asistente.
+title: "[Ejemplo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa material sintético o contenido que puedas compartir bajo la licencia MIT.
+        Consulta [la guía de colaboración](https://github.com/ajbermejov/caseflip/blob/main/CONTRIBUTING.md) antes de adjuntar archivos. Excluye registros e informes privados.
+  - type: textarea
+    id: mistake
+    attributes:
+      label: Tarea y respuesta equivocada
+      description: Reduce el error al ejemplo más sencillo posible. Indica si la respuesta es ficticia o procede de una ejecución real.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia y corrección
+      description: Incluye los fragmentos pertinentes, la respuesta correcta o la abstención esperada y la regla que justifica esa decisión.
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: Variaciones del caso
+      description: ¿Qué cambio debería modificar la respuesta? ¿Qué detalle podría variar sin afectarla?

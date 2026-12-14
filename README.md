@@ -8,15 +8,30 @@
 
 An assistant gets the installed version right and cites two records about the wrong package. Would your test catch it? Caseflip compares saved AI answers before and after a prompt or skill change. It checks values, evidence and task boundaries separately.
 
-**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Compare **Table only** with **With instructions**. Pick a field, then switch between **Sources cited** and **Required sources**. In this example, the number of correct values rises from 58 to 60 out of 60. The number with the required sources drops from 51 to 13. Only the baseline had an independent repeat, so this contrast is descriptive. No signup or API key is required.
+**[Try the recorded experiment in your browser](https://ajbermejov.github.io/caseflip/?lang=en)**. Pick a field and switch between **Sources cited** and **Required sources**. No signup or API key is required.
+
+| Same 60 fields, Qwen2.5 1.5B on npm dependencies | Table only | With instructions |
+|---|---:|---:|
+| Correct value | 58 | 60 |
+| Correct value **and** required sources | 51 | 13 |
+
+With instructions, the model got two more values right but produced 38 fewer fields with both the right value and the required sources. Only the baseline had an independent repeat, so this comparison is descriptive.
+
+**First contribution?** [Find an open task](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or [propose a small example](https://github.com/ajbermejov/caseflip/issues/new?template=example.yml). English and Spanish are welcome.
 
 ## Replay the full experiment locally
 
+With Git and Node.js 22 or later, run the following commands. If you already have the source, run just the last line from the project root. Choose a fresh output directory for each replay.
+
 ```sh
+git clone https://github.com/ajbermejov/caseflip.git
+cd caseflip
 node caseflip.mjs lab --out reports/lab
 ```
 
-Open **`reports/lab/index.html`**. The lab is available in English and Spanish. It includes 720 recorded local responses, three skills, two assistant models and a table-only control. Pick a mark to trace a result to the evidence. Switch models or data sets and inspect the five rounds. **Activation** opens a separate 48-response on-device tool-selection pilot. The language switch keeps the selected case, and the CSV and Markdown exports use the selected language. Source material and recorded answers stay in their original language. Both replays work offline with Node.js 22+ and no installation, API keys or model downloads.
+Open **`reports/lab/index.html`**. To reproduce the table above, choose **Qwen2.5 1.5B** and **npm dependencies**, open **Components** and select **Table only → index-joins**. Pick a mark to inspect the evidence.
+
+The lab includes 720 recorded responses, three skills, two models and a table-only control. **Activation** opens a separate 48-response tool-selection pilot. Switch between English and Spanish without losing the selected case. CSV and Markdown exports follow the selected language. Source material and saved answers keep their original wording. Both replays work offline without installing packages or downloading models.
 
 ![Caseflip maps source selection and exact values to the original records](assets/demo/field.png)
 
