@@ -1,0 +1,50 @@
+name: Caseflip · First month / Primer mes
+
+on:
+  schedule:
+    # Four snapshots after each complete week, at 07:17 UTC.
+    - cron: '17 7 22,29 12 *'
+    - cron: '17 7 5,12 1 *'
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  snapshot:
+    if: >-
+      github.repository == 'ajbermejov/caseflip' &&
+      github.event.repository.visibility == 'public' &&
+      fromJSON(github.run_number) <= 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Summarize public activity / Resumir la actividad pública
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          [[ "$day" < 2027-01-15 ]] || exit 0
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo" > repo.json
+          jq -e '.visibility == "public"' repo.json > /dev/null
+          gh api --paginate "$repo/pulls?state=all&per_page=100" |
+            jq -s --arg owner "$GITHUB_REPOSITORY_OWNER" 'add | map(select(.user.type == "User" and .user.login != $owner))' > external.json
+          gh api --paginate "$repo/issues?state=open&per_page=100" |
+            jq -s 'add | map(select(.pull_request == null))' > open.json
+          {
+            echo "## Caseflip · $day UTC"
+            echo '| Metric / Indicador | Total |'
+            echo '|---|---:|'
+            jq -r '"| Stars / Estrellas | \(.stargazers_count) |", "| Forks | \(.forks_count) |"' repo.json
+            jq -r '"| Open issues / Incidencias abiertas | \(length) |"' open.json
+            jq -r '"| External PRs / PR externas | \(length) |",
+              "| Merged / Integradas | \(map(select(.merged_at)) | length) |",
+              "| External authors with merged PRs / Autores externos con PR integradas | \(map(select(.merged_at) | .user.login) | unique | length) |"' external.json
+            echo
+            echo 'Cumulative counts at capture time. External PRs exclude the owner and bot accounts.'
+            echo 'Totales acumulados al tomar la muestra. Las PR externas excluyen al propietario y a los bots.'
+          } >> "$GITHUB_STEP_SUMMARY"

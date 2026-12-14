@@ -1,5 +1,17 @@
 # Release notes
 
+## 0.2.1 · 2026-12-14
+
+- Watch the [English](README.md) or [Spanish](docs/es.md) walkthrough. In 12 seconds, the CSV example shows how correcting a citation changes the verdict while the answer stays the same.
+- Thanks to [@punithgowdagowda23-svg](https://github.com/punithgowdagowda23-svg) for [PR #4](https://github.com/ajbermejov/caseflip/pull/4). Both guides explain why the two answers to field 36 lack the required evidence. Tests cover the trial links, sources and version range.
+- [Contributing](CONTRIBUTING.md) now links to open tasks by category. The evaluation rules and recorded results are unchanged.
+
+### Español
+
+- La demostración del CSV muestra en 12 segundos cómo cambia el resultado al corregir una cita sin modificar la respuesta.
+- Gracias a [@punithgowdagowda23-svg](https://github.com/punithgowdagowda23-svg) por la [PR #4](https://github.com/ajbermejov/caseflip/pull/4). Las dos guías explican qué evidencia falta en el campo 36. Las pruebas comprueban los enlaces, las referencias y el rango de versiones.
+- La [guía de colaboración](CONTRIBUTING.md#primera-contribución) enlaza las tareas abiertas por categoría. Se conservan las reglas de evaluación y los resultados grabados.
+
 ## 0.2.0 · 2026-12-14
 
 [Try an example](https://ajbermejov.github.io/caseflip/?lang=en) · [Test your own case](https://ajbermejov.github.io/caseflip/?lang=en#case) · [Español](docs/es.md)

@@ -6,17 +6,20 @@
 
 Pick an issue and check its status and recent comments. Each issue describes a single change and includes a way to test it. Link the issue in your pull request and tell us what you checked. You can write in English or Spanish.
 
-| Area / Área | English | Español |
+| Open tasks / Tareas abiertas | English | Español |
 |---|---|---|
-| Tests / Pruebas | [#1 Test abstention when the CSV specification is missing](https://github.com/ajbermejov/caseflip/issues/1) | [#1 Probar la abstención cuando falta la especificación del CSV](https://github.com/ajbermejov/caseflip/issues/1) |
-| Docs / Guías | [#2 Explain the citations in field 36](https://github.com/ajbermejov/caseflip/issues/2) | [#2 Explicar las citas del campo 36](https://github.com/ajbermejov/caseflip/issues/2) |
-| Accessibility / Accesibilidad | [#3 Give each answer control a distinct accessible name](https://github.com/ajbermejov/caseflip/issues/3) | [#3 Distinguir los nombres accesibles de los dos controles de detalle](https://github.com/ajbermejov/caseflip/issues/3) |
+| [Good first issue](https://github.com/ajbermejov/caseflip/contribute) | Start with a small, self-contained change. | Empieza por un cambio pequeño e independiente. |
+| [Documentation](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation) | Try a guide from a clean directory and document what worked. | Prueba una guía en una carpeta nueva y documenta los pasos. |
+| [Accessibility](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue+is%3Aopen+label%3Aaccessibility) | Check keyboard navigation and names in both languages. | Comprueba el teclado y los nombres accesibles en ambos idiomas. |
+| [Help wanted](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) | Take on a task with several checks. | Elige una tarea que requiera varias comprobaciones. |
+
+[All open issues / Todas las incidencias abiertas](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue+is%3Aopen)
 
 You can also [propose an example](https://github.com/ajbermejov/caseflip/issues/new?template=example.yml) or [report a bug](https://github.com/ajbermejov/caseflip/issues/new?template=bug_report.yml). Follow [SECURITY.md](SECURITY.md) for private reports.
 
 ## Primera contribución
 
-Elige una de las tareas de la tabla o [consulta las que siguen abiertas](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Lee los últimos comentarios y comprueba los criterios de aceptación. En tu propuesta de cambio, enlaza la incidencia y explica cómo la probaste. Puedes escribir en español o en inglés.
+Usa la tabla para elegir una tarea abierta. Lee los últimos comentarios y comprueba los criterios de aceptación. En tu propuesta de cambio, enlaza la incidencia y explica cómo la probaste. Puedes escribir en español o en inglés.
 
 Para comprobar el proyecto, usa Node.js 22 o posterior y ejecuta los comandos desde la carpeta del repositorio. No necesitas instalar paquetes ni configurar claves.
 

@@ -37,3 +37,20 @@ for (const [file, lang] of [['README.md', 'en'], ['docs/es.md', 'es']]) {
     assert.match(text, /\bC\b.*\bssri\b.*\bminipass\b.*\^7\.0\.3\b.*\bA\b.*7\.1\.2\b/);
   });
 }
+
+test('both quick starts link the local walkthrough to the matching live demo', () => {
+  const root = new URL('../', import.meta.url);
+  const { version } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  for (const [file, lang] of [['README.md', 'en'], ['docs/es.md', 'es']]) {
+    const url = new URL(file, root);
+    const intro = readFileSync(url, 'utf8').split('\n## ')[0];
+    assert.ok(intro.includes(version), file + ' should show the current version');
+    const clip = intro.match(/\[!\[([^\]]+)\]\(([^)]+\.gif)\)\]\(([^)]+)\)/);
+    assert.ok(clip && clip[1].includes('UTC'), file + ' needs the CSV example and alt text');
+    assert.equal(clip[3], 'https://ajbermejov.github.io/caseflip/?lang=' + lang);
+    const asset = new URL(clip[2], url);
+    assert.equal(asset.href, new URL('assets/demo/quick-' + lang + '.gif', root).href);
+    assert.equal(readFileSync(asset).toString('ascii', 0, 6), 'GIF89a');
+    assert.ok(intro.includes(clip[3] + '#case'));
+  }
+});

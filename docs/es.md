@@ -1,12 +1,16 @@
 # Caseflip · Pruebas unitarias para respuestas de IA
 
-[Versión 0.2.0](../CHANGELOG.md) · Node.js 22 o posterior · MIT
+[Versión 0.2.1](../CHANGELOG.md) · Node.js 22 o posterior · MIT
 
 **¿Mejoró tu prompt o tu skill?** Compara dos respuestas guardadas y comprueba por separado el dato, las citas y los límites de la tarea. Repite la misma prueba en local o al revisar una propuesta de cambio.
 
-[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) · [Probar mi caso](https://ajbermejov.github.io/caseflip/?lang=es#case) · [Usarlo en mi proyecto](https://ajbermejov.github.io/caseflip/?lang=es#project) · [English](../README.md)
+[Prueba la demo en español](https://ajbermejov.github.io/caseflip/?lang=es) · [Usarlo en mi proyecto](https://ajbermejov.github.io/caseflip/?lang=es#project) · [English](../README.md)
 
 Las dos respuestas del ejemplo del CSV dicen `UTC`. Solo una cita la especificación de exportación. Pulsa **Corregir B** y observa cómo cambia el resultado al sustituir una cita. Las pestañas **RAG** y **Agentes** muestran una devolución justificada con una garantía y una propuesta de publicación sin permiso. Los tres ejemplos son sintéticos.
+
+[![Ambas respuestas dicen UTC. Corregir B sustituye la cita del panel por la especificación del CSV y las dos respuestas pasan.](../assets/demo/quick-es.gif)](https://ajbermejov.github.io/caseflip/?lang=es)
+
+[Probar mi caso](https://ajbermejov.github.io/caseflip/?lang=es#case) · [Elegir una primera tarea](https://github.com/ajbermejov/caseflip/contribute)
 
 ## Comprueba una respuesta propia
 
@@ -38,6 +42,8 @@ En el **campo 36** (`ssri`, versión instalada, ronda 1), alterna entre **Fuente
 Con las instrucciones hubo dos aciertos más en el dato y 38 campos menos con el dato correcto y las fuentes exigidas. Solo se repitió de forma independiente la condición de referencia. La comparación describe este ensayo.
 
 **¿Es tu primera contribución?** [Elige una tarea abierta](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), [propón un ejemplo](https://github.com/ajbermejov/caseflip/issues/new?template=ejemplo.yml) o consulta la [guía de colaboración](../CONTRIBUTING.md#primera-contribución). Puedes participar en español o en inglés.
+
+Si Caseflip te ayudó a detectar una regresión, puedes dejar una estrella en [el repositorio](https://github.com/ajbermejov/caseflip).
 
 En el ensayo de npm, el color menta identifica la referencia y el coral identifica la variante con instrucciones. La forma de las marcas distingue los aciertos con respaldo, los aciertos sin respaldo y los errores. Caseflip usa IBM Plex Sans para los textos y la marca, IBM Plex Mono para los datos y Barlow Condensed para los titulares. Las [fuentes y sus licencias](../assets/fonts/) se incluyen en el proyecto. Los informes HTML llevan las tipografías integradas.
 

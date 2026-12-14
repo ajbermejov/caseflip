@@ -1,6 +1,6 @@
 {
   "name": "caseflip",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Turn an AI mistake into a repeatable, evidence-backed regression test.",
   "license": "MIT",

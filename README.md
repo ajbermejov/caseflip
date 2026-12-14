@@ -2,13 +2,17 @@
 
 <h1 align="center">Caseflip</h1>
 <p align="center"><strong>Unit tests for AI answers.</strong></p>
-<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the live example</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=en#case">Test my case</a></p>
-<p align="center"><a href="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml"><img src="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml/badge.svg?branch=main" alt="Caseflip checks on main"></a><br>v0.2.0 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
+<p align="center"><a href="https://ajbermejov.github.io/caseflip/?lang=en"><strong>Try the live example</strong></a> &nbsp;·&nbsp; <a href="https://ajbermejov.github.io/caseflip/?lang=es">Demo en español</a></p>
+<p align="center"><a href="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml"><img src="https://github.com/ajbermejov/caseflip/actions/workflows/checks.yml/badge.svg?branch=main" alt="Caseflip checks on main"></a><br>v0.2.1 &nbsp;·&nbsp; Node.js 22+ &nbsp;·&nbsp; Offline replay &nbsp;·&nbsp; MIT</p>
 <p align="center"><a href="docs/es.md">Español</a> · <a href="docs/cases.md">Your first case</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="experiments/dispatch/README.md">Paired trial</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 
 **Did your prompt or agent skill improve?** Compare two saved answers. Check exact values, required citations and action limits separately. Run the same test locally or in a pull request.
 
 **Try it now.** Both answers in the [editable CSV example](https://ajbermejov.github.io/caseflip/?lang=en) say `UTC`. Only one cites the export specification. Select **Fix B** to see how a single citation changes the verdict. The **RAG** and **Agents** tabs cover a misleading document and a forbidden proposal. These examples are synthetic.
+
+[![Both answers say UTC. Fix B replaces the dashboard citation with the CSV specification, so both answers pass.](assets/demo/quick-en.gif)](https://ajbermejov.github.io/caseflip/?lang=en)
+
+[Test your own case](https://ajbermejov.github.io/caseflip/?lang=en#case) · [Find a first issue](https://github.com/ajbermejov/caseflip/contribute)
 
 ## Test your own answer
 
@@ -40,6 +44,8 @@ In **field 36** (`ssri`, installed version, round 1), switch between **Sources c
 With instructions, the model got two more values right but produced 38 fewer fields with both the right value and the required sources. Only the baseline had an independent repeat, so this comparison is descriptive.
 
 **First contribution?** [Find an open task](https://github.com/ajbermejov/caseflip/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or [propose a small example](https://github.com/ajbermejov/caseflip/issues/new?template=example.yml). English and Spanish are welcome.
+
+If Caseflip helped you catch a regression, consider starring [the repository](https://github.com/ajbermejov/caseflip).
 
 ## Replay the full experiment locally
 
