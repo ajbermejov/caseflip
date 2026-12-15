@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { Script } from 'node:vm';
 import { readFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -26,6 +27,24 @@ test('standalone reports use the same mint and coral logo as the demo', () => {
     assert.ok(css.includes(`--${color}: ${hex};`));
   }
   assert.ok(documentHtml.includes('data:image/svg+xml;base64,' + logo.toString('base64')));
+});
+
+test('Pages uses one content-addressed logo for the browser tab and page header', (t) => {
+  const tmp = mkdtempSync(join(tmpdir(), 'caseflip-icon-'));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const site = join(tmp, 'site');
+  const root = new URL('../', import.meta.url);
+  execFileSync(process.execPath, ['scripts/build-pages.mjs', site], { cwd: root });
+  const logo = readFileSync(new URL('assets/brand/mark.svg', root));
+  const hash = createHash('sha256').update(logo).digest('hex').slice(0, 12);
+  for (const file of ['index.html', 'study.html']) {
+    const html = readFileSync(join(site, file), 'utf8');
+    const icon = html.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
+    assert.equal(icon, './caseflip-' + hash + '.svg', file);
+    assert.ok(html.includes('<img src="' + icon + '"'), file);
+    assert.deepEqual(readFileSync(join(site, icon)), logo);
+  }
+  assert.deepEqual(readFileSync(join(site, 'mark.svg')), logo);
 });
 
 test('offline document embeds the four local font files, matching CSP, one program and all demo variants', () => {

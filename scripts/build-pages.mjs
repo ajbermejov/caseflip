@@ -53,19 +53,26 @@ const data = JSON.stringify({ series, cases: cases.npm.variants, model: models.q
   '\\u003c'
 );
 const version = JSON.parse(readAsset('package.json')).version;
+// Browsers can keep a tab icon long after the image in the page has refreshed.
+const mark = readAsset('assets/brand/mark.svg');
+const markFile = 'caseflip-' + createHash('sha256').update(mark).digest('hex').slice(0, 12) + '.svg';
+save(dir, markFile, mark);
+save(dir, 'mark.svg', mark); // Keep older HTML and bookmarks working.
+const page = (file) => readAsset('site/' + file)
+  .replaceAll('@VERSION@', version)
+  .replaceAll('@MARK@', './' + markFile);
 save(
   dir,
   'study.html',
-  readAsset('site/study.html')
+  page('study.html')
     .replace('@SAMPLE@', () => data)
-    .replaceAll('@VERSION@', version)
     .replace(/\.\/(demo\.css|demo\.js|language\.js)"/g, (_, file) => {
       const source = readAsset(file === 'language.js' ? 'src/report/language.js' : 'site/' + file);
       const hash = createHash('sha256').update(source).digest('hex').slice(0, 12);
       return './' + file + '?v=' + hash + '"';
     })
 );
-const home = readAsset('site/index.html').replaceAll('@VERSION@', version);
+const home = page('index.html');
 const resources = {
   'start.js':readAsset('site/start.js'),
   'start.css':readAsset('site/start.css'),
@@ -81,7 +88,6 @@ for (const [file,source] of Object.entries(resources)) {
 }
 save(dir,'index.html',output);
 for (const file of ['demo.css', 'demo.js']) copyFileSync(join(root, 'site', file), join(dir, file));
-copyFileSync(join(root, 'assets/brand/mark.svg'), join(dir, 'mark.svg'));
 const fonts = freshDir(join(dir, 'fonts'));
 for (const file of typeFiles) copyFileSync(join(root, 'assets/fonts', file), join(fonts, file));
 copyFileSync(join(root, 'assets/brand/preview.png'), join(dir, 'preview.png'));
