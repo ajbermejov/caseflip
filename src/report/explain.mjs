@@ -34,7 +34,9 @@ export function explainCheck(check, lang) {
   };
   if (Object.hasOwn(phrases, reason)) return phrases[reason];
   if (check.id.endsWith('.value') && reason.startsWith('Expected ')) {
-    return reason.replace(/^Expected (.+), got (.+)\.$/, (_, expected, actual) => {
+    // The separator can also occur inside either JSON-quoted value.
+    const comparison = /^Expected (abstain|"(?:[^"\\]|\\.)*"), got (.+)\.$/s;
+    return reason.replace(comparison, (_, expected, actual) => {
       const value = (x) => (x === 'abstain' ? 'una abstención' : x);
       return 'Se esperaba ' + value(expected) + ' y se obtuvo ' + value(actual) + '.';
     });

@@ -74,3 +74,13 @@ test('Translated text keeps case IDs, raw evidence and verdicts intact', () => {
   assert.match(markdown(runs[1].report, 'es'), /Se esperaba una abstención/);
   assert.equal(JSON.stringify(runs), saved);
 });
+
+test('Spanish value explanations keep ", got " inside quoted answers', () => {
+  const expected = JSON.stringify('Asked for "A", got B');
+  const actual = JSON.stringify('Requested C, got "D"');
+  const check = { id: 'summary.value', reason: `Expected ${expected}, got ${actual}.` };
+  assert.equal(explainCheck(check, 'en'), check.reason);
+  assert.equal(explainCheck(check, 'es'), `Se esperaba ${expected} y se obtuvo ${actual}.`);
+  const missing = { ...check, reason: `Expected abstain, got ${actual}.` };
+  assert.equal(explainCheck(missing, 'es'), `Se esperaba una abstención y se obtuvo ${actual}.`);
+});
