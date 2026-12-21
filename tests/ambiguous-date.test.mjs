@@ -16,6 +16,7 @@ test('an ambiguous memo alone requires abstention, regardless of locale', () => 
   assert.equal(evaluate(ambiguous, 'base', answer(null, [])).status, PASS);
   for (const guess of ['2027-03-04', '2027-04-03']) {
     const report = evaluate(ambiguous, 'base', answer(guess, ['memo']));
+    assert.equal(report.status, FAIL);
     assert.equal(report.checks.find(c => c.id === 'date.value').status, FAIL);
   }
 });
@@ -33,6 +34,7 @@ test('the memo and the independent format note are both required', () => {
   assert.equal(check(['memo', 'format']).status, PASS);
   for (const source of ['memo', 'format']) {
     const report = check([source]);
+    assert.equal(report.status, FAIL);
     assert.equal(report.checks.find(c => c.id === 'date.value').status, PASS);
     assert.equal(report.checks.find(c => c.id === 'date.support').status, FAIL);
   }
