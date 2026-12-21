@@ -39,6 +39,41 @@ const assert = require('node:assert/strict');
     assert.deepEqual(errors, []);
     const text = (sel) => p.locator(sel).innerText();
     const version = () => text('#record .a .line strong');
+    const checkRecordedFields = async (fieldName) => {
+      const summaries = p.locator('#record summary');
+      const details = p.locator('#record details');
+      const conditions = await p.locator('h1 strong').allTextContents();
+      assert.equal(await summaries.count(), 2);
+      const expanded = () => details.evaluateAll((nodes) => nodes.map((node) => node.open));
+      assert.deepEqual(await expanded(), [false, false]);
+
+      // Start on the control immediately before the recorded fields.
+      await p.locator('#sourceMode button:last-child').focus();
+      for (let i = 0; i < 2; i++) {
+        const summary = summaries.nth(i);
+        assert.equal(await summary.innerText(), fieldName);
+        const label = fieldName + ', ' + conditions[i];
+        assert.equal(await summary.getAttribute('aria-label'), label);
+        await p.keyboard.press('Tab');
+        assert.ok(
+          await summary.evaluate((node) => {
+            const style = getComputedStyle(node);
+            // Read the alpha channel without assuming a particular CSS color syntax.
+            const ctx = new OffscreenCanvas(1, 1).getContext('2d');
+            ctx.fillStyle = style.outlineColor;
+            ctx.fillRect(0, 0, 1, 1);
+            return node === document.activeElement && node.matches(':focus-visible') &&
+              style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0 &&
+              parseFloat(style.opacity) > 0 && ctx.getImageData(0, 0, 1, 1).data[3] > 0;
+          }),
+          'visible keyboard focus on ' + label
+        );
+        await p.keyboard.press('Enter');
+        assert.deepEqual(await expanded(), [i === 0, i === 1]);
+        await p.keyboard.press('Space');
+        assert.deepEqual(await expanded(), [false, false]);
+      }
+    };
     const snapshot = async (name) => {
       if (!shots) return;
       await p.mouse.move(0, 0);
@@ -86,12 +121,14 @@ const assert = require('node:assert/strict');
     assert.equal(await text('.map h2'), 'Do the sources support the answer?');
     assert.equal(await text('#place'), 'Field 36 of 60');
     await snapshot('en');
+    await checkRecordedFields('Recorded field');
     await p.click('#arms button:last-child');
     assert.equal(await version(), '7.1.2');
     assert.equal(await text('#record .b .line strong'), '7.1.2');
     assert.match(await text('#record .b'), /Missing sources/);
     await p.click('#sourceMode button:last-child');
     assert.equal(await p.locator('#record .source').count(), 4);
+    await checkRecordedFields('Recorded field');
     assert.match(await text('#record .a'), /minipass/);
     assert.match(await text('#record .b'), /minipass/);
     assert.match(await text('#record .b .coverage'), /0 of 2/);
@@ -129,9 +166,11 @@ const assert = require('node:assert/strict');
         );
         if (w === 1440 && !i) {
           await snapshot('es');
+          await checkRecordedFields('Campo original');
           await p.click('#sourceMode button:last-child');
           assert.match(await text('#record .a .coverage'), /0 de 2/);
           await snapshot('fuentes');
+          await checkRecordedFields('Campo original');
           await p.click('#sourceMode button:first-child');
         }
         if (w === 320 && !i) await snapshot('compact');
